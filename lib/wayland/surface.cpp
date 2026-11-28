@@ -588,6 +588,24 @@ void Surface::applySurfaceScaleState() {
       if (m_width > kMaxViewportExtent || m_height > kMaxViewportExtent) {
         kLog.warn("skipping viewport destination with out-of-range size {}x{}", m_width, m_height);
       } else {
+        // Crop the ceiled buffer to the exact logical*scale extent so the compositor
+        // scales at a constant ratio across resizes instead of stretching the rounded buffer.
+        const auto bufferWidth = bufferWidthFor(m_width);
+        const auto bufferHeight = bufferHeightFor(m_height);
+        constexpr auto kMaxFixedExtent = static_cast<std::uint32_t>(std::numeric_limits<std::int32_t>::max() >> 8);
+        if (bufferWidth <= kMaxFixedExtent && bufferHeight <= kMaxFixedExtent) {
+          const double exactScale =
+              static_cast<double>(effectiveScaleNumerator()) / static_cast<double>(kFractionalScaleDenominator);
+          const wl_fixed_t srcW = std::clamp(
+              wl_fixed_from_double(static_cast<double>(m_width) * exactScale), wl_fixed_from_int(1),
+              wl_fixed_from_int(static_cast<int>(bufferWidth))
+          );
+          const wl_fixed_t srcH = std::clamp(
+              wl_fixed_from_double(static_cast<double>(m_height) * exactScale), wl_fixed_from_int(1),
+              wl_fixed_from_int(static_cast<int>(bufferHeight))
+          );
+          wp_viewport_set_source(m_viewport, wl_fixed_from_int(0), wl_fixed_from_int(0), srcW, srcH);
+        }
         wp_viewport_set_destination(
             m_viewport, static_cast<std::int32_t>(m_width), static_cast<std::int32_t>(m_height)
         );
