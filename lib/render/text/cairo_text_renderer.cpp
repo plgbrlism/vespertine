@@ -2,6 +2,7 @@
 
 #include "core/log.h"
 #include "render/backend/render_backend.h"
+#include "render/core/render_math.h"
 #include "render/core/texture_manager.h"
 #include "render/text/font_registry.h"
 #include "render/text/font_weight_catalog.h"
@@ -56,22 +57,9 @@ namespace {
     }
   }
 
-  constexpr float kAxisAlignedEpsilon = 0.0001F;
-
   inline std::uint32_t sizeKey(float value) { return std::bit_cast<std::uint32_t>(std::max(0.0F, value)); }
 
   inline std::uint32_t scaleKey(float value) { return std::bit_cast<std::uint32_t>(std::max(0.0F, value)); }
-
-  bool isAxisAligned(const Mat3& transform) {
-    return std::abs(transform.m[1]) <= kAxisAlignedEpsilon && std::abs(transform.m[3]) <= kAxisAlignedEpsilon;
-  }
-
-  float snapToBufferPixel(float value, float scale) {
-    const float safeScale = std::max(1.0F, scale);
-    return std::round(value * safeScale) / safeScale;
-  }
-
-  void hashCombine(std::size_t& seed, std::size_t v) { seed ^= v + 0x9E3779B97F4A7C15ULL + (seed << 12) + (seed >> 4); }
 
   // Fixed salt seeded into the text cache key hash. Most keys share identical
   // text/family and differ only in the small integral fields (size, scale,
@@ -88,7 +76,7 @@ namespace {
 
   // Pack rgb into the top 24 bits; alpha is always forced to 0xFF so that
   // opacity animations on a mixed-content string (the RGBA emoji path) reuse
-  // the same cache entry — the caller's alpha is applied at draw time via
+  // the same cache entry; the caller's alpha is applied at draw time via
   // u_opacity instead of being baked into the raster.
   std::uint32_t packColorRgb(const Color& c) {
     const auto clamp8 = [](float v) -> std::uint32_t {
@@ -281,7 +269,7 @@ void CairoTextRenderer::initialize(RenderBackend* backend, TextureManager* textu
 
   // Force grayscale AA only. The tinted fast path rasterizes to A8 coverage and
   // tints in the shader (u_tint), which cannot carry per-channel subpixel/LCD
-  // coverage — so subpixel AA can't be honored regardless of Fontconfig.
+  // coverage, so subpixel AA can't be honored regardless of Fontconfig.
   // hint_style and hint_metrics are left at DEFAULT so the user's Fontconfig
   // hinting settings apply. measure() and draw() stay consistent because both
   // load fonts from this same shared PangoContext, not because of any specific
@@ -292,7 +280,7 @@ void CairoTextRenderer::initialize(RenderBackend* backend, TextureManager* textu
   cairo_font_options_destroy(fontOptions);
 
   // Reserve bucket count up front so CacheMap iterators remain stable for the
-  // lifetime of every entry — we rely on that stability to keep LRU list
+  // lifetime of every entry; we rely on that stability to keep LRU list
   // entries (which hold map iterators) valid.
   m_cache.max_load_factor(1.0F);
   m_cache.reserve(kMaxCacheEntries + 16);
@@ -983,7 +971,7 @@ void CairoTextRenderer::evictIfNeeded() {
   // Never evict the most-recently-used entry (LRU front). This protects the
   // just-inserted entry from self-eviction in the case where a single text
   // block (e.g. a multi-megabyte code preview) is larger than kMaxCacheBytes
-  // on its own — we'd otherwise walk the LRU from back to front, evict every
+  // on its own; we'd otherwise walk the LRU from back to front, evict every
   // older entry, then evict our own new entry and return a dangling pointer.
   while (m_lru.size() > 1 && (m_cache.size() > kMaxCacheEntries || m_cacheBytes > kMaxCacheBytes)) {
     const CacheKey* keyPtr = m_lru.back();
@@ -1000,7 +988,7 @@ CairoTextRenderer::CacheEntry* CairoTextRenderer::lookupOrRasterize(
     float contentScale, std::string_view text, float fontSize, const TextFont& font, float maxWidth, int maxLines,
     TextAlign align, const Color& color, TextEllipsize ellipsize, bool useMarkup
 ) {
-  // Tinted (A8 coverage) entries are color-independent — the shader applies
+  // Tinted (A8 coverage) entries are color-independent: the shader applies
   // u_tint at draw time, so one cache entry serves every color. RGBA entries
   // (mixed content with COLR emoji) bake non-emoji ink color into the Cairo
   // surface, so rgb must be part of the key. Alpha is normalized to 1.0 in
@@ -1108,10 +1096,9 @@ void CairoTextRenderer::draw(
   // linear filtering samples across texel boundaries -> noticeable blur even at 1x.
   // Snap in buffer-pixel space so HiDPI outputs still benefit.
   //
-  // Only snap when the transform is axis-aligned (no rotation/skew). During
-  // a rotation animation, snapping causes the translation to jump by whole
-  // buffer pixels between frames, which looks jittery.
-  if (isAxisAligned(baseWorld)) {
+  // Skip snapping for rotation, skew, and scale transforms: a changing transform
+  // would jump the quad by whole buffer pixels between frames.
+  if (isUnitAxisAligned(baseWorld)) {
     baseWorld.m[6] = snapToBufferPixel(baseWorld.m[6], contentScale);
     baseWorld.m[7] = snapToBufferPixel(baseWorld.m[7], contentScale);
   }
