@@ -17,8 +17,10 @@
 #include <array>
 #include <chrono>
 #include <cstddef>
+#include <cstdint>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -238,10 +240,12 @@ namespace {
 class AccessPointRow : public Flex {
 public:
   AccessPointRow(
-      float scale, AccessPointInfo ap, bool saved, std::function<void(const AccessPointInfo&)> onActivate,
-      std::function<void(const AccessPointInfo&)> onForget
+      float scale, AccessPointInfo ap, bool saved, std::optional<std::int32_t> priority,
+      std::function<void(const AccessPointInfo&)> onActivate, std::function<void(const AccessPointInfo&)> onForget,
+      std::function<void(const AccessPointInfo&, std::int32_t)> onPriority
   )
-      : m_ap(std::move(ap)), m_onActivate(std::move(onActivate)), m_onForget(std::move(onForget)) {
+      : m_ap(std::move(ap)), m_onActivate(std::move(onActivate)), m_onForget(std::move(onForget)),
+        m_onPriority(std::move(onPriority)) {
     setDirection(FlexDirection::Horizontal);
     setAlign(FlexAlign::Center);
     setGap(Style::spaceSm * scale);
@@ -290,6 +294,33 @@ public:
         })
     );
 
+    if (priority.has_value()) {
+      addChild(
+          ui::label({
+              .out = &m_priorityLabel,
+              .text = i18n::tr("control-center.network.priority"),
+              .fontSize = Style::fontSizeCaption * scale,
+              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+          })
+      );
+      // NM's autoconnect-priority range; committed (not changed) so a held button writes once.
+      addChild(
+          ui::stepper({
+              .minValue = -999,
+              .maxValue = 999,
+              .step = 1,
+              .value = priority,
+              // Compact: sized to the small control height so it doesn't dominate the row.
+              .scale = scale * (Style::controlHeightSm / Style::controlHeight),
+              .onValueCommitted = [this](int value) {
+                if (m_onPriority) {
+                  m_onPriority(m_ap, value);
+                }
+              },
+          })
+      );
+    }
+
     const float actionOpacity = (m_ap.active || saved) ? 1.0F : 0.0F;
     auto action = ui::button({
         .out = &m_actionButton,
@@ -336,8 +367,10 @@ public:
     m_inputArea->setVisible(true);
     m_inputArea->setPosition(0.0F, 0.0F);
     m_inputArea->setSize(width(), height());
-    if (m_actionButton != nullptr) {
-      const float areaWidth = std::max(0.0F, m_actionButton->x() - gap());
+    // The click area stops before the first trailing control so it does not swallow its input.
+    const Node* trailing = m_priorityLabel != nullptr ? static_cast<const Node*>(m_priorityLabel) : m_actionButton;
+    if (trailing != nullptr) {
+      const float areaWidth = std::max(0.0F, trailing->x() - gap());
       m_inputArea->setSize(areaWidth, height());
     }
     applyState();
@@ -392,7 +425,9 @@ private:
   AccessPointInfo m_ap;
   std::function<void(const AccessPointInfo&)> m_onActivate;
   std::function<void(const AccessPointInfo&)> m_onForget;
+  std::function<void(const AccessPointInfo&, std::int32_t)> m_onPriority;
   Label* m_title = nullptr;
+  Label* m_priorityLabel = nullptr;
   Button* m_actionButton = nullptr;
   InputArea* m_inputArea = nullptr;
   Glyph* m_signalGlyph = nullptr;
@@ -1361,6 +1396,10 @@ NetworkTab::structureKey(const std::vector<AccessPointInfo>& aps, const std::vec
     key += ap.active ? '1' : '0';
     key.push_back(':');
     key += (m_network != nullptr && m_network->hasSavedConnection(ap.ssid)) ? '1' : '0';
+    if (const auto priority = m_network != nullptr ? m_network->connectionPriority(ap.ssid) : std::nullopt) {
+      key.push_back(':');
+      key += std::to_string(*priority);
+    }
     key.push_back('\n');
   }
   key += "---\n";
@@ -1470,7 +1509,7 @@ void NetworkTab::rebuildApList(Renderer& renderer) {
         for (const auto& ap : bucket) {
           const bool saved = m_network != nullptr && m_network->hasSavedConnection(ap.ssid);
           auto row = std::make_unique<AccessPointRow>(
-              scale, ap, saved,
+              scale, ap, saved, m_network != nullptr ? m_network->connectionPriority(ap.ssid) : std::nullopt,
               [this](const AccessPointInfo& clicked) {
                 if (clicked.active || m_network == nullptr) {
                   return;
@@ -1487,6 +1526,11 @@ void NetworkTab::rebuildApList(Renderer& renderer) {
                   m_network->forgetSsid(clicked.ssid);
                 }
                 PanelManager::instance().refresh();
+              },
+              [this](const AccessPointInfo& clicked, std::int32_t priority) {
+                if (m_network != nullptr) {
+                  m_network->setConnectionPriority(clicked.ssid, priority);
+                }
               }
           );
           auto* rowPtr = row.get();
