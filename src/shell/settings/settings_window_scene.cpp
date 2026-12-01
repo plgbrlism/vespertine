@@ -1201,6 +1201,7 @@ void SettingsWindow::rebuildSettingsContent() {
                   }
                 },
             .openStore = [this] { openPluginStore(); },
+            .storeLoading = m_pluginStoreLoading,
             .pendingDeletePluginId = m_pendingDeletePluginId,
             .requestDeleteConfirm =
                 [this](std::string id) {
