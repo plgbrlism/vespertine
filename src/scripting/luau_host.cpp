@@ -2560,6 +2560,9 @@ namespace {
 
   void registerVespertineLib(lua_State* L) {
     luaL_register(L, "vespertine", kVespertineBaseLib);
+    // Upstream plugins still call noctalia.*; keep both names on one shared table.
+    lua_pushvalue(L, -1);
+    lua_setglobal(L, "noctalia");
     // vespertine.state = { set, get, watch }
     lua_createtable(L, 0, 0);
     luaL_register(L, nullptr, kVespertineStateLib);

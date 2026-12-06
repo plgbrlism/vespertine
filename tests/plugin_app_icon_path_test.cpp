@@ -85,6 +85,8 @@ int main() {
       std::format(
           R"(
     local px = "{}"
+    assert(noctalia == vespertine)
+    assert(noctalia.appIconPath == vespertine.appIconPath)
     -- Raw icon name: must not be token-matched to org.example.VespertineSample.
     assert(vespertine.appIconPath("vespertinesample-insiders") == px .. "vespertinesample-insiders.png")
     -- Absolute paths are returned as-is when they exist, nil otherwise.

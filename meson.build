@@ -1074,6 +1074,11 @@ vespertine_exe = executable('vespertine',
   install: true,
 )
 
+install_symlink('noctalia',
+  install_dir: get_option('bindir'),
+  pointing_to: 'vespertine',
+)
+
 vespertine_session_config = configuration_data()
 vespertine_session_config.set(
   'VESPERTINE_EXECUTABLE',

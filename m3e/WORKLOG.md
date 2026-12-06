@@ -130,4 +130,5 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] garden synced to upstream b27a87ee4; 61 cherry-picks, 4 duplicates, 1 skip pass
 [SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA pass
 [SYNC-2026-12] full test suite 224 pass; role-alpha baseline lowered to 43 pass
+[PLG-COMPAT-001] master: noctalia Luau alias, NOCTALIA_* env fallback, noctalia CLI symlink pass
 

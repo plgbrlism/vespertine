@@ -1,5 +1,6 @@
 #include "config/config_types.h"
 #include "scripting/plugin_source_paths.h"
+#include "util/file_utils.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -30,6 +31,10 @@ namespace {
 } // namespace
 
 int main() {
+  ::unsetenv("VESPERTINE_STATE_HOME");
+  ::setenv("NOCTALIA_STATE_HOME", "/tmp/noctalia-path-test-state", 1);
+  bool ok = expectPath(FileUtils::stateDir(), "/tmp/noctalia-path-test-state/noctalia", "legacy state home");
+  ::unsetenv("NOCTALIA_STATE_HOME");
   ::setenv("VESPERTINE_STATE_HOME", "/tmp/vespertine-path-test-state", 1);
   ::setenv("VESPERTINE_DATA_HOME", "/tmp/vespertine-path-test-data", 1);
 
@@ -45,7 +50,6 @@ int main() {
   };
 
   const std::filesystem::path stateRoot = "/tmp/vespertine-path-test-state/vespertine";
-  bool ok = true;
   ok = expectPath(
            scripting::plugin_paths::localSourceRoot(), "/tmp/vespertine-path-test-data/vespertine/plugins",
            "local source root"

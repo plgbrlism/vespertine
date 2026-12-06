@@ -389,6 +389,11 @@ namespace FileUtils {
     if (overrideHome != nullptr && overrideHome[0] != '\0') {
       return std::string(overrideHome) + "/" + identity.name;
     }
+    // Upstream plugins set NOCTALIA_* paths; keep their original directory layout.
+    const std::string legacyVar = "NOCTALIA_" + std::string(overrideSuffix);
+    if (const char* legacyHome = std::getenv(legacyVar.c_str()); legacyHome != nullptr && legacyHome[0] != '\0') {
+      return std::string(legacyHome) + "/noctalia";
+    }
     const char* xdg = std::getenv(xdgVar);
     if (xdg != nullptr && xdg[0] != '\0') {
       return std::string(xdg) + "/" + identity.name;
