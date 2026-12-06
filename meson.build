@@ -10,6 +10,7 @@ project('vespertine', ['c', 'cpp'],
 )
 
 cc  = meson.get_compiler('c')
+fs  = import('fs')
 cpp = meson.get_compiler('cpp')
 
 
@@ -308,6 +309,8 @@ _vespertine_compile_definitions = [
   '-DVESPERTINE_INSTALL_DATADIR="' + get_option('datadir') + '"',
   '-DVESPERTINE_PAM_HELPER="' + (get_option('prefix') / get_option('libexecdir') / 'vespertine' / 'vespertine-pam-helper') + '"',
   '-DVESPERTINE_VERSION="' + meson.project_version() + '"',
+  # Keep UPSTREAM_VERSION in sync with the last-synced SHA's VERSION file.
+  '-DVESPERTINE_UPSTREAM_VERSION="' + fs.read('UPSTREAM_VERSION').strip() + '"',
 ] + jemalloc_cpp_args
 
 # PipeWire's pkg-config adds -fno-strict-aliasing and -fno-strict-overflow to
@@ -1215,6 +1218,7 @@ if build_tests
     'battery_hook_state',
     'battery_warning_threshold',
     'bluetooth_uuid_names',
+    'build_info',
     'button_layout',
     'button_row_group',
     'button_shape',

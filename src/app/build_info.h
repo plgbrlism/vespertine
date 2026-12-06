@@ -7,6 +7,8 @@ namespace vespertine::build_info {
 
   std::string_view version() noexcept;
 
+  std::string_view upstreamVersion() noexcept;
+
   std::string_view revision() noexcept;
 
   std::string displayVersion();

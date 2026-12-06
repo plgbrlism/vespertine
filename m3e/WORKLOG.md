@@ -131,4 +131,5 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA pass
 [SYNC-2026-12] full test suite 224 pass; role-alpha baseline lowered to 43 pass
 [PLG-COMPAT-001] master: noctalia Luau alias, NOCTALIA_* env fallback, noctalia CLI symlink pass
+[VER-001] master: version 0.0.2, upstream base 5.6.0 from b27a87ee4, display fork label pass
 
