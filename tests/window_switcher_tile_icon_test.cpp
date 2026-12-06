@@ -123,7 +123,7 @@ namespace {
 
 int main() {
   StubRenderer renderer;
-  WindowSwitcherTile tile(1.0F);
+  WindowSwitcherTile tile(1.0F, nullptr);
   tile.setCardSize(240.0F, 160.0F);
 
   WindowSwitcherEntry entry;
@@ -132,7 +132,7 @@ int main() {
   entry.iconPixels = makePixels(1, 0xFF);
 
   tile.bind(
-      renderer, entry, false, WindowSwitcherTileDepth::Selected, true, false, WindowSwitcherHorizontalPlacement::Left,
+      renderer, entry, WindowSwitcherTileDepth::Selected, true, false, WindowSwitcherHorizontalPlacement::Left,
       WindowSwitcherHorizontalPlacement::Right
   );
 
@@ -154,7 +154,7 @@ int main() {
   // Replacing the raw icon with a new serial must release the old texture and upload the new one.
   entry.iconPixels = makePixels(2, 0x80);
   tile.bind(
-      renderer, entry, false, WindowSwitcherTileDepth::Selected, true, false, WindowSwitcherHorizontalPlacement::Left,
+      renderer, entry, WindowSwitcherTileDepth::Selected, true, false, WindowSwitcherHorizontalPlacement::Left,
       WindowSwitcherHorizontalPlacement::Right
   );
   tile.layout(renderer);
@@ -164,7 +164,7 @@ int main() {
   // Clearing the raw icon must release the texture without uploading a replacement.
   entry.iconPixels.reset();
   tile.bind(
-      renderer, entry, false, WindowSwitcherTileDepth::Selected, true, false, WindowSwitcherHorizontalPlacement::Left,
+      renderer, entry, WindowSwitcherTileDepth::Selected, true, false, WindowSwitcherHorizontalPlacement::Left,
       WindowSwitcherHorizontalPlacement::Right
   );
   tile.layout(renderer);
