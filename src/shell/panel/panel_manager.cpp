@@ -2577,7 +2577,7 @@ void PanelManager::applyPanelCompositorBlur(
     if (blurTraceEnabled()) {
       kLog.debug("blur-trace panel-blur-clear reason=opaque-card");
     }
-    m_layerSurface->clearBlurRegion();
+    m_layerSurface->setBlurRegion({});
     return;
   }
 

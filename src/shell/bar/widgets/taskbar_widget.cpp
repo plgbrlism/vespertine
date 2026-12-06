@@ -1207,18 +1207,13 @@ void TaskbarWidget::buildTaskButtons(Renderer& renderer) {
             effectiveShellAppIconColorizationTint(m_configService.config().shell, m_configOptions.colorizeIcons)
         );
       }
-      if (hasRawPixels) {
-        image->setSourceRaw(
-            renderer, task.iconPixels->rgba.data(), task.iconPixels->rgba.size(), task.iconPixels->width,
-            task.iconPixels->height, 0, PixmapFormat::RGBA, true
-        );
-      } else {
-        image->setSourceFile(
-            renderer, task.icon.path, {.targetSize = static_cast<int>(std::round(iconSize)), .mipmap = true}
-        );
-      }
-      const ImageLoadState iconState = image->loadState();
-      if (iconState != ImageLoadState::Failed) {
+      const bool iconReady = hasRawPixels
+          ? image->setSourceRaw(
+                renderer, task.iconPixels->rgba.data(), task.iconPixels->rgba.size(), task.iconPixels->width,
+                task.iconPixels->height, 0, PixmapFormat::RGBA, true
+            )
+          : image->setSourceFile(renderer, task.icon.path, static_cast<int>(std::round(iconSize)), true);
+      if (iconReady) {
         iconHost->addChild(std::move(image));
       } else {
         auto glyph = ui::glyph({

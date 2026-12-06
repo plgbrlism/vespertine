@@ -53,7 +53,7 @@ std::unique_ptr<TextSelectionLayout> ScaledRenderer::makeTextSelectionLayout(
 ) {
   assert(m_context != nullptr && "ScaledRenderer selection layout without a bound RenderContext");
   return m_context->makeTextSelectionLayoutScaled(
-      currentScale(), text, fontSize * currentTextScale(), font, maxWidth, maxLines, align, ellipsize, markup
+      currentScale(), text, fontSize, font, maxWidth, maxLines, align, ellipsize, markup
   );
 }
 

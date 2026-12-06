@@ -337,7 +337,7 @@ bool WindowSwitcherTile::refreshIcon(Renderer& renderer) {
     }
   } else {
     m_uploadedIconPixels.reset();
-    ready = m_icon->setSourceFile(renderer, m_iconPath, {.targetSize = m_iconTargetSize, .mipmap = true});
+    ready = m_icon->setSourceFile(renderer, m_iconPath, m_iconTargetSize, true);
   }
   m_icon->setVisible(ready);
   m_fallbackGlyph->setVisible(!ready);
