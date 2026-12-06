@@ -1586,6 +1586,9 @@ void Bar::onSecondTick() {
 }
 
 void Bar::reload() {
+  if (m_config == nullptr) {
+    return;
+  }
   noctalia::profiling::ScopedTimer t(kLog, "bar: reload (all instances)");
   kLog.info("reloading config");
   const auto previousBars = m_lastBars;
