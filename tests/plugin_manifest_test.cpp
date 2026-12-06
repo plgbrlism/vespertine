@@ -1632,7 +1632,7 @@ int main() {
   }
   TEST_CHECK(problems.size() == 15);
 
-  // `noctalia plugins lint` adds the checks that need the plugin directory or the bar's grammar.
+  // `vespertine plugins lint` adds the checks that need the plugin directory or the bar's grammar.
   const auto lintDir = root / "lint-dir";
   TEST_CHECK(writeManifest(
       lintDir / "plugin.toml",
@@ -1650,7 +1650,7 @@ int main() {
       "description_key = \"settings.missing\"\n"
       "default = 1\n"
   ));
-  TEST_CHECK(writeText(lintDir / "w.luau", "return noctalia.getConfig(\"size\")\n"));
+  TEST_CHECK(writeText(lintDir / "w.luau", "return vespertine.getConfig(\"size\")\n"));
   TEST_CHECK(writeText(lintDir / "translations" / "en.json", R"({"settings": {"size": "Size"}})"));
   const auto report = scripting::lintPluginDir(lintDir);
   TEST_CHECK(report.error.empty());

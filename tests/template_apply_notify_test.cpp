@@ -67,7 +67,7 @@ namespace {
   }
 
   void testUserTemplateRequiresPath(const std::filesystem::path& root) {
-    const auto configDir = root / "config" / "noctalia";
+    const auto configDir = root / "config" / "vespertine";
     const auto input = configDir / "input.tmpl";
     const auto gate = configDir / "installed";
     const auto gatedOutput = configDir / "app" / "theme.out";
@@ -125,7 +125,7 @@ namespace {
     const auto output = fixture / "theme.out";
     writeFile(input, "held theme\n");
     writeFile(
-        root / "config" / "noctalia" / "config.toml",
+        root / "config" / "vespertine" / "config.toml",
         "[theme.templates]\n"
         "enable_builtin_templates = false\n"
         "enable_community_templates = false\n"

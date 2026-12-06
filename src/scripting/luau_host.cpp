@@ -84,7 +84,7 @@ namespace {
   constexpr std::size_t kMaxIdleWatchesPerHost = 8;
   constexpr std::size_t kMaxNightLightWatchesPerHost = 8;
   constexpr std::size_t kMaxPendingUmbrielActionsPerHost = 16;
-  // noctalia.notify options; the same limits as panel.openContextMenu items.
+  // vespertine.notify options; the same limits as panel.openContextMenu items.
   constexpr std::size_t kNotifyMaxActionIdBytes = 128;
   constexpr std::size_t kNotifyMaxActionLabelBytes = 512;
   constexpr std::size_t kNotifyMaxCallbackBytes = 128;
@@ -869,7 +869,7 @@ namespace {
     return out;
   }
 
-  // Reads the optional options table of noctalia.notify/notifyError at `index`.
+  // Reads the optional options table of vespertine.notify/notifyError at `index`.
   scripting::ScriptNotifyActions readNotifyOptions(lua_State* L, int index, const char* api) {
     scripting::ScriptNotifyActions out;
     if (lua_isnoneornil(L, index)) {
@@ -940,7 +940,7 @@ namespace {
   int luau_notify(lua_State* L) {
     const char* title = luaL_checkstring(L, 1);
     const char* body = luaL_optstring(L, 2, "");
-    scripting::ScriptNotifyActions actions = readNotifyOptions(L, 3, "noctalia.notify");
+    scripting::ScriptNotifyActions actions = readNotifyOptions(L, 3, "vespertine.notify");
     if (auto* host = hostForState(L)) {
       host->scriptNotifyInfo(title, body, std::move(actions));
     } else {
@@ -952,7 +952,7 @@ namespace {
   int luau_notifyError(lua_State* L) {
     const char* title = luaL_checkstring(L, 1);
     const char* body = luaL_optstring(L, 2, "");
-    scripting::ScriptNotifyActions actions = readNotifyOptions(L, 3, "noctalia.notifyError");
+    scripting::ScriptNotifyActions actions = readNotifyOptions(L, 3, "vespertine.notifyError");
     if (auto* host = hostForState(L)) {
       host->scriptNotifyError(title, body, std::move(actions));
     } else {
@@ -1186,7 +1186,7 @@ namespace {
     std::size_t len = 0;
     const char* path = luaL_checklstring(L, 1, &len);
     if (len == 0) {
-      luaL_error(L, "noctalia.openPath: path must not be empty");
+      luaL_error(L, "vespertine.openPath: path must not be empty");
     }
     if (auto* host = hostForState(L)) {
       host->scriptOpenPath(resolveHostPath(host, std::string_view(path, len)).string());
@@ -1198,7 +1198,7 @@ namespace {
     std::size_t len = 0;
     const char* path = luaL_checklstring(L, 1, &len);
     if (len == 0) {
-      luaL_error(L, "noctalia.revealPath: path must not be empty");
+      luaL_error(L, "vespertine.revealPath: path must not be empty");
     }
     if (auto* host = hostForState(L)) {
       host->scriptRevealPath(resolveHostPath(host, std::string_view(path, len)).string());

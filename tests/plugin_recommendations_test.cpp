@@ -53,7 +53,7 @@ namespace {
 
     // Independent Python hmac/SHA256 vector: bytes 0..31, exact NUL-delimited domain and case-preserved key.
     constexpr std::string_view secret = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8";
-    TEST_CHECK(PluginRecommendations::voterToken(secret, *key) == "3O8AtAsynuUo7PrrWG-amxnGAZ34sRgI533XftCNGVU");
+    TEST_CHECK(PluginRecommendations::voterToken(secret, *key) == "mCMHfA0OrO4xls5zDZx_ZPOoI0TnUWqyBnaPCc_xI70");
     TEST_CHECK(
         PluginRecommendations::voterToken(secret, *key)
         != PluginRecommendations::voterToken(secret, "community:CaseAuthor/Case.Plugin")
