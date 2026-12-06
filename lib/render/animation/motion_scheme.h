@@ -56,5 +56,5 @@ public:
     static std::string_view toInternalId(MotionScheme scheme, SpringToken token) noexcept;
 
 private:
-    MotionConfig config_;
+    MotionConfig m_config;
 };

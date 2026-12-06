@@ -81,31 +81,31 @@ bool isSpatialToken(SpringToken token) noexcept
 
 SpringTokenResolver::SpringTokenResolver(MotionScheme scheme) noexcept
 {
-    config_.scheme = scheme;
+    m_config.scheme = scheme;
 }
 
 SpringTokenResolver::SpringTokenResolver(const MotionConfig& config) noexcept
-    : config_(config)
+    : m_config(config)
 {
 }
 
 MotionScheme SpringTokenResolver::scheme() const noexcept
 {
-    return config_.scheme;
+    return m_config.scheme;
 }
 
 void SpringTokenResolver::setScheme(MotionScheme scheme) noexcept
 {
-    config_.scheme = scheme;
+    m_config.scheme = scheme;
 }
 
 SpringSpec SpringTokenResolver::resolve(SpringToken token) const noexcept
 {
     const auto idx = tokenIndex(token);
-    SpringSpec spec = config_.overrides[idx]
-        ? *config_.overrides[idx]
-        : kSprings[schemeIndex(config_.scheme)][idx];
-    if (config_.reduce && isSpatialToken(token)) {
+    SpringSpec spec = m_config.overrides[idx]
+        ? *m_config.overrides[idx]
+        : kSprings[schemeIndex(m_config.scheme)][idx];
+    if (m_config.reduce && isSpatialToken(token)) {
         spec.dampingRatio = 1.0F;
     }
     return spec;
