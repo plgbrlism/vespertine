@@ -366,9 +366,9 @@ namespace scripting {
     // The manifest keeps gesture bindings as raw strings; the bar parses them when it builds the widget.
     for (const auto& entry : manifest->entries) {
       for (const auto& [gesture, action] : entry.widgetActions) {
-        if (!noctalia::bar::parseGestureKey(gesture).has_value()) {
+        if (!vespertine::bar::parseGestureKey(gesture).has_value()) {
           addManifestProblem(std::format("widget entry '{}': actions.{} is not a gesture", entry.id, gesture));
-        } else if (const auto parsed = noctalia::bar::parseWidgetAction(action); !parsed.has_value()) {
+        } else if (const auto parsed = vespertine::bar::parseWidgetAction(action); !parsed.has_value()) {
           addManifestProblem(std::format("widget entry '{}': actions.{}: {}", entry.id, gesture, parsed.error()));
         }
       }
