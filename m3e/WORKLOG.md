@@ -120,4 +120,14 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [REPO] garden tracks origin/garden; lazygit pushRemote origin pass
 [DOCS] m3e/upstream/*.md refreshed for master/garden topology pass
 [DOCS] 00-overview updated with 165/106 raw and 64/38 patch status pass
+[SYNC-TOOLING] .agents/skills/spec-upstream-sync/SKILL.md add reusable upstream sync skill pass
+[SYNC-TOOLING] .agents/fork-divergences.md seed divergence ledger at d7f9a82d1 pass
+[SYNC-TOOLING] AGENTS.md register spec-upstream-sync + ledger in file map pass
+[SYNC-2026-12] m3e/noctalia-v5-index.md add src/shell/backdrop/ entry pass
+[SYNC-2026-12] .agents/fork-divergences.md record 29 applied commits and deviations pass
+[SYNC-2026-12] m3e/noctalia-v5-index.md add i18n, mpris, notification, system, launcher, lock_surface entries pass
+[SYNC-2026-12] m3e/noctalia-v5-index.md add src/shell/wallpaper/ entry pass
+[SYNC-2026-12] garden synced to upstream b27a87ee4; 61 cherry-picks, 4 duplicates, 1 skip pass
+[SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA pass
+[SYNC-2026-12] full test suite 224 pass; role-alpha baseline lowered to 43 pass
 

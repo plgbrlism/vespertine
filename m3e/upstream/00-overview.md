@@ -5,21 +5,20 @@ Current branch topology and patch status for the vespertine fork against noctali
 | Field | Value |
 |---|---|
 | Upstream remote | `upstream` = `noctalia-dev/noctalia` |
-| Upstream ref | `upstream/main` at `230768446` |
-| Product branch | `master` at `e36a59f36`, tracks `origin/master` |
+| Upstream ref | `upstream/main` at `b27a87ee4` |
+| Product branch | `master` at `9cb7734d8`, tracks `origin/master` |
 | Product remote | `origin` = `plgbrlism/vespertine`, default `master` |
-| Staging branch | `garden` at `d130863c9`, tracks `origin/garden` |
+| Staging branch | `garden` at `961cb5a9f`, tracks `origin/garden` |
 | Upstream mirror | `upstream/noctalia` at `230768446`, tracks `upstream/main` |
+| Last synced SHA | `b27a87ee4`, recorded in `.agents/fork-divergences.md` |
 | Merge base (garden vs upstream) | `76637f9d4` |
-| Raw compare, master vs upstream | 165 ahead, 106 behind |
-| Raw compare, garden vs upstream | 162 ahead, 106 behind |
+| Raw compare, master vs upstream | 185 ahead, 260 behind |
+| Raw compare, garden vs upstream | 270 ahead, 260 behind |
 
-| Patch status of upstream vs garden | Count |
+| Patch status of upstream vs garden (`git cherry`) | Count |
 |---|---:|
-| Patch-identical, old cherry-picks | 64 |
-| Patch-different | 38 |
-| Patch-different with same subject in garden | 19 |
-| No same subject in garden | 19 |
+| Patch-equivalent | 126 |
+| Patch-different, including resolved cherry-picks | 123 |
 
 This directory decomposes the fork diff by subsystem. Narrative rationale lives in `m3e/spec.md` and `m3e/spec/12-revisions.md`.
 
@@ -37,4 +36,4 @@ This directory decomposes the fork diff by subsystem. Narrative rationale lives 
 
 Raw ahead/behind counts commit hashes. Cherry-picks create new hashes, so the numbers overstate unique work. Patch status is the useful signal.
 
-Generated 2026-11-20. Refresh after each upstream sync with `git fetch upstream && git rev-list --left-right --count master...upstream/main`.
+Generated 2026-12-06. Last upstream sync reached `b27a87ee4`; use `.agents/fork-divergences.md` last-synced SHA, not ahead/behind counts, to find new work.
