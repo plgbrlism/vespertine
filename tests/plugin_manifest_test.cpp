@@ -2,6 +2,7 @@
 #include "scripting/plugin_lint.h"
 #include "scripting/plugin_manifest.h"
 #include "scripting/plugin_panel_shell.h"
+#include "tests/test_check.h"
 
 #include <algorithm>
 #include <cmath>
