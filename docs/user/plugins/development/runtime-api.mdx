@@ -122,7 +122,7 @@ Requires <PluginApiBadge feature="notification-actions" />. The `options` table 
 Clicking a button dismisses the toast and calls the handler. Plugin notifications are toast-only, so buttons work only while the toast is visible, and `[notification] show_actions = false` hides them. The handler is looked up by name when the button is clicked, so it still works after a hot reload. Inside the handler, `openPath()` and `revealPath()` pass the click's activation token on, so the opened window gets focus.
 
 ```lua
-noctalia.notify("Recording saved", path, {
+vespertine.notify("Recording saved", path, {
   actions = {
     { id = "open", label = "Open" },
     { id = "reveal", label = "Show in folder" },
@@ -133,9 +133,9 @@ noctalia.notify("Recording saved", path, {
 
 function onSavedAction(id, savedPath)
   if id == "open" then
-    noctalia.openPath(savedPath)
+    vespertine.openPath(savedPath)
   else
-    noctalia.revealPath(savedPath)
+    vespertine.revealPath(savedPath)
   end
 end
 ```
@@ -293,18 +293,18 @@ Cores are in `/proc/stat` order. Offline cores are absent from that file, so the
 
 ## Subprocesses and environment
 
-| Method                                    | Returns         | Description                                                                                                                                                                                            |
-| ----------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `vespertine.runAsync(cmdOrArgv)`            | bool            | Starts a detached process and returns whether it launched. No output is captured.                                                                                                                      |
-| `vespertine.runAsync(cmdOrArgv, cb)`        | bool            | Runs a process with output capture, then calls `cb(result)`.                                                                                                                                           |
-| `vespertine.runStream(cmd, onLine)`         | bool            | Runs a long-lived shell command and calls `onLine(line)` for each stdout line.                                                                                                                         |
-| `vespertine.runInTerminal(cmd)`             | bool            | Starts a shell command in a terminal. Uses `$TERMINAL` when set (no `-e` in the value), otherwise discovers a terminal on `PATH`. See [Shell settings](/vespertine/configuration/shell/#shell-settings). |
-| `vespertine.commandExists(name)`            | bool            | Checks whether an executable is available on `PATH`.                                                                                                                                                   |
-| `vespertine.processMatches(cb, ...needles)` | bool            | Asynchronously checks running processes; `cb(matched)` receives a boolean.                                                                                                                             |
-| `vespertine.flatpakAppInstalled(id)`        | bool            | Checks whether a Flatpak app id is installed.                                                                                                                                                          |
-| `vespertine.portalAvailable()`              | bool            | Checks whether the desktop portal is available.                                                                                                                                                        |
-| `vespertine.getenv(name)`                   | string or `nil` | Reads an environment variable.                                                                                                                                                                         |
-| `vespertine.expandPath(path)`               | string          | Expands a path such as `~/Pictures` to an absolute user path.                                                                                                                                          |
+| Method                                    | Returns         | Description                                                                                                                                                                                          |
+| ----------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vespertine.runAsync(cmdOrArgv)`            | bool            | Starts a detached process and returns whether it launched. No output is captured.                                                                                                                    |
+| `vespertine.runAsync(cmdOrArgv, cb)`        | bool            | Runs a process with output capture, then calls `cb(result)`.                                                                                                                                         |
+| `vespertine.runStream(cmd, onLine)`         | bool            | Runs a long-lived shell command and calls `onLine(line)` for each stdout line.                                                                                                                       |
+| `vespertine.runInTerminal(cmd)`             | bool            | Starts a shell command in a terminal. Uses `$TERMINAL` when set (no `-e` in the value), otherwise discovers a terminal on `PATH`. See [Applications](/vespertine/configuration/general/#applications). |
+| `vespertine.commandExists(name)`            | bool            | Checks whether an executable is available on `PATH`.                                                                                                                                                 |
+| `vespertine.processMatches(cb, ...needles)` | bool            | Asynchronously checks running processes; `cb(matched)` receives a boolean.                                                                                                                           |
+| `vespertine.flatpakAppInstalled(id)`        | bool            | Checks whether a Flatpak app id is installed.                                                                                                                                                        |
+| `vespertine.portalAvailable()`              | bool            | Checks whether the desktop portal is available.                                                                                                                                                      |
+| `vespertine.getenv(name)`                   | string or `nil` | Reads an environment variable.                                                                                                                                                                       |
+| `vespertine.expandPath(path)`               | string          | Expands a path such as `~/Pictures` to an absolute user path.                                                                                                                                        |
 
 `runAsync()` accepts either a shell command string or an argument array. The argument-array form requires <PluginApiBadge feature="direct-argv" />. A string runs through `/bin/sh -c`. An argument array executes the program directly and passes every later value as one argument, without shell parsing. Use the argument-array form whenever settings, user input, paths, URLs, or other dynamic values are involved:
 
@@ -358,7 +358,7 @@ Filesystem paths resolve as follows: `~` expands to `$HOME`, absolute paths are 
 
 `vespertine.state` (below) lives only in memory - it is cleared when the plugin stops. To keep data across restarts, write it to a file. Do **not** persist inside `vespertine.pluginDir()`: for git-installed plugins that directory is a runtime copy that Vespertine rewrites on update, so anything you save there is lost.
 
-Use `vespertine.pluginDataDir()` instead. It returns a per-plugin folder that survives updates, is scoped to your plugin id, follows Vespertine's `VESPERTINE_STATE_HOME` override, and is created for you on first call.
+Use `vespertine.pluginDataDir()` instead. It returns a per-plugin folder that survives updates, is scoped to your plugin id, follows Vespertine's `NOCTALIA_STATE_HOME` override, and is created for you on first call.
 
 ```lua
 local dir = vespertine.pluginDataDir()

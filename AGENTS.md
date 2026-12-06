@@ -67,6 +67,7 @@ If a needed file is not in the index, stop and report — do not guess a path.
 | `m3e/noctalia-v5-index.md` | Subsystem → file map (replaces ARCHITECTURE.md) |
 | `m3e/facts/VG-NN-*.md` | Per-gate evidence |
 | `m3e/WORKLOG.md` | Append-only edit log |
+| `.agents/fork-divergences.md` | Intentional-divergence ledger + last-synced upstream SHA |
 
 ## Skills index
 
@@ -81,6 +82,7 @@ If a needed file is not in the index, stop and report — do not guess a path.
 | spec-review | Review diff vs invariants | Pass/fail table |
 | spec-handoff | Before context clears | ≤400-word handoff block |
 | spec-amend | Propose spec/index amendment | Diff + impact list |
+| spec-upstream-sync | Fetch + cherry-pick upstream with M3E divergence guard | Sync decision table + updated ledger |
 
 ## Session protocol
 

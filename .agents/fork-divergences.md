@@ -1,0 +1,205 @@
+# Fork divergence ledger
+
+Source of truth for intentional M3E divergences. Read before resolving any upstream conflict.
+
+## State
+
+| Field | Value |
+|---|---|
+| Fork branch | `garden`, tracks `origin/garden` |
+| Product branch | `master`, tracks `origin/master` |
+| Upstream ref | `upstream/main` |
+| Upstream remote | `noctalia-dev/noctalia` |
+| Last synced SHA | `b27a87ee4` (2026-12-05) |
+| Previous synced SHA | `d7f9a82d1` (2026-11-26) |
+| Merge base | `76637f9d4` |
+| Last reviewed | 2026-12-06 |
+| Method | `git cherry-pick -x` + ledger SHA; merge-base stays stale by design |
+
+Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behind counts, to find new work.
+
+## Divergences
+
+| Path | M3E divergence | Invariants | Upstream commits | Disposition | Last reviewed |
+|---|---|---|---|---|---|
+| `lib/ui/controls/button.{h,cpp}` | press morph radii, asymmetric rest radii, clamp, scale plumbing | SHP-CLAMP-001, SHP-SCALE-001, PHASE-002 | `83b42809f`, `7111f2f4`, `2feffcaf` | adapt `83b42809f`, skip others | 2026-12-06 |
+| `lib/ui/controls/slider.{h,cpp}`, `range_slider.{h,cpp}`, `lib/ui/builders.cpp` | M3E XS 7-Box layout, stop dots, `setScale()` | SHP-SCALE-001, INV-02 | none new | preserve | 2026-12-06 |
+| `lib/ui/controls/toggle.{h,cpp}`, `checkbox.{h,cpp}` | animated halo, centered glyph, state layer | PHASE-002, INV-02 | none new | preserve | 2026-12-06 |
+| `lib/ui/controls/input.cpp` | fork text path | PHASE-002, INV-02 | `c00c210fc`, `293c62657` | adapt | 2026-12-06 |
+| `lib/ui/controls/segmented.{h,cpp}` | separators removed, tab/ghost palettes | INV-02 | `66e7d017d` | adapt | 2026-12-06 |
+| `lib/ui/style.{h,cpp}`, `lib/ui/palette.h` | DesignSystem, Density, corner shape, M3 palette | INV-06, CFG-REFACTOR | `2feffcaf`, `c1249d5d` | skip | 2026-12-06 |
+| `lib/render` fractional scale | scale plumbing and pixel-grid snapping | SHP-SCALE-001, INV-01 | `42d39b416`, `91d4a386e`, `8ed1da7a9`, `893de5260` | adapt | 2026-12-06 |
+| `lib/render` blur, `src/shell/panel/panel_manager.cpp` | compositor blur aligned with reveal transform | INV-03, INV-04, PHASE-002 | `3ac0dd640`, `95540308b`, `ee0d1004a` | adapt | 2026-12-06 |
+| `src/config/*`, `src/app/application_services.cpp` | `[motion]`, `[accessibility]`, `[shell]`, migration v24 | INV-07, INV-09, CFG-REFACTOR | `2f3e3c4f`, `c1249d5d` | skip | 2026-12-06 |
+| `src/shell/bar/bar.cpp` | smart layer option, motion migration, null-config guard | INV-02, PHASE-002 | `184d2a156`, `96f4227fe`, `a81e34e7` | adapt `184d2a156`, `a81e34e7` already applied | 2026-12-06 |
+| `src/shell/control_center/tabs/*` | control center redesign, forecast alignment, Wi-Fi rows | INV-02 | `6246c873c`, `9887f3d45`, `79f78cf6` | adapt; `79f78cf6` already applied | 2026-12-06 |
+| `src/shell/dock/*` | dock model and magnification changes | INV-02 | `0d4a48d1b`, `ee0d1004a` | adapt | 2026-12-06 |
+| `src/scripting/plugin_*` | INV-08 plugin trust boundary, lint tolerances | INV-08 | `32a05d256`, `2ddbb8b64`, `66e7d017d`, `2b5d1517a` | adapt; `2b5d1517a` already applied | 2026-12-06 |
+| `src/theme/*`, `assets/templates/*` | M3 palettes and protected atomic writes | INV-06 | `87c63f1cc`, `8535e35c8`, `d2909a2d6` | adapt; `d2909a2d6` already applied | 2026-12-06 |
+| `m3e/`, `.agents/`, `AGENTS.md` | spec workflow, facts, skills, upstream docs | none | none | fork-only, never merge | 2026-12-06 |
+
+## Needs-customize queue
+
+| Upstream SHA | Subject | Path | Reason |
+|---|---|---|---|
+| `d2909a2d6` | fix(theme): support protected outputs while preserving atomic writes | `src/theme/*` | already applied as `4445da548`, verify then skip |
+| `2b5d1517a` | feat(plugins): make plugins lint report what the manifest loader tolerates | `src/scripting/plugin_lint.*` | already applied as `345e51b66`, verify then skip |
+| `4ac6ff818` | chore(flake): update flake.lock | `flake.lock` | already applied with resolved diff, verify then skip |
+| `58c4cb1cc` | chore: i18n update | `assets/translations/*` | already applied with resolved diff, verify then skip |
+| `42d39b416` | fix(render): lock logical-to-buffer scale during fractional-scale resizes | `lib/render/*` | SHP-SCALE-001 |
+| `91d4a386e` | fix(render): skip buffer-pixel snapping during scale transforms | `lib/render/*` | SHP-SCALE-001 |
+| `3ac0dd640` | fix(blur): fit blur regions to the drawn shape | `lib/render/*` | panel reveal blur |
+| `95540308b` | fix(blur): keep effect object for empty blur regions | `lib/render/*` | panel reveal blur |
+| `ee0d1004a` | fix(dock): keep empty blur region while auto-hidden | `src/shell/dock/*` | dock blur state |
+| `83b42809f` | fix(ui): draw button badges opaque | `lib/ui/controls/button.cpp` | M3E button redesign |
+| `c00c210fc` | fix(ui): preserve selection and undo history across Input preedit | `lib/ui/controls/input.cpp` | fork text path |
+| `293c62657` | fix(ui): center caret of empty centered Input | `lib/ui/controls/input.cpp` | fork text path |
+| `66e7d017d` | feat(plugins): expose ui.segmented exclusive button group to luau | `src/scripting/*`, `lib/ui/controls/segmented.cpp` | INV-08, M3E segmented |
+| `6246c873c` | refactor(control-center): make Wi-Fi rows collapsible | `src/shell/control_center/tabs/network_tab.cpp` | fork control center |
+| `9887f3d45` | feat(network): edit Wi-Fi autoconnect priority | `src/shell/control_center/tabs/network_tab.cpp` | fork control center |
+| `184d2a156` | fix: guard Bar::reload() against null ConfigService | `src/shell/bar/bar.cpp` | fork bar wiring |
+
+## Triage 2026-12-06
+
+66 commits after `d7f9a82d1`, synced through `b27a87ee4`. All decisions applied.
+
+| Class | Count | Action |
+|---|---:|---|
+| APPLIED | 4 | verify pair, skip |
+| SKIP | 1 | superseded by applied fork commit |
+| CLEAN | 4 | `git cherry-pick -x` |
+| I18N | 4 | merge by key, fork catalogs modified |
+| DOC | 15 | cherry-pick if docs/CI only, no `m3e/` paths |
+| ADAPT | 37 | `spec-design` -> approve -> edit -> test -> review |
+| FINAL | 1 | flake.lock bump after first fetch, applied last |
+
+| SHA | Class | Subject |
+|---|---|---|
+| `e7e434e5e` | DOC | docs: better splitting in subpages |
+| `e0edd282b` | ADAPT | fix(control-center): decode home media art at its drawn size |
+| `f910857fe` | SKIP | Revert "fix(theme): write template outputs atomically" |
+| `5777a370c` | DOC | docs(shell): remove "moved to" sections |
+| `d2909a2d6` | APPLIED | fix(theme): support protected outputs while preserving atomic writes |
+| `17e51bdbc` | I18N | i18n: update + new swedish translation |
+| `c00c210fc` | ADAPT | fix(ui): preserve selection and undo history across Input preedit (#5567) |
+| `293c62657` | ADAPT | fix(ui): center the caret of an empty centered Input |
+| `87c63f1cc` | ADAPT | feat(theme): support for dark and light theme in a single template |
+| `42d39b416` | ADAPT | fix(render): lock logical-to-buffer scale during fractional-scale resizes |
+| `8ed1da7a9` | ADAPT | fix(wayland): set viewport source only with a matching buffer |
+| `e8061a1a6` | ADAPT | perf: share wallpaper textures and icon plans, free idle GPU and launcher memory |
+| `2b5d1517a` | APPLIED | feat(plugins): make `plugins lint` report what the manifest loader tolerates |
+| `4ac6ff818` | APPLIED | chore(flake): update flake.lock |
+| `646d6a15a` | ADAPT | fix(wallpaper): keep KDE transitions above Plasma desktop |
+| `83b42809f` | ADAPT | fix(ui): draw button badges opaque |
+| `893de5260` | ADAPT | fix(wayland): match viewport source crop to the swapped EGL buffer |
+| `e02e6176f` | I18N | i18n: add Thai (th) catalog and language option |
+| `3344e3df6` | ADAPT | fix(launcher): close on repeated panel-toggle with context |
+| `9821cc374` | ADAPT | feat(virtual-grid): add a horizontal content inset that counts as background |
+| `66e7d017d` | ADAPT | feat(plugins): expose ui.segmented exclusive button group to luau (#5525) |
+| `b32f18bed` | ADAPT | fix(desktop-widgets): route keys to focused editor surface (#5597) |
+| `9887f3d45` | ADAPT | feat(network): edit Wi-Fi autoconnect priority from the Network tab |
+| `feeb7afb3` | CLEAN | fix(i18n): return empty text for an empty key |
+| `59732700a` | ADAPT | settings: default plugin store sort to most recommended, show spinner while catalog loads |
+| `6246c873c` | ADAPT | refactor(control-center): make Wi-Fi rows collapsible like Bluetooth devices |
+| `65ad12fde` | ADAPT | feat(ui): support sections in virtual grids |
+| `91d4a386e` | ADAPT | fix(render): skip buffer-pixel snapping during scale transforms (#5593) |
+| `8535e35c8` | ADAPT | perf(theme): apply templates after the wallpaper transition finishes |
+| `954c74ef5` | DOC | docs(security): add trusted maintainer signing key |
+| `d8a0204aa` | ADAPT | docs(README): link maintainers |
+| `be84266f1` | DOC | ci(release): enforce approved OpenPGP tag signatures |
+| `08c4d5094` | DOC | chore: just format |
+| `32a05d256` | CLEAN | fix(plugins): match installed plugins by manifest id, not repo subdir |
+| `9c0d842d5` | ADAPT | fix(screenshot): make annotation Copy and Save finish the delivery |
+| `8e6569162` | ADAPT | feat(text): rasterize color markup in full color |
+| `11159d153` | ADAPT | feat(ui): add body-size text option to ContextMenuControl |
+| `58c4cb1cc` | APPLIED | chore: i18n update |
+| `576f71171` | I18N | i18n: add missing config-get and config-set action strings |
+| `a9e812ed7` | I18N | i18n: translate glyph picker categories |
+| `ee0d1004a` | ADAPT | fix(dock): keep an empty blur region while auto-hidden (#5545) |
+| `95540308b` | ADAPT | fix(blur): keep the effect object for empty blur regions and release it only when compositor blur is off |
+| `3ac0dd640` | ADAPT | fix(blur): fit blur regions to the drawn shape instead of rounding outward |
+| `2ade1c4a6` | ADAPT | fix(i18n): retain catalogs through process teardown |
+| `6d69f39cd` | ADAPT | fix(settings): size picker rows to fit their text |
+| `8edd53891` | ADAPT | ui(settings): simplify widget picker rows |
+| `6529ee274` | DOC | docs(installation): update aerynOS moss guidance |
+| `2ddbb8b64` | ADAPT | fix(plugins): prevent local source browsing crashes |
+| `16e4fbe50` | CLEAN | fix(glyph-picker): scroll to selected glyph on initial layout (#5639) |
+| `0d4a48d1b` | ADAPT | fix(dock): limit magnification input padding to hover (#5648) |
+| `a63b55034` | ADAPT | feat(ui): add read-only selectable labels (#5647) |
+| `88d257fd2` | ADAPT | feat(ui): add selectableLabel builder (#5652) |
+| `ee1cdf57a` | ADAPT | feat(wayland): consume umbriel-toplevel-icon-v1 for dock, taskbar, and switcher (#5651) |
+| `3db7b86b6` | DOC | chore(lint): move the clang-tidy header filter into .clang-tidy (#5490) |
+| `94c8b6b3b` | DOC | ci: shrink the ccache and link faster |
+| `ba8189fbb` | DOC | ci: tidy only changed sources on PRs and run Fedora on main only |
+| `9b13e702c` | DOC | ci: reject tool credit lines in commit messages |
+| `dfc72ba91` | DOC | docs: add missing mango layer options |
+| `337425646` | DOC | ci: check only what a squash merge keeps for tool credits |
+| `da30b2e5e` | DOC | ci: trust the workspace before diffing in the tidy step |
+| `cddb53b5d` | DOC | ci: tidy the sources that include changed headers on PRs |
+| `184d2a156` | ADAPT | fix: guard Bar::reload() against null ConfigService pointer (#5658) |
+| `2cf300a7e` | CLEAN | fix(hyprland): resync active workspaces after moving a workspace to another monitor (#5637) |
+| `63988d77e` | ADAPT | fix(sysmon): exclude reserved blocks from disk used percent (#5621) |
+| `8ec4e50f1` | DOC | ci: diff tidy targets against the merge commit's first parent |
+
+Special rules:
+
+| SHA | Rule |
+|---|---|
+| `2ade1c4a6` | drop the `ARCHITECTURE.md` hunk, never modify that file |
+| `f910857fe` | superseded by applied `d2909a2d6` |
+| `e02e6176f`, `a9e812ed7` | fork catalogs modified, merge by key |
+| `e8061a1a6`, `ee1cdf57a` | large multi-surface, split review by subsystem |
+| `32a05d256` | conflict on fork test style, resolved and applied |
+
+## Applied low-risk batch 2026-12-06
+
+23 commits applied as `cherry-pick -x`. Conflicts resolved:
+
+| Commit | File | Resolution |
+|---|---|---|
+| `e7e434e5e` | `docs/user/bar/index.mdx` | kept fork detail, added `auto_hide_delay_ms` and `auto_hide_reserve_space` |
+| `5777a370c` | `docs/user/configuration/shell.mdx` | kept fork settings docs |
+| `17e51bdbc` | `assets/translations/sv.json` | upstream Swedish catalog, reinserted 4 fork settings keys |
+| `32a05d256` | `tests/plugin_lifecycle_test.cpp` | fork `expect` style, added `other/plugin` case |
+
+Verification: `just build debug` pass; 4 targeted meson tests pass.
+
+## ADAPT applied 2026-12-06
+
+| Commit | File | Resolution | Verification |
+|---|---|---|---|
+| `e0edd282b` | `src/shell/control_center/tabs/home_tab.cpp` | clean cherry-pick, `m_mediaArt->layout()` in Layout | spec-review pass |
+| `c00c210fc` | `tests/input_composition_test.cpp` | kept fork `require`, added upstream `PangoRenderer` and `TEST_CHECK`, removed duplicate success print | `input_composition` pass, spec-review pass |
+| `293c62657` | `lib/ui/controls/input.cpp` | clean cherry-pick | `input_composition` pass, spec-review pass |
+| `87c63f1cc` | `assets/templates/luciole/colors.toml`, docs | clean cherry-pick | 3 template/theme tests pass, spec-review pass |
+| `42d39b416` | `render_context.cpp`, `render_target.*`, `surface.*`, cairo test | kept fork `ScaledRenderer::bufferScale()`, dropped `m_frameTextScale` and explicit bufferScale arg until `CairoTextRenderer::draw` gains the parameter, deferred upstream test requiring missing `render_math.h` | `cairo_text_renderer`, `wayland_output_scale` pass, spec-review pass |
+| `8ed1da7a9` | `surface.{h,cpp}`, `backdrop_surface.cpp` | clean cherry-pick after index amendment for `src/shell/backdrop/` | `wayland_output_scale`, `compositor_template_config` pass, spec-review pass |
+| `e8061a1a6` | 26 files across render, wallpaper, launcher, notification, icon | kept upstream per-call blur scratch, dropped dead fork `renderBackdropFrame`; took upstream notification bounds constants; index amended for 6 directories | `notification_history_image_bounds`, `cairo_text_renderer`, `wayland_output_scale` pass, spec-review pass |
+| `646d6a15a` | `wallpaper.cpp`, KDE docs | clean cherry-pick after index amendment for `src/shell/wallpaper/` | `wayland_output_scale`, `compositor_template_config` pass, spec-review pass |
+| `83b42809f` | `lib/ui/controls/button.cpp` | clean cherry-pick, opaque badge fill | `button_layout`, `button_shape`, `button_row_group`, `design_system` pass, spec-review pass |
+| `893de5260` | `gles_render_backend.cpp`, `render_target.h`, `surface.{h,cpp}`, backdrop files | took upstream `<optional>`/`<utility>` includes, kept fork `bufferScale()` | full build pass, 3 scale tests pass, spec-review pass |
+
+## Remaining ADAPT applied
+
+| Commit | Resolution |
+|---|---|
+| `3344e3df6`, `9821cc374`, `b32f18bed`, `9887f3d45`, `59732700a`, `65ad12fde`, `6d69f39cd`, `8edd53891`, `ee0d1004a`, `95540308b`, `3ac0dd640`, `0d4a48d1b`, `a63b55034`, `88d257fd2`, `184d2a156`, `63988d77e` | applied with per-commit build/test review |
+| `66e7d017d` | API level kept at 57 in fork chain, not upstream 60; added missing `test_check.h` include |
+| `6246c873c` | adapted expandable-row helpers to fork `Collapsible` and `ButtonProps` APIs |
+| `8535e35c8` | added `requires_path` to config struct, schema and template root; updated roundtrip golden floats |
+| `8e6569162` | no `CairoTextRenderer::draw` signature change upstream; explicit bufferScale arg permanently dropped |
+| `11159d153` | dropped upstream `entry.glyph` support absent from fork |
+| `2ade1c4a6` | `ARCHITECTURE.md` hunk reverted per AGENTS.md |
+| `9c0d842d5` | ported deprecated screenshot-key removals into merged schema/registry, deleted stale split files |
+| `ee1cdf57a` | adapted raw-icon, text-scale, blur-region and test constructor APIs to fork |
+| `b27a87ee4` | flake.lock bumped to upstream lock after second fetch |
+
+Final verification: `just build debug` pass; `just test debug` 224 pass / 0 fail; `just role-alpha-check` pass at baseline 43; `just lint debug` and `just format-check` still report pre-existing fork diagnostics.
+
+## Sync history
+
+| Date | Upstream SHA | Result | Notes |
+|---|---|---|---|
+| 2026-11-20 | `230768446` | 64 patch-identical, 38 patch-different | decisions recorded in `m3e/upstream/*.md` |
+| 2026-11-26 | `d7f9a82d1` | cherry-picked through 2026-11-26 | 22 unpushed commits on `garden` |
+| 2026-12-06 | `b27a87ee4` | sync complete | 4 duplicates, 1 skip, 61 cherry-picks; last-synced SHA advanced |

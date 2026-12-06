@@ -13,7 +13,7 @@ For most people, the important rule is simple: put your own configuration in `~/
 
 Your hand-written config lives in:
 
-- `$VESPERTINE_CONFIG_HOME/vespertine/`
+- `$NOCTALIA_CONFIG_HOME/vespertine/`
 - `$XDG_CONFIG_HOME/vespertine/`
 - or `~/.config/vespertine/`
 
@@ -39,13 +39,13 @@ You can also split things up if you like tidy dotfiles:
 
 GUI-managed overrides live in:
 
-- `$VESPERTINE_STATE_HOME/vespertine/settings.toml`
+- `$NOCTALIA_STATE_HOME/vespertine/settings.toml`
 - `$XDG_STATE_HOME/vespertine/settings.toml`
 - or `~/.local/state/vespertine/settings.toml`
 
 Vespertine writes this file when you change settings through the UI, setup flows, IPC-backed controls, and other runtime actions that need to persist. If the file is a symbolic link, Vespertine writes through to the link target and keeps the link in place.
 
-`VESPERTINE_CONFIG_HOME` and `VESPERTINE_STATE_HOME` have the same "home root" shape as the XDG variables. For example, `VESPERTINE_CONFIG_HOME=/tmp/profile` reads `/tmp/profile/vespertine/`. Use these Vespertine-specific variables when you want a separate shell profile without changing the environment inherited by apps launched from Vespertine.
+`NOCTALIA_CONFIG_HOME` and `NOCTALIA_STATE_HOME` have the same "home root" shape as the XDG variables. For example, `NOCTALIA_CONFIG_HOME=/tmp/profile` reads `/tmp/profile/vespertine/`. Use these Vespertine-specific variables when you want a separate shell profile without changing the environment inherited by apps launched from Vespertine.
 
 ### System defaults
 
@@ -157,7 +157,7 @@ It comes down to **three storage owners**:
 - **Vespertine's** - `~/.local/state/vespertine/` (GUI overrides, UI state, plugin repo caches, exported plugin files, and downloaded catalogs).
 - **Credential provider's** - durable calendar credentials and the encrypted storage master key managed by Secret Service, or explicit credential/key files managed by an external provisioner such as agenix. Deleting Vespertine's state directory does not remove them.
 
-Every path honors the relevant standard `XDG_CONFIG_HOME` / `XDG_STATE_HOME` / `XDG_DATA_HOME` / `XDG_CACHE_HOME` variable (and the `VESPERTINE_CONFIG_HOME` / `VESPERTINE_STATE_HOME` / `VESPERTINE_DATA_HOME` overrides where applicable).
+Every path honors the relevant standard `XDG_CONFIG_HOME` / `XDG_STATE_HOME` / `XDG_DATA_HOME` / `XDG_CACHE_HOME` variable (and the `NOCTALIA_CONFIG_HOME` / `NOCTALIA_STATE_HOME` / `NOCTALIA_DATA_HOME` overrides where applicable).
 
 ## Exporting config
 
@@ -212,7 +212,7 @@ Run the validator to catch problems before they silently take effect:
 vespertine config validate
 ```
 
-With no argument it checks the merged configuration exactly as the shell loads it: every `*.toml` in `~/.config/vespertine/` (or `$VESPERTINE_CONFIG_HOME`), then the `settings.toml` overrides in `~/.local/state/vespertine/`. Pass a directory to validate just that directory's `*.toml` files instead:
+With no argument it checks the merged configuration exactly as the shell loads it: every `*.toml` in `~/.config/vespertine/` (or `$NOCTALIA_CONFIG_HOME`), then the `settings.toml` overrides in `~/.local/state/vespertine/`. Pass a directory to validate just that directory's `*.toml` files instead:
 
 ```sh
 vespertine config validate ./my-config-dir
@@ -251,7 +251,7 @@ There the file is shown relative to your config directory (or as a bare file nam
 
 ## Where next?
 
-- [Shell](/vespertine/configuration/shell/) covers global behavior like fonts, scale, shadows, OSD, and keybinds.
+- [Shell](/vespertine/configuration/shell/) indexes global settings: [General](/vespertine/configuration/general/), [Look and feel](/vespertine/configuration/appearance/) (fonts, shadows), [Panels](/vespertine/configuration/panels/), [OSD](/vespertine/desktop/osd/) and [keybinds](/vespertine/configuration/keybinds/).
 - [Hooks](/vespertine/automation/hooks/) covers advanced event-driven automation.
 - [Bars](/vespertine/bar/) and [Widgets](/vespertine/bar/widgets/) cover the top or side bar and everything inside it.
 - [Dock](/vespertine/dock/) covers the optional app dock.

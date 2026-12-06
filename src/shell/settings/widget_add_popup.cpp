@@ -175,7 +175,7 @@ namespace settings {
           SearchPickerOption{
               .value = entry.value,
               .label = entry.label,
-              .description = entry.description,
+              .description = entry.value,
               .enabled = true,
               .icon = entry.icon,
           }
@@ -196,7 +196,7 @@ namespace settings {
             SearchPickerOption{
                 .value = entry.value,
                 .label = entry.label,
-                .description = i18n::tr("settings.entities.widget.picker.instance-description", "type", entry.value),
+                .description = entry.value,
                 .enabled = true,
                 .icon = entry.icon,
             }

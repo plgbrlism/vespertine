@@ -374,6 +374,8 @@ foreach _p : [
     'protocols/hyprland-focus-grab-v1.xml'],
   ['hyprland-toplevel-mapping-v1',
     'protocols/hyprland-toplevel-mapping-v1.xml'],
+  ['umbriel-toplevel-icon-v1',
+    'protocols/umbriel-toplevel-icon-v1.xml'],
   ['wlr-gamma-control-unstable-v1',
     'protocols/wlr-gamma-control-unstable-v1.xml'],
   ['wlr-screencopy-unstable-v1',
@@ -532,6 +534,7 @@ _vespertine_sources = files(
   'src/notification/notification_filter.cpp',
   'src/notification/notification_display_name.cpp',
   'src/notification/notification_history_store.cpp',
+  'src/notification/notification_image.cpp',
   'src/pipewire/pipewire_service.cpp',
   'src/pipewire/pipewire_error.cpp',
   'src/pipewire/audio_glyphs.cpp',
@@ -1165,6 +1168,7 @@ if build_tests
   # Tests of lib/ code link only the UI library (and its codec pack).
   _ui_test_names = [
     'cairo_text_renderer',
+    'selectable_label',
     'context_menu_control',
     'stepper_input',
     'grid_item_cursor',
@@ -1305,6 +1309,7 @@ if build_tests
     'plugin_app_icon_path',
     'plugin_bindings',
     'plugin_catalog',
+    'plugin_file_cache',
     'plugin_file_privacy',
     'plugin_git_export',
     'plugin_gpu_monitoring',
@@ -1339,6 +1344,7 @@ if build_tests
     'template_apply_shutdown',
     'template_hook_async',
     'template_hook_runner',
+    'template_output',
     'theme_shell_mode',
     'time_format',
     'tooltip_border',
@@ -1362,6 +1368,7 @@ if build_tests
     'window_minimize_state',
     'window_switcher_membership',
     'window_switcher_shortcut_state',
+    'window_switcher_tile_icon',
     'workspace_alert_service',
     'workspaces_widget',
   ]

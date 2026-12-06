@@ -162,7 +162,7 @@ Find answers to common setup and troubleshooting questions for Vespertine.
 
   In text config, the main keys are `shell.ui_scale`, `[bar.<name>].scale`, and `[widget.<name>].scale`.
 
-  See [Shell settings](/vespertine/configuration/shell/#shell-settings) and [Bars](/vespertine/bar/).
+  See [Accessibility](/vespertine/configuration/general/#accessibility) and [Bars](/vespertine/bar/).
 </FaqItem>
 
 <FaqItem question="How do I turn off blur behind a transparent bar?">
@@ -270,7 +270,7 @@ Find answers to common setup and troubleshooting questions for Vespertine.
 
   3. Watch where the stream goes: keep `pw-top` open and run `vespertine msg volume-up 5`. A `vespertine-sound` node should appear on your output device.
 
-  4. Run Vespertine with `VESPERTINE_LOG_LEVEL=debug` to log each sound stream's state changes and node id (use `wpctl inspect <id>`). A warning that a stream "was never linked to an output" means WirePlumber found no sink for it.
+  4. Run Vespertine with `NOCTALIA_LOG_LEVEL=debug` to log each sound stream's state changes and node id (use `wpctl inspect <id>`). A warning that a stream "was never linked to an output" means WirePlumber found no sink for it.
 
   Effect chains such as EasyEffects may not process notification streams, so they play without its gain. Also note that `sound_volume = 0.5` is about -13 dB because of the perceptual curve.
 </FaqItem>
@@ -323,7 +323,7 @@ Find answers to common setup and troubleshooting questions for Vespertine.
 
   If the log says `vespertine-pam-helper not found`, the installation is incomplete: the helper must be installed next to the `vespertine` binary or in `<libexecdir>/vespertine/`.
 
-  If Vespertine was built on another system than the one it runs on (for example installed through Nix on Ubuntu, Debian, or Arch), its own `vespertine-pam-helper` links a libpam that cannot use your distribution's `/etc/pam.d`, and every password is rejected. Build the helper on the host (`meson setup build && meson compile -C build vespertine-pam-helper`, from the same Vespertine version) and set `VESPERTINE_PAM_HELPER_PATH` to its absolute path in the environment Vespertine starts from, such as your compositor's autostart or `home.sessionVariables`.
+  If Vespertine was built on another system than the one it runs on (for example installed through Nix on Ubuntu, Debian, or Arch), its own `vespertine-pam-helper` links a libpam that cannot use your distribution's `/etc/pam.d`, and every password is rejected. Build the helper on the host (`meson setup build && meson compile -C build vespertine-pam-helper`, from the same Vespertine version) and set `NOCTALIA_PAM_HELPER_PATH` to its absolute path in the environment Vespertine starts from, such as your compositor's autostart or `home.sessionVariables`.
 </FaqItem>
 
 <FaqItem question="Does the lock screen engage before suspend?">

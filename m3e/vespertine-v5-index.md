@@ -11,6 +11,7 @@ Regenerate only via the spec-verify or spec-amend skills.
 - `lib/wayland/surface.cpp` — Surface::requestFrameTick() (line 1146); per-surface frame request
 - `src/theme/theme_service.cpp` — AnimationManager::tick() call site (line 631)
 - `src/shell/lockscreen/lockscreen_widgets_host.cpp` — per-widget AnimationManager, tick() at line 334
+- `src/shell/lockscreen/lock_surface.*` — lock surface render and scale path
 - `src/shell/desktop/desktop_widget.h` — widget-level requestFrameTick() wrapper (line 113)
 - `lib/ui/controls/` — controls animate through `AnimationManager`
 - Invariants: PHASE-001, MOT-SPRING-001, MOT-INT-001, MOT-DT-001, MOT-IDLE-001, MOT-REDUCE-001, LIB-001
@@ -98,6 +99,8 @@ Regenerate only via the spec-verify or spec-amend skills.
 
 - `lib/wayland` — protocol transport, plain xdg-toplevel globals
 - `src/shell/wayland/` — shell-only compositor extensions and layer shell
+- `src/shell/backdrop/` — backdrop surface render and buffer-swap path
+- `src/shell/wallpaper/` — wallpaper layer and per-output instances
 - Invariants: INV-01
 - Work items: none
 ---
@@ -111,12 +114,17 @@ Regenerate only via the spec-verify or spec-amend skills.
 ---
 ## Services
 
+- `lib/i18n/` — i18n service and catalog loading
+- `src/dbus/mpris/` — MPRIS art and image transport
+- `src/notification/` — notification history and image handling
+- `src/system/` — icon resolver and system services
 - `<verify>` — idle, PipeWire, clipboard, brightness, weather paths not stated
 - Invariants: none
 - Work items: none
 ---
 ## Launcher
 
+- `src/launcher/` — launcher providers and catalog dispatch
 - `third_party/fzy` — vendored fuzzy scoring
 - `src/shell/controls/` — SearchPicker control used by launcher
 - `<verify>` — launcher core and provider dispatch path not stated

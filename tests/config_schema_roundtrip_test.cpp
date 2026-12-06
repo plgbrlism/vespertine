@@ -587,8 +587,6 @@ location = "https://example.invalid/bad"
     c.shell.screenshot.directory = "/shots";
     c.shell.screenshot.pipeToCommand = true;
     c.shell.screenshot.skipAnnotateOnCopySave = true;
-    c.shell.screenshot.closeOnSave = false; // non-default (default is true) so the round-trip exercises it
-    c.shell.screenshot.copyOnClose = true;
     c.shell.screenshot.appendModeSuffix = false; // non-default (default is true) so the round-trip exercises it
     c.shell.screenshot.regionModifier = ScreenshotRegionModifier::Space;
     c.shell.screenshot.regionBorderWidth = 4.0F;
@@ -632,6 +630,7 @@ location = "https://example.invalid/bad"
             ThemeConfig::TemplateInputPathModesConfig{"/d.png", "/l.png"},
             {"/out1", "/out2"},
             "/dyn",
+            "",
             "compareX",
             {{"c1", "#aabbcc"}},
             "pre",
@@ -1183,7 +1182,7 @@ int main() {
 auto_hide = true
 auto_hide_delay_ms = 300000
 auto_hide_reserve_space = false
-background_opacity = 0.85000002384185791
+background_opacity = 0.8500000238418579
 border = "#123456"
 border_width = 2.0
 capsule = true
@@ -1191,7 +1190,7 @@ capsule_border = "#111213"
 capsule_border_width = 2.5
 capsule_fill = "#ABCDEF"
 capsule_foreground = "#FEDCBA"
-capsule_opacity = 0.89999997615814209
+capsule_opacity = 0.8999999761581421
 capsule_padding = 16.0
 capsule_radius = 12.0
 capsule_thickness = 0.5
@@ -1249,7 +1248,7 @@ widget_spacing = 8
     auto_hide = false
     auto_hide_delay_ms = 5000
     auto_hide_reserve_space = false
-    background_opacity = 0.69999998807907104
+    background_opacity = 0.699999988079071
     border = "#A1A2A3"
     border_width = 3.0
     capsule = false
@@ -1317,7 +1316,7 @@ widget_spacing = 8
         foreground = "#0C0B0A"
         id = "ogrp"
         members = [ "volume" ]
-        opacity = 0.60000002384185791
+        opacity = 0.6000000238418579
         padding = 18.0
         radius = 9.0
 
@@ -1331,7 +1330,7 @@ widget_spacing = 8
     foreground = "#444546"
     id = "grp1"
     members = [ "clock", "weather" ]
-    opacity = 0.80000001192092896
+    opacity = 0.800000011920929
     padding = 20.0
     radius = 14.0
     widget_spacing = 10)";

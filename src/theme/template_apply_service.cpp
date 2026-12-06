@@ -117,6 +117,9 @@ namespace vespertine::theme {
         if (!userTemplate.outputPathDynamic.empty()) {
           templateTable.insert_or_assign("output_path_dynamic", userTemplate.outputPathDynamic);
         }
+        if (!userTemplate.requiresPath.empty()) {
+          templateTable.insert_or_assign("requires_path", userTemplate.requiresPath);
+        }
         if (!userTemplate.compareTo.empty()) {
           templateTable.insert_or_assign("compare_to", userTemplate.compareTo);
         }
@@ -231,6 +234,19 @@ namespace vespertine::theme {
   void TemplateApplyService::setWarningCallback(std::function<void(std::string_view)> callback) const {
     std::scoped_lock lock(m_mutex);
     m_warningCallback = std::move(callback);
+  }
+
+  void TemplateApplyService::setHeld(bool held) const {
+    {
+      std::scoped_lock lock(m_mutex);
+      if (m_held == held) {
+        return;
+      }
+      m_held = held;
+    }
+    if (!held) {
+      m_cv.notify_one();
+    }
   }
 
   void TemplateApplyService::apply(
@@ -649,6 +665,9 @@ namespace vespertine::theme {
             quietUntil = std::chrono::steady_clock::now() + kRequestQuietWindow;
           }
         }
+
+        // A held service applies nothing until released; the newest request is kept.
+        m_cv.wait(lock, [this] { return m_shutdown || !m_held; });
 
         if (m_shutdown) {
           return;

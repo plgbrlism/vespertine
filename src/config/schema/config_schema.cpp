@@ -1315,6 +1315,7 @@ namespace vespertine::config::schema {
               }
           ),
           field(&UserTemplate::outputPathDynamic, "output_path_dynamic"),
+          field(&UserTemplate::requiresPath, "requires_path"),
           field(&UserTemplate::compareTo, "compare_to"),
           // colors_to_compare: array of { name, color }; emitted only when non-empty.
           custom<UserTemplate>(
@@ -1686,9 +1687,6 @@ namespace vespertine::config::schema {
           field(&ShellConfig::ScreenshotConfig::showCursor, "show_cursor"),
           field(&ShellConfig::ScreenshotConfig::annotate, "annotate"),
           field(&ShellConfig::ScreenshotConfig::skipAnnotateOnCopySave, "skip_annotate_on_copy_save"),
-          field(&ShellConfig::ScreenshotConfig::closeOnCopy, "close_on_copy"),
-          field(&ShellConfig::ScreenshotConfig::closeOnSave, "close_on_save"),
-          field(&ShellConfig::ScreenshotConfig::copyOnClose, "copy_on_close"),
           field(&ShellConfig::ScreenshotConfig::pipeToCommand, "pipe_to_command"),
           field(&ShellConfig::ScreenshotConfig::pipeCommand, "pipe_command"),
           field(&ShellConfig::ScreenshotConfig::directory, "directory"),

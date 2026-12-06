@@ -322,5 +322,11 @@
     "noctaliaVersion": null,
     "feature": "notification-actions",
     "introduced": "Action buttons on `noctalia.notify` and `noctalia.notifyError` through an options table (`actions`, `onAction`, `context`), plus `noctalia.openPath` and `noctalia.revealPath` for opening a file or showing it selected in the file manager."
+  },
+  {
+    "level": 57,
+    "noctaliaVersion": null,
+    "feature": "ui-segmented",
+    "introduced": "`ui.segmented`, an exclusive button group (segmented control) for mutually exclusive options, with `options` (strings or `{ label, value?, glyph?, tooltip? }` tables), `selectedIndex`, `enabled`, and `onChange` props (which reports the selected option's value)."
   }
 ]

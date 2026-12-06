@@ -2277,25 +2277,6 @@ namespace settings {
         "screenshot annotate annotation skip copy save region quick"
     ));
     entries.push_back(makeEntry(
-        SettingsSection::Screenshot, "screenshot-annotation",
-        tr("settings.schema.shell.screenshot-close-on-copy.label"),
-        tr("settings.schema.shell.screenshot-close-on-copy.description"), {"shell", "screenshot", "close_on_copy"},
-        ToggleSetting{cfg.shell.screenshot.closeOnCopy}, "screenshot annotation close copy clipboard exit"
-    ));
-    entries.push_back(makeEntry(
-        SettingsSection::Screenshot, "screenshot-annotation",
-        tr("settings.schema.shell.screenshot-close-on-save.label"),
-        tr("settings.schema.shell.screenshot-close-on-save.description"), {"shell", "screenshot", "close_on_save"},
-        ToggleSetting{cfg.shell.screenshot.closeOnSave}, "screenshot annotation close save exit"
-    ));
-    entries.push_back(makeEntry(
-        SettingsSection::Screenshot, "screenshot-annotation",
-        tr("settings.schema.shell.screenshot-copy-on-close.label"),
-        tr("settings.schema.shell.screenshot-copy-on-close.description"), {"shell", "screenshot", "copy_on_close"},
-        ToggleSetting{cfg.shell.screenshot.copyOnClose}, "screenshot annotation cancel copy clipboard close exit"
-    ));
-
-    entries.push_back(makeEntry(
         SettingsSection::Screenshot, "screenshot-output",
         tr("settings.schema.shell.screenshot-copy-to-clipboard.label"),
         tr("settings.schema.shell.screenshot-copy-to-clipboard.description"),
