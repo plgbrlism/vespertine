@@ -99,6 +99,8 @@ namespace control_center {
         .glyph = std::move(glyph),
         .glyphSize = Style::fontSizeBody * scale,
         .variant = variant,
+        .minWidth = Style::controlHeightSm * scale,
+        .minHeight = Style::controlHeightSm * scale,
         .padding = Style::spaceXs * scale,
         .radius = Style::scaledRadiusSm(scale),
         .onClick = std::move(onClick),
