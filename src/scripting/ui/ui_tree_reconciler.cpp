@@ -570,9 +570,10 @@ namespace ui {
                                                                  "fillProgress"};
       static const std::unordered_set<std::string> kGlyph = {"width",   "height", "flexGrow", "opacity",
                                                              "visible", "name",   "size",     "color"};
-      static const std::unordered_set<std::string> kImage = {"width",   "height",  "flexGrow", "opacity", "visible",
-                                                             "path",    "radius",  "fit",      "border",  "borderWidth",
-                                                             "onClick", "onHover", "tooltip"};
+      static const std::unordered_set<std::string> kImage = {"width",   "height",      "flexGrow", "opacity",
+                                                             "visible", "path",        "radius",   "fit",
+                                                             "border",  "borderWidth", "colorize", "onClick",
+                                                             "onHover", "tooltip"};
       static const std::unordered_set<std::string> kPixelStream = {
           "width",        "height",        "flexGrow",      "opacity",       "visible",     "path",
           "radius",       "fit",           "onPointerMove", "onPointerDown", "onPointerUp", "onPointerCancel",
@@ -1977,6 +1978,15 @@ namespace ui {
             kLog.warn("ui tree: image failed to load '{}'", resolved);
           }
         }
+      }
+      const bool* colorize = boolProp(desired, "colorize");
+      if (colorize == nullptr) {
+        warnMistypedOptionalProp(desired, "colorize", "a boolean");
+      }
+      if (colorize != nullptr && *colorize) {
+        image->setForegroundTint(m_defaultGlyphColor);
+      } else {
+        image->setForegroundTint(std::nullopt);
       }
       syncWrapperCallbacks(slot, desired, node);
       return;
