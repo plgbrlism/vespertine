@@ -1578,7 +1578,7 @@ void PanelManager::closePanel(bool animateClose) {
   m_attachedOpenAnimationPending = false;
 
   if (animateClose && m_sceneRoot != nullptr && m_activePanel != nullptr && m_activePanel->wantsCloseAnimation()) {
-    if (!shellAnimationsEnabled(m_config)) {
+    if (!shellAnimationsEnabled(m_config) || !MotionService::instance().enabled()) {
       if (m_attachedToBar) {
         applyAttachedReveal(0.0F);
       } else {
