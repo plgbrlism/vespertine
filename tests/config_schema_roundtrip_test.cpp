@@ -206,7 +206,7 @@ location = "https://example.invalid/bad"
     bar.reserveSpace = false;
     bar.layer = "auto";
     bar.thickness = 44;
-    bar.backgroundOpacity = 0.85F;
+    bar.backgroundOpacity = 0.75F;
     bar.compositorBlur = false;
     bar.border = colorSpecFromConfigString("#123456");
     bar.borderWidth = 2.0F;
@@ -250,7 +250,7 @@ location = "https://example.invalid/bad"
     bar.widgetIconColor = colorSpecFromConfigString("#0c0b0a");
     bar.widgetCapsulePadding = 16.0F;
     bar.widgetCapsuleRadius = 12.0;
-    bar.widgetCapsuleOpacity = 0.9F;
+    bar.widgetCapsuleOpacity = 0.875F;
     bar.widgetCapsuleBorderSpecified = true;
     bar.widgetCapsuleBorder = colorSpecFromConfigString("#111213");
     bar.widgetCapsuleBorderWidth = 2.5F;
@@ -266,7 +266,7 @@ location = "https://example.invalid/bad"
     group.foreground = colorSpecFromConfigString("#444546");
     group.padding = 20.0F;
     group.radius = 14.0F;
-    group.opacity = 0.8F;
+    group.opacity = 0.75F;
     group.accordion = true;
     group.accordionDirection = BarAccordionDirection::Start;
     group.widgetSpacing = 10;
@@ -284,7 +284,7 @@ location = "https://example.invalid/bad"
     ovr.reserveSpace = true;
     ovr.layer = "auto";
     ovr.thickness = 50;
-    ovr.backgroundOpacity = 0.7F;
+    ovr.backgroundOpacity = 0.625F;
     ovr.compositorBlur = true;
     ovr.border = colorSpecFromConfigString("#a1a2a3");
     ovr.borderWidth = 3.0F;
@@ -333,7 +333,7 @@ location = "https://example.invalid/bad"
     ogroup.foreground = colorSpecFromConfigString("#0c0b0a");
     ogroup.padding = 18.0F;
     ogroup.radius = 9.0F;
-    ogroup.opacity = 0.6F;
+    ogroup.opacity = 0.625F;
     ovr.widgetCapsuleGroups = std::vector<BarCapsuleGroupStyle>{ogroup};
     ovr.widgetCapsulePadding = 24.0;
     ovr.widgetCapsuleBorderWidth = 4.0F;
@@ -409,7 +409,7 @@ location = "https://example.invalid/bad"
         .showActions = false,
         .showProgressBar = false,
         .position = "bottom_left",
-        .layer = "overlay",
+        .layer = "top",
         .scale = 1.3F,
         .width = 420,
         .backgroundOpacity = 0.5F,
@@ -576,6 +576,7 @@ location = "https://example.invalid/bad"
         LauncherProviderConfig{"session", "s", true}, LauncherProviderConfig{"wallpaper", "w"}
     };
     c.shell.keyboardLayout.customLabels = {{"English (US)", "US"}, {"German", "DE"}};
+    c.shell.appIconSource = AppIconSource::WINDOW;
     c.shell.windowSwitcher.style = ShellConfig::WindowSwitcherStyle::Compact;
     c.shell.windowSwitcher.mru = true;
     c.shell.windowSwitcher.showCaption = false;
@@ -1182,7 +1183,7 @@ int main() {
 auto_hide = true
 auto_hide_delay_ms = 300000
 auto_hide_reserve_space = false
-background_opacity = 0.8500000238418579
+background_opacity = 0.75
 border = "#123456"
 border_width = 2.0
 capsule = true
@@ -1190,7 +1191,7 @@ capsule_border = "#111213"
 capsule_border_width = 2.5
 capsule_fill = "#ABCDEF"
 capsule_foreground = "#FEDCBA"
-capsule_opacity = 0.8999999761581421
+capsule_opacity = 0.875
 capsule_padding = 16.0
 capsule_radius = 12.0
 capsule_thickness = 0.5
@@ -1248,7 +1249,7 @@ widget_spacing = 8
     auto_hide = false
     auto_hide_delay_ms = 5000
     auto_hide_reserve_space = false
-    background_opacity = 0.699999988079071
+    background_opacity = 0.625
     border = "#A1A2A3"
     border_width = 3.0
     capsule = false
@@ -1316,7 +1317,7 @@ widget_spacing = 8
         foreground = "#0C0B0A"
         id = "ogrp"
         members = [ "volume" ]
-        opacity = 0.6000000238418579
+        opacity = 0.625
         padding = 18.0
         radius = 9.0
 
@@ -1330,13 +1331,19 @@ widget_spacing = 8
     foreground = "#444546"
     id = "grp1"
     members = [ "clock", "weather" ]
-    opacity = 0.800000011920929
+    opacity = 0.75
     padding = 20.0
     radius = 14.0
     widget_spacing = 10)";
 
   const Config probe = makeProbe();
   const toml::table serialized = config_export::serialize(probe);
+  if (Config{}.shell.appIconSource != AppIconSource::DESKTOP) {
+    fail("app_icon_source: unexpected default");
+  }
+  if (serialized["shell"]["app_icon_source"].value<std::string>() != std::optional<std::string>{"window"}) {
+    fail("app_icon_source: unexpected serialized value");
+  }
 
   {
     Config pluginMapProbe;

@@ -111,6 +111,11 @@ const vespertine::bar::WidgetDefinition<MediaWidget::Options>& mediaWidgetDefini
                           .configValue = "on_hover",
                           .labelKey = "settings.widgets.options.on-hover",
                       },
+                      {
+                          .value = MediaTitleScrollMode::WhilePlaying,
+                          .configValue = "while_playing",
+                          .labelKey = "settings.widgets.options.while-playing",
+                      },
                   },
               .presentation =
                   settings::WidgetSettingPresentation{

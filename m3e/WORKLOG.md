@@ -132,4 +132,21 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] full test suite 224 pass; role-alpha baseline lowered to 43 pass
 [PLG-COMPAT-001] master: noctalia Luau alias, NOCTALIA_* env fallback, noctalia CLI symlink pass
 [VER-001] master: version 0.0.2, upstream base 5.6.0 from b27a87ee4, display fork label pass
+[SYNC-2026-12] .agents/fork-divergences.md record 43-commit triage table pass
+[SYNC-2026-12] assets/translations/fr.json,ko.json,th.json resolve i18n conflicts by key pass
+[SYNC-2026-12] garden cherry-pick 11 of 12 docs/i18n/clean commits; VERSION bump skip pass
+[SYNC-2026-12] just build debug pass; just test debug 224 pass
+[SYNC-2026-12] garden cherry-pick 22 ADAPT commits; 9 deferred pass
+[SYNC-2026-12] tests/config_schema_roundtrip_test.cpp take upstream simpler floats pass
+[SYNC-2026-12] tools/role-alpha-baseline.txt lower 43 to 41 pass
+[SYNC-2026-12] just build debug pass; just test debug 224 pass; lint changed files pass
+[SYNC-2026-12] m3e/noctalia-v5-index.md add fixed_palette, panel_manager, plugin_api, ui_tree_reconciler pass
+[SYNC-2026-12] .agents/fork-divergences.md record 3 index amendments pass
+[SYNC-2026-12] m3e/noctalia-v5-index.md add builtin_palettes entry pass
+[SYNC-2026-12] garden cherry-pick 06fafcdcb,c248cf144,23772cb5c,6465dad5b,78341335a; skip eb26a8620,52bfe4476,f571fccfa,713f38e6e pass
+[SYNC-2026-12] tools/role-alpha-baseline.txt lower 43 to 41 committed pass
+[SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA e5c771ee5 pass
+[SYNC-2026-12] m3e/upstream/00-overview.md refresh topology and patch counts pass
+[SYNC-2026-12] garden synced to upstream e5c771ee5; 38 cherry-picks, 5 skips pass
+[SYNC-2026-12] full test suite 224 pass; role-alpha 41 pass
 
