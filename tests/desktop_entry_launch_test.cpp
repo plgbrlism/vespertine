@@ -134,6 +134,13 @@ int main() {
       && ok;
   std::remove(fakeTerminal.c_str());
 
+  // Terminal candidates keep literal backslashes inside double quotes.
+  const std::string backslashTerminal = makeExecutableFixture();
+  terminalOptions.terminalCandidates = {backslashTerminal + R"( --title "a\\b")"};
+  const auto backslashCommand = desktop_entry_launch::prepareCommand("sample", true, terminalOptions);
+  std::remove(backslashTerminal.c_str());
+  checkArgs(backslashCommand, {backslashTerminal, "--title", R"(a\\b)", "-e", "sh", "-lc", "sample"});
+
   const char* oldPathRaw = std::getenv("PATH");
   const bool hadOldPath = oldPathRaw != nullptr;
   const std::string oldPath = hadOldPath ? oldPathRaw : std::string{};
@@ -170,6 +177,21 @@ int main() {
            "field-code-only command should not prepare an empty argv"
        )
       && ok;
+
+  const std::vector<std::string> terminalArgs{"ghostty", "-e", "sh", "-lc", R"(echo "a b" 'c')"};
+  checkArgs(
+      desktop_entry_launch::wrapCommand("niri msg action spawn -- $CMD", terminalArgs),
+      {"niri", "msg", "action", "spawn", "--", "ghostty", "-e", "sh", "-lc", R"(echo "a b" 'c')"}
+  );
+  // Quoted placeholders hand the shell a string that re-parses to the same argv.
+  checkArgs(
+      desktop_entry_launch::wrapCommand(R"(sh -c "exec $CMD")", terminalArgs),
+      {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"}
+  );
+  checkArgs(
+      desktop_entry_launch::wrapCommand("sh -c 'exec $CMD'", terminalArgs),
+      {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"}
+  );
 
   return ok ? 0 : 1;
 }
