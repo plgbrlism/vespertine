@@ -132,6 +132,7 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] full test suite 224 pass; role-alpha baseline lowered to 43 pass
 [PLG-COMPAT-001] master: noctalia Luau alias, NOCTALIA_* env fallback, noctalia CLI symlink pass
 [VER-001] master: version 0.0.2, upstream base 5.6.0 from b27a87ee4, display fork label pass
+[VER-002] master: version 0.0.3, upstream base 5.7.0 from e5c771ee5 pass
 [SYNC-2026-12] .agents/fork-divergences.md record 43-commit triage table pass
 [SYNC-2026-12] assets/translations/fr.json,ko.json,th.json resolve i18n conflicts by key pass
 [SYNC-2026-12] garden cherry-pick 11 of 12 docs/i18n/clean commits; VERSION bump skip pass
