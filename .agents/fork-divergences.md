@@ -10,10 +10,10 @@ Source of truth for intentional M3E divergences. Read before resolving any upstr
 | Product branch | `master`, tracks `origin/master` |
 | Upstream ref | `upstream/main` |
 | Upstream remote | `noctalia-dev/noctalia` |
-| Last synced SHA | `b27a87ee4` (2026-12-05) |
-| Previous synced SHA | `d7f9a82d1` (2026-11-26) |
+| Last synced SHA | `e5c771ee5` (2026-12-13) |
+| Previous synced SHA | `b27a87ee4` (2026-12-06) |
 | Merge base | `76637f9d4` |
-| Last reviewed | 2026-12-06 |
+| Last reviewed | 2026-12-13 |
 | Method | `git cherry-pick -x` + ledger SHA; merge-base stays stale by design |
 
 Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behind counts, to find new work.
@@ -196,6 +196,156 @@ Verification: `just build debug` pass; 4 targeted meson tests pass.
 
 Final verification: `just build debug` pass; `just test debug` 224 pass / 0 fail; `just role-alpha-check` pass at baseline 43; `just lint debug` and `just format-check` still report pre-existing fork diagnostics.
 
+## Triage 2026-12-13
+
+43 commits after `b27a87ee4`, up to `e5c771ee5`. No already-applied commit.
+
+| Class | Count | Action |
+|---|---:|---|
+| CLEAN | 5 | `git cherry-pick -x` |
+| DOC | 5 | cherry-pick, no `m3e/` path |
+| I18N | 2 | merge by key, fork catalogs modified |
+| ADAPT | 31 | `spec-design` -> approve -> edit -> test -> review |
+| SKIP | 0 | none yet; `713f38e6e` and `52bfe4476` are skip candidates |
+
+| SHA | Class | Subject |
+|---|---|---|
+| `077ddb546` | DOC | chore(license): clarify copyright holder attribution |
+| `1ccc64115` | ADAPT | fix(desktop): recolor the analog clock when the palette changes (#5513) |
+| `1c560d1e3` | ADAPT | fix(wallpaper): use the current path on a new output's first configure (#5548) |
+| `3992a8272` | DOC | chore(protocol): clarify copyright holder attribution |
+| `8c11839ba` | ADAPT | fix(scroll): fall back to scrollmsg for logout and keyboard layout under scroll (#5596) |
+| `20fb32e92` | ADAPT | fix(panel): honour keyboard_focus on_demand when a focus grab is available (#5638) |
+| `4c0efff16` | ADAPT | fix(lock-keys): retry LED discovery when a scan finds no LEDs (#5586) |
+| `20a15df67` | ADAPT | perf(theme): skip template hooks when outputs are unchanged (#5669) |
+| `bd4a95468` | CLEAN | feat(ui): allow opt-in Super shortcut recording (#5670) |
+| `6025fe656` | CLEAN | fix(location): keep the transport cache in a per-user cache directory (#5605) |
+| `47ef2e9ae` | ADAPT | fix(ci): lint PR files through just lint with one clang-tidy process per file |
+| `f94e13f09` | ADAPT | fix(umbriel): filter windows by their current output (#5693) |
+| `3cf0148da` | DOC | docs(plugins): use a positional selector in the Umbriel workspace-switch example |
+| `5c5a024e5` | ADAPT | fix(select): grab the dropdown with the press serial of the opening click (#5523) |
+| `713f38e6e` | ADAPT | ui: unify focus, selection and hover colors (#5699) |
+| `eb26a8620` | ADAPT | fix(ui): round the correct outer corners of segmented buttons in RTL (#5607) |
+| `cfa65169a` | ADAPT | fix(switcher): let Umbriel's follows_focus decide pointer warp (#5672) |
+| `e72ec4ffa` | ADAPT | fix(templates): drop invalid Helix ui.background (#5673) |
+| `2be6fa3ff` | ADAPT | fix(tests): use simpler floats for toml (#5507) |
+| `6b136026d` | I18N | chore: i18n update |
+| `e0a437411` | CLEAN | chore(version): bump version |
+| `2ca58992f` | ADAPT | fix(tests): isolate plugin file cache test from host HOME (#5709) |
+| `6465dad5b` | ADAPT | fix(theme): use tertiary container for wallpaper generated hover color |
+| `78341335a` | ADAPT | feat(shell): add app icon source preference (#5719) |
+| `5793801a9` | CLEAN | feat(wayland): expose xdg_toplevel suspended state (#5677) |
+| `3de8094d7` | CLEAN | fix(bar): clip battery fill to the body shape and refine the nub (#5731) |
+| `7468f8f8b` | DOC | docs: add Leap 16.1 installation (#5736) |
+| `f571fccfa` | ADAPT | refactor(settings): share one template tile between built-in and community templates (#5749) |
+| `5e06dde3a` | DOC | docs(hyprland): fix workspace rules link (#5707) |
+| `52bfe4476` | ADAPT | fix(theme): make the shadow role black in all modes (#5757) |
+| `81e42307e` | ADAPT | fix(control-center): remove blurry text shadow and improve home card scrim contrast (#5460) |
+| `06fafcdcb` | ADAPT | fix(panel): skip close reveal animation when shell animations are disabled (#5722) |
+| `bfa487e69` | ADAPT | fix(calendar): show reminder lead times in hours and days (#5723) |
+| `eaef23adf` | ADAPT | fix(bluetooth-ui) Center loading icon connections (#5703) |
+| `40243c90b` | ADAPT | fix(control-center): report the correct scale for rotated outputs (#5578) |
+| `92e0fb211` | ADAPT | refactor(capture): remove unused region overlay key handler (#5453) |
+| `4953dcdae` | ADAPT | fix(taskbar): order Umbriel tabs by their place in the group (#5636) |
+| `c248cf144` | ADAPT | feat(ui): selectAll prop on ui.input (#5555) |
+| `054999362` | ADAPT | fix(kde): filter the taskbar by monitor (#5283) |
+| `bbca5bacc` | ADAPT | feat(notification): default toast layer to overlay (#5718) |
+| `23772cb5c` | ADAPT | feat(plugins): add colorize prop to ui.image (#5546) |
+| `8acaa217a` | ADAPT | feat(media): add "while playing" title scroll mode (#5550) |
+| `e5c771ee5` | I18N | chore: i18n update |
+
+Special rules:
+
+| SHA | Rule |
+|---|---|
+| `713f38e6e`, `52bfe4476` | skip candidates, decide at design |
+| `e72ec4ffa` | ledger path `assets/templates/*`, one file |
+| `6b136026d`, `e5c771ee5` | merge by key, fork catalogs modified |
+| `713f38e6e`, `52bfe4476`, `78341335a` | high risk, split review |
+
+## Applied 2026-12-13 batch A
+
+| SHA | Class | Result |
+|---|---|---|
+| `077ddb546` | DOC | clean pick |
+| `3992a8272` | DOC | clean pick |
+| `bd4a95468` | CLEAN | clean pick |
+| `6025fe656` | CLEAN | clean pick |
+| `3cf0148da` | DOC | clean pick |
+| `6b136026d` | I18N | conflict in `fr.json`, `ko.json`, `th.json`; merged by key, took upstream Thai catalog |
+| `e0a437411` | SKIP | fork owns `VERSION` 5.4.1; upstream bump 5.7.0 rejected |
+| `5793801a9` | CLEAN | clean pick |
+| `3de8094d7` | CLEAN | clean pick |
+| `7468f8f8b` | DOC | clean pick |
+| `5e06dde3a` | DOC | clean pick |
+| `e5c771ee5` | I18N | clean pick |
+
+Verification: `just build debug` pass; `just test debug` 224 pass / 0 fail. Build dir was stale from the rebranded branch, reconfigured first.
+
+## Applied 2026-12-13 batch B
+
+22 ADAPT commits applied by cherry-pick:
+
+| SHA | Result |
+|---|---|
+| `1ccc64115` | clean pick |
+| `1c560d1e3` | clean pick |
+| `8c11839ba` | clean pick |
+| `20fb32e92` | clean pick |
+| `4c0efff16` | clean pick |
+| `20a15df67` | clean pick; `src/theme/*` ledger path, tests pass |
+| `47ef2e9ae` | clean pick |
+| `f94e13f09` | clean pick |
+| `5c5a024e5` | clean pick |
+| `cfa65169a` | clean pick |
+| `e72ec4ffa` | clean pick; ledger `assets/templates/*` |
+| `2be6fa3ff` | conflict in `config_schema_roundtrip_test.cpp`; took upstream simpler floats |
+| `2ca58992f` | clean pick |
+| `81e42307e` | conflict in `role-alpha-baseline.txt`; kept fork baseline, later lowered to 41 |
+| `bfa487e69` | clean pick |
+| `eaef23adf` | clean pick |
+| `40243c90b` | clean pick |
+| `92e0fb211` | clean pick |
+| `4953dcdae` | clean pick |
+| `054999362` | clean pick |
+| `bbca5bacc` | clean pick |
+| `8acaa217a` | clean pick |
+
+Verification: `just build debug` pass; `just test debug` 224 pass / 0 fail (first run had one flaky `template_apply_notify` failure, passed on rerun and alone); `just role-alpha-check` pass at baseline 41; `just lint` pass on all changed C++ files; `just format-check` reports pre-existing fork diagnostics only, none on changed lines.
+
+## Applied 2026-12-13 batch C
+
+| SHA | Result |
+|---|---|
+| `06fafcdcb` | conflict in `panel_manager.cpp`; kept fork early-out and added `MotionService::enabled()` check |
+| `c248cf144` | conflict in `plugin_api.h`; `selectAll` as API 58 |
+| `23772cb5c` | conflict in `plugin_api.h`; image `colorize` as API 59 |
+| `6465dad5b` | conflict in `fixed_palette.{cpp,h}`; took tertiary container hover |
+| `78341335a` | delete/modify conflicts; ported schema field and settings entry to fork files |
+
+## Decisions 2026-12-13 (final)
+
+| SHA | Final decision | Note |
+|---|---|---|
+| `713f38e6e` | SKIP | M3E owns focus, selection, and hover color roles |
+| `52bfe4476` | SKIP | M3E palettes own shadow roles; 20+ palette conflicts |
+| `78341335a` | ADAPTED | applied in batch C |
+| `eb26a8620` | SKIP | M3E Button computes grouped radii from row position |
+| `6465dad5b` | ADAPTED | applied in batch C |
+| `f571fccfa` | SKIP | fork keeps its own template store tile |
+| `06fafcdcb` | ADAPTED | applied in batch C |
+| `c248cf144` | ADAPTED | applied in batch C, plugin API 58 |
+| `23772cb5c` | ADAPTED | applied in batch C, plugin API 59 |
+
+## Index amendments 2026-12-13
+
+| Path | Section | Reason |
+|---|---|---|
+| `src/theme/fixed_palette.{cpp,h}` | Theme and palette | Unblock `6465dad5b` |
+| `src/theme/builtin_palettes.cpp` | Theme and palette | Unblock `52bfe4476` (later skipped) |
+| `src/shell/panel/panel_manager.cpp` | Shell panels | Unblock `06fafcdcb` |
+| `src/scripting/plugin_api.h`, `src/scripting/ui/ui_tree_reconciler.cpp` | Scripting | Unblock `c248cf144`, `23772cb5c` |
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |
@@ -203,3 +353,4 @@ Final verification: `just build debug` pass; `just test debug` 224 pass / 0 fail
 | 2026-11-20 | `230768446` | 64 patch-identical, 38 patch-different | decisions recorded in `m3e/upstream/*.md` |
 | 2026-11-26 | `d7f9a82d1` | cherry-picked through 2026-11-26 | 22 unpushed commits on `garden` |
 | 2026-12-06 | `b27a87ee4` | sync complete | 4 duplicates, 1 skip, 61 cherry-picks; last-synced SHA advanced |
+| 2026-12-13 | `e5c771ee5` | sync complete | 43 commits: 38 picks, 5 skips; 224 tests pass; role-alpha 41 |

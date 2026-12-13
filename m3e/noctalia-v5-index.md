@@ -60,6 +60,7 @@ Regenerate only via the spec-verify or spec-amend skills.
 - `src/shell/osd/osd_overlay.cpp` — OSD overlay and surface styling
 - `src/shell/settings/` — settings window, registry, content, and sheet modals
 - `src/shell/switcher/window_switcher.cpp` — window switcher panel and grid layout
+- `src/shell/panel/panel_manager.cpp` — panel reveal variants, attached and detached chrome
 - Invariants: INV-02, INV-03, INV-04
 - Work items: MOT-004, COL-003, SHP-007
 ---
@@ -77,6 +78,9 @@ Regenerate only via the spec-verify or spec-amend skills.
 - `lib/ui/palette.h` — Palette, ColorRole, ColorSpec definitions
 - `lib/ui/style.h` — shared style constants and spacing
 - `src/theme/fixed_palette_json.cpp` — palette JSON format upgrades
+- `src/theme/builtin_palettes.cpp` — builtin palette definitions
+- `src/theme/fixed_palette.cpp` — fixed palette generation, wallpaper hover color
+- `src/theme/fixed_palette.h` — fixed palette declarations
 - Invariants: none
 - Work items: COL-001, COL-002
 ---
@@ -92,6 +96,8 @@ Regenerate only via the spec-verify or spec-amend skills.
 
 - `src/scripting/luau_host.cpp` — Luau VM host and plugin entry callbacks
 - `src/scripting/plugin_bindings.cpp` — plugin-facing API bindings
+- `src/scripting/plugin_api.h` — plugin API surface and version level
+- `src/scripting/ui/ui_tree_reconciler.cpp` — plugin declarative UI tree reconciliation
 - Invariants: INV-08
 - Work items: PLG-001
 ---
