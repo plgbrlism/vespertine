@@ -1842,7 +1842,29 @@ namespace vespertine::config::schema {
 
   const Schema<ShellConfig>& shellSchema() {
     static const Schema<ShellConfig> s = {
-        enumField(&ShellConfig::cornerStyle, "corner_style", kCornerStyles),
+        custom<ShellConfig>(
+            "corner_style",
+            [](const toml::table& tbl, ShellConfig& out, std::string_view parentPath, Diagnostics& diag) {
+              constexpr std::size_t kCount = sizeof(kCornerStyles) / sizeof(kCornerStyles[0]);
+              if (auto v = tbl["corner_style"].value<std::string>()) {
+                std::string trimmed = StringUtils::trim(*v);
+                if (trimmed == "material") { // legacy name, pre-Grouped rename
+                  trimmed = "grouped";
+                }
+                if (auto parsed = enumLookup(kCornerStyles, kCount, trimmed)) {
+                  out.cornerStyle = *parsed;
+                } else {
+                  diag.warn(joinPath(parentPath, "corner_style"), "unknown value \"" + *v + "\"");
+                }
+              } else {
+                warnWrongType(tbl, "corner_style", parentPath, diag, enumKeyList(kCornerStyles, kCount));
+              }
+            },
+            [](toml::table& tbl, const ShellConfig& in) {
+              constexpr std::size_t kCount = sizeof(kCornerStyles) / sizeof(kCornerStyles[0]);
+              tbl.insert_or_assign("corner_style", std::string(enumKeyOf(kCornerStyles, kCount, in.cornerStyle)));
+            }
+        ),
         enumField(&ShellConfig::cornerShape, "corner_shape", kCornerShapePresets),
         field(&ShellConfig::buttonBorders, "button_borders"),
         field(&ShellConfig::inputBorders, "input_borders"),

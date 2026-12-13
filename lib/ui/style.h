@@ -11,7 +11,7 @@ namespace Style {
   };
 
   enum class CornerStyle : std::uint8_t {
-    Material = 0,
+    Grouped = 0,
     Fixed = 1,
   };
 

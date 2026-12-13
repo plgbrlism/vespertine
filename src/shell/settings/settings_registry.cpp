@@ -612,7 +612,7 @@ namespace settings {
         SettingsSection::Appearance, "interface",
         tr("settings.schema.appearance.theme-corner-style.label"),
         tr("settings.schema.appearance.theme-corner-style.description"), {"shell", "corner_style"},
-        asSegmented(enumSelect(kCornerStyles, cfg.shell.cornerStyle)), "corner style material fixed"
+        asSegmented(enumSelect(kCornerStyles, cfg.shell.cornerStyle)), "corner style grouped fixed"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "interface",

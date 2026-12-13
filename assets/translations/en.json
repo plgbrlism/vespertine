@@ -5412,7 +5412,7 @@
       "standard": "Standard"
     },
     "corner-style": {
-      "material": "Material",
+      "grouped": "Grouped",
       "fixed": "Fixed"
     },
     "scheme": {

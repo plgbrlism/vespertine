@@ -449,7 +449,7 @@ void Button::updateButtonRadii() {
   float restTr = r;
   float restBr = r;
   float restBl = r;
-  if (Style::cornerStyle() == Style::CornerStyle::Material) {
+  if (Style::cornerStyle() == Style::CornerStyle::Grouped) {
     switch (m_rowPosition) {
     case FlexRowPosition::Alone:
       break;
@@ -477,7 +477,7 @@ void Button::updateButtonRadii() {
 
   float tl, tr, br, bl;
   const bool groupedPill =
-      Style::cornerStyle() == Style::CornerStyle::Material
+      Style::cornerStyle() == Style::CornerStyle::Grouped
       && m_rowPosition != FlexRowPosition::Alone;
 
   if (groupedPill) {

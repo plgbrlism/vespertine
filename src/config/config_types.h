@@ -1350,7 +1350,7 @@ struct ShellConfig {
     bool operator==(const WindowSwitcherConfig&) const = default;
   };
 
-  Style::CornerStyle cornerStyle = Style::CornerStyle::Material;
+  Style::CornerStyle cornerStyle = Style::CornerStyle::Grouped;
   Style::CornerShapePreset cornerShape = Style::CornerShapePreset::Standard;
   bool buttonBorders = true;
   bool inputBorders = true;
@@ -1857,7 +1857,7 @@ constexpr EnumOption<ControlCenterSidebarMode> kControlCenterSidebarModes[] = {
   };
 
   constexpr EnumOption<Style::CornerStyle> kCornerStyles[] = {
-      {Style::CornerStyle::Material, "material", "theme.corner-style.material"},
+      {Style::CornerStyle::Grouped, "grouped", "theme.corner-style.grouped"},
       {Style::CornerStyle::Fixed, "fixed", "theme.corner-style.fixed"},
   };
 

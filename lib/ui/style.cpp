@@ -13,7 +13,7 @@ namespace {
   bool g_cardBordersEnabled = true;
   bool g_closeButtonsEnabled = true;
   Style::DesignSystem g_designSystem = Style::DesignSystem::Expressive;
-  Style::CornerStyle g_cornerStyle = Style::CornerStyle::Material;
+  Style::CornerStyle g_cornerStyle = Style::CornerStyle::Grouped;
   Style::Density g_density = Style::Density::Comfortable;
   float g_densityScale = 1.0F;
 
