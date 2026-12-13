@@ -1,9 +1,9 @@
 ---
 name: spec-upstream-sync
-description: Sync the vespertine fork with noctalia upstream. Use when asked to fetch, merge, or cherry-pick upstream updates without losing M3E fork changes.
+description: Sync the Vespertine fork with Noctalia upstream. Use when the human asks to fetch, merge, or cherry-pick upstream updates without losing Moonflower fork changes.
 ---
 
-Sync noctalia upstream into the fork, preserving M3E divergences.
+Sync Noctalia upstream into the fork. Preserve Moonflower divergences.
 
 ## Load only these
 
@@ -11,19 +11,19 @@ Sync noctalia upstream into the fork, preserving M3E divergences.
 |---|---|
 | `AGENTS.md` | invariants and session protocol |
 | `.agents/fork-divergences.md` | ledger of intentional divergence and last synced SHA |
-| `m3e/upstream/00-overview.md` | topology and prior sync decisions |
-| `m3e/noctalia-v5-index.md` | only allowed path into `src/` and `lib/` |
+| `moonflower/upstream/00-overview.md` | topology and prior sync decisions |
+| `moonflower/vespertine-v5-index.md` | only allowed path into `src/` and `lib/` |
 
-Do not read `src/` or `lib/` unless the path is in the index. If missing, stop and propose `spec-amend`.
+Do not read `src/` or `lib/` unless the path is in the index. If a path is missing, stop and propose `spec-amend`.
 
 ## Preconditions
 
 | Check | Rule |
 |---|---|
-| tree clean | stop if dirty |
-| branch `garden` | stop otherwise |
-| no in-progress cherry-pick, merge, or rebase | stop |
-| record HEAD and ledger last-synced SHA | required before fetch |
+| tree clean | Stop if the tree is dirty. |
+| branch `garden` | Stop if the branch is different. |
+| no in-progress cherry-pick, merge, or rebase | Stop. |
+| record HEAD and ledger last-synced SHA | Do this before the fetch. |
 
 Run `git fetch upstream` only after explicit approval. Record the new `upstream/main` SHA.
 
@@ -36,23 +36,23 @@ git cherry -v garden upstream/main
 
 | Class | Rule |
 |---|---|
-| already-applied | patch-equivalent, or same subject with resolved diff already in `garden` |
-| clean | no ledger path and no fork-modified file touched |
-| adapt | touches a ledger path or a fork-modified file |
-| skip | superseded by M3E design, or already rejected in `m3e/upstream/*.md` |
+| already-applied | The patch is equivalent, or the same subject has a resolved diff in `garden`. |
+| clean | The commit touches no ledger path and no fork-modified file. |
+| adapt | The commit touches a ledger path or a fork-modified file. |
+| skip | Moonflower design supersedes it, or `moonflower/upstream/*.md` already rejects it. |
 
-Write the decision table to the ledger before applying anything. No apply without approval.
+Write the decision table to the ledger before you apply anything. Do not apply without approval.
 
 ## Apply
 
 | Step | Rule |
 |---|---|
-| order | oldest first, docs/CI/i18n, then non-overlap code, then adapt |
-| clean | `git cherry-pick -x`; stop on conflict |
-| adapt | `spec-design` -> approve -> `spec-edit` one file -> `spec-test` one assertion -> `spec-review` |
+| order | Oldest first. Do docs, CI, and i18n. Then do non-overlap code. Then do adapt. |
+| clean | Run `git cherry-pick -x`. Stop on a conflict. |
+| adapt | Run `spec-design`, get approval, then `spec-edit` one file, `spec-test` one assertion, and `spec-review`. |
 | invariants | INV-01, INV-02, PHASE-002, SHP-CLAMP-001, SHP-SCALE-001, SHP-BOUNDS-001, CFG-REFACTOR, MOT-IDLE-001 |
-| silent sweep | for each clean pick, diff touched files against fork versions; if M3E text was lost, mark `needs-customize` |
-| stop | conflict on invariant-bearing file, index gap, or context over 65% (`spec-handoff`) |
+| silent sweep | For each clean pick, diff the touched files against the fork versions. If Moonflower text was lost, mark `needs-customize`. |
+| stop | Stop on a conflict in an invariant-bearing file, an index gap, or context over 65% (`spec-handoff`). |
 
 ## Verify
 
@@ -68,8 +68,8 @@ Write the decision table to the ledger before applying anything. No apply withou
 
 | Action | Rule |
 |---|---|
-| ledger | update last-synced SHA, date, decisions, and `needs-customize` |
-| WORKLOG | append one line per edit, append-only |
-| `m3e/upstream/*.md` | refresh via `spec-amend` |
-| `master` | merge `garden` -> `master` only after approval |
-| commit and push | never without explicit request |
+| ledger | Update the last-synced SHA, date, decisions, and `needs-customize`. |
+| WORKLOG | Append one line per edit. Keep it append-only. |
+| `moonflower/upstream/*.md` | Refresh through `spec-amend`. |
+| `master` | Merge `garden` into `master` only after approval. |
+| commit and push | Never without an explicit request. |

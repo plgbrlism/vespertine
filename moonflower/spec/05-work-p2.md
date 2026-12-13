@@ -1,6 +1,6 @@
 # 5. Work breakdown — P2
 
-Full table (all tiers) lives in `m3e/spec.md` §5. This file is P2 only.
+Full table (all tiers) lives in `moonflower/spec.md` §5. This file is P2 only.
 
 | ID | Requirement | Target | Acceptance | Tier | Effort |
 |---|---|---|---|---|---|

@@ -1,4 +1,4 @@
-# M3E Work Log
+# Moonflower Work Log
 
 Append-only. One line per edit:
 
@@ -61,34 +61,34 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [COL-001] src/theme/contrast.h — WCAG helpers already present, no new code required, AT-COL-01 satisfied by existing helper pass
 
 ## Git history appended (paul, since c4c25c8)
-- ffe2cd703 2026-11-10 docs(m3e): rev6 Design System coordinator spec
-- b056bdd31 2026-11-10 docs(m3e): rev7 DES-004 preset layer + DES-005 panel motion
-- 934382179 2026-11-10 feat(m3e): DES-001+002 Design System Expressive|Custom
-- eb1c89f1a 2026-11-10 feat(m3e): DES-004 preset layer
-- d127eb777 2026-11-11 fix(m3e): configEqual persistence + Smooth mapping
-- efbfd6ac7 2026-11-11 feat(m3e): DES-004 restructure — Expressive bool + 3-preset spring
-- b4c9be656 2026-11-11 feat(m3e): DES-005 panel motion — Depth + Fluid, drop Directional
+- ffe2cd703 2026-11-10 docs(moonflower): rev6 Design System coordinator spec
+- b056bdd31 2026-11-10 docs(moonflower): rev7 DES-004 preset layer + DES-005 panel motion
+- 934382179 2026-11-10 feat(moonflower): DES-001+002 Design System Expressive|Custom
+- eb1c89f1a 2026-11-10 feat(moonflower): DES-004 preset layer
+- d127eb777 2026-11-11 fix(moonflower): configEqual persistence + Smooth mapping
+- efbfd6ac7 2026-11-11 feat(moonflower): DES-004 restructure — Expressive bool + 3-preset spring
+- b4c9be656 2026-11-11 feat(moonflower): DES-005 panel motion — Depth + Fluid, drop Directional
 
 ## Git history appended (since 90ce3703b)
-- 457e40345 2026-11-11 feat(m3e): Phase G — Corner Style Material grouped-pill rows
-- e1786ece0 2026-11-12 feat(m3e): UI-001 tooltip border toggle + UI-001b auto-elevation
-- ef74d002e 2026-11-12 fix(m3e): remove segmented separators and fix tab/ghost palettes
-- 5fa095f84 2026-11-12 feat(m3e): expand sidebar padding and use ghost buttons
-- ce58b46fd 2026-11-12 feat(m3e): replace corner_radius_scale slider with corner_shape preset
-- 6b3ed38d0 2026-11-12 fix(m3e): control center sidebar layout and native scrolling
+- 457e40345 2026-11-11 feat(moonflower): Phase G — Corner Style Material grouped-pill rows
+- e1786ece0 2026-11-12 feat(moonflower): UI-001 tooltip border toggle + UI-001b auto-elevation
+- ef74d002e 2026-11-12 fix(moonflower): remove segmented separators and fix tab/ghost palettes
+- 5fa095f84 2026-11-12 feat(moonflower): expand sidebar padding and use ghost buttons
+- ce58b46fd 2026-11-12 feat(moonflower): replace corner_radius_scale slider with corner_shape preset
+- 6b3ed38d0 2026-11-12 fix(moonflower): control center sidebar layout and native scrolling
 - 2cb97fdc7 2026-11-14 refactor(motion): remove deprecated motion presets and reduce/ripple toggles
 - ebb96345e 2026-11-14 feat(config): add density preset rework and migration v22
 - 89572d8b5 2026-11-14 feat(ui): unify panel header surfaces and ghost icon buttons
 - 928879226 2026-11-14 feat(ui): update toggle rest color and stepper segmented row layout
-- 62ad097fc 2026-11-14 docs(m3e): add upstream vs fork diff summary table
-- d998410c0 2026-11-16 feat(ui): implement M3 Expressive checkbox with state layer and indeterminate state
+- 62ad097fc 2026-11-14 docs(moonflower): add upstream vs fork diff summary table
+- d998410c0 2026-11-16 feat(ui): implement Moonflower checkbox with state layer and indeterminate state
 - 1bfb7572e 2026-11-16 feat(shell): apply tonal surface and typography to panel headers
 - d10812ce1 2026-11-16 refactor(settings): migrate template store to flex list, add built-in modal, and fix hover/click routing
-[SLDR-001] lib/ui/controls/slider.{h,cpp} M3E XS 7-Box layout, 6px gaps, press squish, stop dots, scaled geometry pass
-[SLDR-001] lib/ui/controls/range_slider.{h,cpp} M3E XS 7-Box layout, 6px gaps, press squish, stop dots, scaled geometry pass
+[SLDR-001] lib/ui/controls/slider.{h,cpp} Moonflower XS 7-Box layout, 6px gaps, press squish, stop dots, scaled geometry pass
+[SLDR-001] lib/ui/controls/range_slider.{h,cpp} Moonflower XS 7-Box layout, 6px gaps, press squish, stop dots, scaled geometry pass
 [SLDR-001] lib/ui/builders.cpp propagate trackHeight-derived scale to Slider/RangeSlider setScale pass
 [TOG-001] lib/ui/controls/toggle.{h,cpp} animated hover/press halo and centered check glyph pass
-[SHP-002] lib/ui/style.{h,cpp} slider/toggle tokens updated for M3E XS scale propagation pass
+[SHP-002] lib/ui/style.{h,cpp} slider/toggle tokens updated for Moonflower XS scale propagation pass
 [CFG-REFACTOR] src/config/config_types.h MotionUiConfig; density→accessibility, corner_*→shell, expressive/panel→motion
 [CFG-REFACTOR] src/config/schema/config_schema.{h,cpp} motion/accessibility/shell schemas; spring-token schema removed
 [CFG-REFACTOR] src/config/schema/config_sections.cpp motion_preset section removed
@@ -108,7 +108,7 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 
 ## Git history appended (2026-11-20 cleanup)
 - 053bcdd06 build(mcu): drop C-only warning flag from C++ args
-- d10046ff3 merge m3e flag fix into vespertine
+- d10046ff3 merge moonflower flag fix into vespertine
 - e311fc33c fix(render): interpolate colors in premultiplied alpha
 - 847495a34 fix(render): reapply pending window resizes in makeCurrent()
 - d130863c9 perf(process): wait for child exit on a pidfd instead of polling
@@ -118,15 +118,15 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [REPO] noctalia fork/ves remotes cleaned; fork points to vespertine pass
 [REPO] vespertine origin renamed to upstream; master tracks origin/master pass
 [REPO] garden tracks origin/garden; lazygit pushRemote origin pass
-[DOCS] m3e/upstream/*.md refreshed for master/garden topology pass
+[DOCS] moonflower/upstream/*.md refreshed for master/garden topology pass
 [DOCS] 00-overview updated with 165/106 raw and 64/38 patch status pass
 [SYNC-TOOLING] .agents/skills/spec-upstream-sync/SKILL.md add reusable upstream sync skill pass
 [SYNC-TOOLING] .agents/fork-divergences.md seed divergence ledger at d7f9a82d1 pass
 [SYNC-TOOLING] AGENTS.md register spec-upstream-sync + ledger in file map pass
-[SYNC-2026-12] m3e/noctalia-v5-index.md add src/shell/backdrop/ entry pass
+[SYNC-2026-12] moonflower/vespertine-v5-index.md add src/shell/backdrop/ entry pass
 [SYNC-2026-12] .agents/fork-divergences.md record 29 applied commits and deviations pass
-[SYNC-2026-12] m3e/noctalia-v5-index.md add i18n, mpris, notification, system, launcher, lock_surface entries pass
-[SYNC-2026-12] m3e/noctalia-v5-index.md add src/shell/wallpaper/ entry pass
+[SYNC-2026-12] moonflower/vespertine-v5-index.md add i18n, mpris, notification, system, launcher, lock_surface entries pass
+[SYNC-2026-12] moonflower/vespertine-v5-index.md add src/shell/wallpaper/ entry pass
 [SYNC-2026-12] garden synced to upstream b27a87ee4; 61 cherry-picks, 4 duplicates, 1 skip pass
 [SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA pass
 [SYNC-2026-12] full test suite 224 pass; role-alpha baseline lowered to 43 pass
@@ -141,13 +141,14 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] tests/config_schema_roundtrip_test.cpp take upstream simpler floats pass
 [SYNC-2026-12] tools/role-alpha-baseline.txt lower 43 to 41 pass
 [SYNC-2026-12] just build debug pass; just test debug 224 pass; lint changed files pass
-[SYNC-2026-12] m3e/noctalia-v5-index.md add fixed_palette, panel_manager, plugin_api, ui_tree_reconciler pass
+[SYNC-2026-12] moonflower/vespertine-v5-index.md add fixed_palette, panel_manager, plugin_api, ui_tree_reconciler pass
 [SYNC-2026-12] .agents/fork-divergences.md record 3 index amendments pass
-[SYNC-2026-12] m3e/noctalia-v5-index.md add builtin_palettes entry pass
+[SYNC-2026-12] moonflower/vespertine-v5-index.md add builtin_palettes entry pass
 [SYNC-2026-12] garden cherry-pick 06fafcdcb,c248cf144,23772cb5c,6465dad5b,78341335a; skip eb26a8620,52bfe4476,f571fccfa,713f38e6e pass
 [SYNC-2026-12] tools/role-alpha-baseline.txt lower 43 to 41 committed pass
 [SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA e5c771ee5 pass
-[SYNC-2026-12] m3e/upstream/00-overview.md refresh topology and patch counts pass
+[SYNC-2026-12] moonflower/upstream/00-overview.md refresh topology and patch counts pass
 [SYNC-2026-12] garden synced to upstream e5c771ee5; 38 cherry-picks, 5 skips pass
 [SYNC-2026-12] full test suite 224 pass; role-alpha 41 pass
+[RENAME-001] moonflower/ rename tree, identity, scheme key, and motion token IDs; apply STE100 to core docs pass
 

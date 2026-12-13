@@ -14,7 +14,7 @@ description: Edit exactly one source file toward an approved design. One file pe
 1. This work item's row from `spec/05-work-<tier>.md`
 2. Invariants from `AGENTS.md §Invariants` listed in the design's
    "invariants at risk"
-3. `noctalia-v5-index.md` entry for the target file
+3. `vespertine-v5-index.md` entry for the target file
 4. The single `ARCHITECTURE.md` section the file belongs to
    (read by section header, not the whole file)
 5. The target file itself

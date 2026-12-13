@@ -32,7 +32,7 @@ namespace vespertine::theme {
       {"m3-fruit-salad", Scheme::FruitSalad},
       {"m3-rainbow", Scheme::Rainbow},
       {"m3-monochrome", Scheme::Monochrome},
-      {"m3-expressive", Scheme::Expressive},
+      {"moonflower", Scheme::Expressive},
       {"vibrant", Scheme::Vibrant},
       {"faithful", Scheme::Faithful},
       {"soft", Scheme::Soft},

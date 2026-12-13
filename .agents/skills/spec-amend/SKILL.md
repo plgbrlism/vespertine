@@ -6,7 +6,7 @@ description: Propose one amendment to spec or index. Never edits directly. Produ
 # spec-amend
 
 ## Inputs
-- Target: `spec/<file>.md` §<section> OR `noctalia-v5-index.md` entry
+- Target: `spec/<file>.md` §<section> OR `vespertine-v5-index.md` entry
   <subsystem> OR `AGENTS.md §Invariants §<ID>`
 - Proposed change (one sentence)
 

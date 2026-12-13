@@ -31,17 +31,25 @@
 
 # Vespertine
 
-Vespertine is a native Wayland desktop shell for people who want a polished, configurable Linux desktop without stitching together a separate bar, launcher, notification daemon, lock screen, wallpaper tool, and settings UI.
+Vespertine is a native Wayland desktop shell. It gives you a polished and configurable Linux desktop. You do not need to stitch together a separate bar, launcher, notification daemon, lock screen, wallpaper tool, and settings UI.
 
-It provides the shell layer around your compositor: bars, widgets, dock, launcher, control center, notifications, wallpaper, lock screen, session actions, clipboard history, OSDs, tray integration, and desktop widgets. The project is built directly on Wayland and OpenGL ES with no Qt or GTK dependency, so the UI, rendering, configuration, and IPC model are designed as one cohesive shell instead of a collection of unrelated panels and scripts.
+Vespertine provides the shell layer around your compositor. It includes bars, widgets, a dock, a launcher, a control center, notifications, wallpaper, a lock screen, session actions, clipboard history, OSDs, tray integration, and desktop widgets. It uses Wayland and OpenGL ES directly. It has no Qt or GTK dependency. The UI, rendering, configuration, and IPC model form one cohesive shell. They are not a collection of unrelated panels and scripts.
 
 ## Why Vespertine?
 
-Most Wayland setups leave the desktop shell to a stack of small tools: one bar, another launcher, another notification daemon, a lock screen, a wallpaper daemon, scripts for session actions, and separate config formats for each piece. That can be flexible, but it also makes a complete desktop feel fragile and hard to keep visually consistent.
+Most Wayland setups leave the desktop shell to a stack of small tools. You get one bar, another launcher, another notification daemon, a lock screen, a wallpaper daemon, session action scripts, and a separate config format for each piece. This can be flexible. It also makes a complete desktop feel fragile and hard to keep visually consistent.
 
-Vespertine solves that by providing one configurable shell layer that owns the common desktop surfaces and services while still fitting into compositor-driven Wayland workflows. It is meant for users who want the control of a custom desktop environment with fewer moving parts and a consistent UI.
+Vespertine solves this with one configurable shell layer. It owns the common desktop surfaces and services. It still fits compositor-driven Wayland workflows. It is for users who want the control of a custom desktop environment with fewer moving parts and a consistent UI.
 
-To understand the values and philosophy guiding the project, read our [ethos](https://vespertine.dev/ethos).
+Read our [ethos](https://vespertine.dev/ethos) to understand the values and philosophy of the project.
+
+## Design language: Moonflower
+
+Moonflower is the design language of this fork. It extends Noctalia with expressive motion, shape, and color. It also records the design taste that is not from upstream.
+
+The Moonflower documents live in [`moonflower/`](moonflower/). Start with [`moonflower/spec.md`](moonflower/spec.md). They describe the differences from Noctalia upstream and the reason for each difference.
+
+Moonflower is a work in progress. The fork keeps upstream behavior unless a document says otherwise.
 
 ## What It Includes
 
@@ -52,25 +60,25 @@ To understand the values and philosophy guiding the project, read our [ethos](ht
 
 ## Wayland Compositor Support
 
-Vespertine supports Wayland compositors that provide the layer-shell protocols it needs for shell surfaces. Workspace integration works through compositor-native backends where needed, or through `ext-workspace-v1` on compositors that implement it.
+Vespertine supports Wayland compositors that provide the layer-shell protocols it needs for shell surfaces. Workspace integration uses compositor-native backends where needed. It uses `ext-workspace-v1` on compositors that implement it.
 
-Current compositor integrations include Niri, Hyprland, Sway, Scroll, Mango, Labwc, dwl, and other compatible Wayland compositors. Other compositors may run Vespertine but can have reduced workspace, window, output, or session-action integration depending on the protocols and IPC they expose.
+Current compositor integrations include Niri, Hyprland, Sway, Scroll, Mango, Labwc, dwl, and other compatible Wayland compositors. Other compositors may run Vespertine. Workspace, window, output, or session-action integration can be reduced. It depends on the protocols and IPC they expose.
 
 ## Scope
 
-Vespertine is a desktop shell, not a full desktop environment. It provides the visual and service layer around your Wayland compositor; window management, compositor configuration, and standalone desktop applications belong elsewhere, and non-essential features live in plugins. See [SCOPE.md](SCOPE.md) for what the project takes on and declines.
+Vespertine is a desktop shell. It is not a full desktop environment. It provides the visual and service layer around your Wayland compositor. Window management, compositor configuration, and standalone desktop applications belong elsewhere. Non-essential features live in plugins. See [SCOPE.md](SCOPE.md) for what the project takes on and declines.
 
 ## Build from source
 
-Source dependencies, distro-specific package commands, build modes, and install layouts live in [BUILDING.md](BUILDING.md).
+Source dependencies, distro package commands, build modes, and install layouts live in [BUILDING.md](BUILDING.md).
 
 ## Configuration
 
-A ready-to-use starting config with all defaults is at [example.toml](example.toml). The full configuration reference lives in the [documentation site](https://docs.vespertine.dev/vespertine/). The source MDX files are in [`docs/user/`](docs/user/); sync them to a local docs checkout with `tools/sync-docs.sh`.
+A ready-to-use starting config with all defaults is at [example.toml](example.toml). The full configuration reference lives in the [documentation site](https://docs.vespertine.dev/vespertine/). The source MDX files are in [`docs/user/`](docs/user/). Sync them to a local docs checkout with `tools/sync-docs.sh`.
 
 ## Contributing
 
-Developer notes, code style, contribution rules, testing, project layout, and debugging commands live in [CONTRIBUTING.md](CONTRIBUTING.md). The architecture and its invariants are described in [ARCHITECTURE.md](ARCHITECTURE.md).
+Developer notes, code style, contribution rules, testing, project layout, and debugging commands live in [CONTRIBUTING.md](CONTRIBUTING.md). [ARCHITECTURE.md](ARCHITECTURE.md) describes the architecture and its invariants.
 
 See [MAINTAINERS.md](MAINTAINERS.md) for trusted release signers and the signature policy.
 
@@ -82,7 +90,7 @@ Thank you to the [contributors](https://github.com/vespertine-dev/vespertine/gra
 
 ## Donations
 
-Donations are appreciated but completely optional.
+Donations are appreciated. They are completely optional.
 
 <p>
   <a href="https://www.buymeacoffee.com/vespertine">
@@ -99,7 +107,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Packaging
 
-Distro packaging notes (description, deps, install layout, Meson options) live in [PACKAGING.md](PACKAGING.md).
+Distro packaging notes live in [PACKAGING.md](PACKAGING.md). They cover the description, dependencies, install layout, and Meson options.
 
 ## Star History
 

@@ -20,7 +20,7 @@ Current branch topology and patch status for the vespertine fork against noctali
 | Patch-equivalent | 155 |
 | Patch-different, including resolved cherry-picks | 137 |
 
-This directory decomposes the fork diff by subsystem. Narrative rationale lives in `m3e/spec.md` and `m3e/spec/12-revisions.md`.
+This directory decomposes the fork diff by subsystem. Narrative rationale lives in `moonflower/spec.md` and `moonflower/spec/12-revisions.md`.
 
 | Page | Scope |
 |---|---|
@@ -32,7 +32,7 @@ This directory decomposes the fork diff by subsystem. Narrative rationale lives 
 | `06-settings.md` | Settings window, sheets, sidebar, registry |
 | `07-theme-color.md` | M3 scheme exposure, palette generation, translations |
 | `08-tests.md` | New test suites added by the fork |
-| `09-m3e-docs.md` | AGENTS.md, spec skills, m3e specs/facts/worklog |
+| `09-moonflower-docs.md` | AGENTS.md, spec skills, Moonflower specs/facts/worklog |
 
 Raw ahead/behind counts commit hashes. Cherry-picks create new hashes, so the numbers overstate unique work. Patch status is the useful signal.
 

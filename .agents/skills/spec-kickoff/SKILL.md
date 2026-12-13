@@ -16,7 +16,7 @@ for this milestone ("blocks" column). If any blocking gate lacks a
 ## Load (only these)
 1. Milestone row for `<M>` in `spec/09-milestones.md`
 2. `spec/05-work-<tier>.md` filtered to rows tagged for this milestone
-3. `noctalia-v5-index.md` entries referenced by those work items
+3. `vespertine-v5-index.md` entries referenced by those work items
 4. Invariants from `AGENTS.md §Invariants` referenced by those items
 
 ## Do not load

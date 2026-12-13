@@ -28,6 +28,6 @@ Community Template Store and Built-in Template Store both render as sheets (`Set
 
 | Commit | Area | Decision | Reason |
 |---|---|---|---|
-| `2f3e3c4f` | settings registry split | left out | collides with M3E settings paths and visibility gating |
+| `2f3e3c4f` | settings registry split | left out | collides with Moonflower settings paths and visibility gating |
 | `02cafcdf` | plugin store thumbnails | adapt to garden | small plugin store fix |
 | `a81e34e7` | bar smart layer option | adapt to garden | settings path additions |

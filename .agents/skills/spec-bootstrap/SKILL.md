@@ -13,13 +13,13 @@ description: Cold start of a session or resume after handoff. Establishes curren
 2. `spec/09-milestones.md` (full — you need current milestone + exit criteria)
 3. Last 20 lines of `WORKLOG.md`
 4. `facts/` directory listing (filenames only, not contents)
-5. First 15 lines of `noctalia-v5-index.md` (subsystem list only)
+5. First 15 lines of `vespertine-v5-index.md` (subsystem list only)
 6. Handoff block if present
 
 ## Do not load
 - Any `spec/04..08` file
 - Any `src/` or `lib/` file
-- Full `noctalia-v5-index.md`
+- Full `vespertine-v5-index.md`
 - `ARCHITECTURE.md`
 - Any `facts/*.md` content
 

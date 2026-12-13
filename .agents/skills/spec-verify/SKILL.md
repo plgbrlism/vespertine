@@ -11,7 +11,7 @@ description: Run one verification gate VG-NN and write facts/VG-NN-<topic>.md. A
 ## Load (only these)
 1. Row for `<GateID>` in `spec/01-gates.md`
 2. Invariants from `AGENTS.md §Invariants` that the gate protects
-3. `noctalia-v5-index.md` entries for the gate's subsystem
+3. `vespertine-v5-index.md` entries for the gate's subsystem
 4. The specific files the index points to (open them, read them)
 
 ## Do not load

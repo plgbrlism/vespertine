@@ -13,7 +13,7 @@ description: Produce a design for one work item — interfaces, file list, tests
 2. Invariants from `AGENTS.md §Invariants` listed as dependencies
 3. The spec sub-section it references (e.g. `spec/04-motion.md` for MOT-*,
    `spec/05-shape.md` for SHP-*, `spec/06-config.md` for CFG-*)
-4. `noctalia-v5-index.md` entries for the files it will touch
+4. `vespertine-v5-index.md` entries for the files it will touch
 5. The matching `AT-*` rows from `spec/08-tests.md`
 
 ## Do not load
