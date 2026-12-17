@@ -1,6 +1,7 @@
 #pragma once
 
 #include "render/animation/motion_scheme.h"
+#include "ui/signal.h"
 
 #include <cstdint>
 #include <unordered_set>
@@ -25,11 +26,13 @@ public:
   SpringSpec resolve(SpringToken token) const;
 
   bool enabled() const noexcept { return m_enabled; }
+  Signal<>& resumed() noexcept { return m_resumed; }
   float speed() const noexcept { return m_speed; }
 
 private:
   MotionService() = default;
 
+  Signal<> m_resumed;
   bool m_enabled = true;
   float m_speed = 1.0F;
   MotionConfig m_motionConfig;
