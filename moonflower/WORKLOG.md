@@ -149,3 +149,9 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] full test suite 224 pass; role-alpha 41 pass
 [RENAME-001] moonflower/ rename tree, identity, scheme key, and motion token IDs; apply STE100 to core docs pass
 
+[SYNC-2026-12] moonflower/noctalia-v5-index.md add http_client read path pass
+[SYNC-2026-12] garden cherry-pick 31 of 36 upstream commits; 5 deferred pass
+[SYNC-2026-12] resolve conflicts: http_client, stepper, plugin_api, screenshot schema/registry, VERSION, meson, wallpaper docs, motion include pass
+[SYNC-2026-12] fix werror: bar shadow, notification toast APIs, button image API, json optional conversions, test helpers pass
+[SYNC-2026-12] .agents/fork-divergences.md record sync 0018fbb1c and 5 needs-customize pass
+[SYNC-2026-12] just build debug pass; just test debug 225 pass; role-alpha 41 pass
