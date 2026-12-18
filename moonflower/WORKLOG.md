@@ -165,3 +165,4 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] fix werror: bar shadow, notification toast APIs, button image API, json optional conversions, test helpers pass
 [SYNC-2026-12] .agents/fork-divergences.md record sync 0018fbb1c and 5 needs-customize pass
 [SYNC-2026-12] just build debug pass; just test debug 225 pass; role-alpha 41 pass
+[VER-003] master: version 0.0.4, upstream base 5.8.0 from 0018fbb1c pass
