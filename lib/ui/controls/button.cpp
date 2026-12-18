@@ -341,7 +341,7 @@ void Button::setGlyphImageSource(Renderer& renderer, const std::string& path, fl
   ensureGlyphImage();
   m_glyphImage->setSize(std::max(1.0F, width), std::max(1.0F, height));
   const int targetSize = static_cast<int>(std::round(std::max(width, height)));
-  m_glyphImage->setSourceFile(renderer, path, {.targetSize = targetSize, .mipmap = true});
+  m_glyphImage->setSourceFile(renderer, path, targetSize, true);
 }
 
 void Button::clearGlyphImage() {

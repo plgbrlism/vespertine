@@ -342,8 +342,7 @@ namespace {
           .glyphSize = Style::fontSizeBody * scale,
           .variant = ButtonVariant::Default,
           .padding = Style::spaceXs * scale,
-          .styleRadius = Style::radiusMd,
-          .styleRadiusScale = scale,
+          .radius = Style::scaledRadius(Style::radiusMd, scale),
       });
       button->setTooltip(label);
       return button;
@@ -386,9 +385,7 @@ namespace {
         .height = height,
     });
     if (load) {
-      image->setSourceFile(
-          renderer, preview.path, {.targetSize = static_cast<int>(std::ceil(std::max(width, height)))}
-      );
+      image->setSourceFile(renderer, preview.path, static_cast<int>(std::ceil(std::max(width, height))));
     }
     row->addChild(std::move(image));
     return row;

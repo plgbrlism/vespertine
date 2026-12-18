@@ -139,7 +139,11 @@ int main() {
   terminalOptions.terminalCandidates = {backslashTerminal + R"( --title "a\\b")"};
   const auto backslashCommand = desktop_entry_launch::prepareCommand("sample", true, terminalOptions);
   std::remove(backslashTerminal.c_str());
-  checkArgs(backslashCommand, {backslashTerminal, "--title", R"(a\\b)", "-e", "sh", "-lc", "sample"});
+  ok = expectArgs(
+           backslashCommand, {backslashTerminal, "--title", R"(a\\b)", "-e", "sh", "-lc", "sample"},
+           "terminal backslashes should stay literal"
+       )
+      && ok;
 
   const char* oldPathRaw = std::getenv("PATH");
   const bool hadOldPath = oldPathRaw != nullptr;
@@ -179,19 +183,25 @@ int main() {
       && ok;
 
   const std::vector<std::string> terminalArgs{"ghostty", "-e", "sh", "-lc", R"(echo "a b" 'c')"};
-  checkArgs(
-      desktop_entry_launch::wrapCommand("niri msg action spawn -- $CMD", terminalArgs),
-      {"niri", "msg", "action", "spawn", "--", "ghostty", "-e", "sh", "-lc", R"(echo "a b" 'c')"}
-  );
+  ok = expectArgs(
+           desktop_entry_launch::wrapCommand("niri msg action spawn -- $CMD", terminalArgs),
+           {"niri", "msg", "action", "spawn", "--", "ghostty", "-e", "sh", "-lc", R"(echo "a b" 'c')"},
+           "terminal command should be appended after the custom command"
+       )
+      && ok;
   // Quoted placeholders hand the shell a string that re-parses to the same argv.
-  checkArgs(
-      desktop_entry_launch::wrapCommand(R"(sh -c "exec $CMD")", terminalArgs),
-      {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"}
-  );
-  checkArgs(
-      desktop_entry_launch::wrapCommand("sh -c 'exec $CMD'", terminalArgs),
-      {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"}
-  );
+  ok = expectArgs(
+           desktop_entry_launch::wrapCommand(R"(sh -c "exec $CMD")", terminalArgs),
+           {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"},
+           "double-quoted placeholder should re-parse"
+       )
+      && ok;
+  ok = expectArgs(
+           desktop_entry_launch::wrapCommand("sh -c 'exec $CMD'", terminalArgs),
+           {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"},
+           "single-quoted placeholder should re-parse"
+       )
+      && ok;
 
   return ok ? 0 : 1;
 }

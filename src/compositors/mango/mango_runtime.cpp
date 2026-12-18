@@ -100,7 +100,7 @@ namespace compositors::mango {
     }
 
     try {
-      return nlohmann::json::parse(response);
+      return std::make_optional(nlohmann::json::parse(response));
     } catch (const nlohmann::json::exception&) {
       return std::nullopt;
     }

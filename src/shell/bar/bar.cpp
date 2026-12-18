@@ -2559,16 +2559,16 @@ void Bar::createInstance(const WaylandOutput& output, std::size_t barIndex, cons
     // Frame work is followed by rendering, then deferred calls on the next loop iteration.
     DeferredCall::callLater([this, output = inst->output, barName = inst->barConfig.name,
                              generation = inst->autoLayerTransitionGeneration] {
-      auto* instance = instanceForBar(output, barName);
-      if (instance == nullptr
-          || instance->surface == nullptr
-          || !instance->autoLayerDemotionPending
-          || instance->attachedPanelOpen
-          || instance->autoLayerTransitionGeneration != generation) {
+      auto* barInstance = instanceForBar(output, barName);
+      if (barInstance == nullptr
+          || barInstance->surface == nullptr
+          || !barInstance->autoLayerDemotionPending
+          || barInstance->attachedPanelOpen
+          || barInstance->autoLayerTransitionGeneration != generation) {
         return;
       }
-      instance->autoLayerDemotionPending = false;
-      instance->surface->setLayer(effectiveBarLayer(*instance));
+      barInstance->autoLayerDemotionPending = false;
+      barInstance->surface->setLayer(effectiveBarLayer(*barInstance));
     });
   });
 

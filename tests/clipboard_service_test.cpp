@@ -31,6 +31,8 @@ namespace {
     return condition;
   }
 
+#define TEST_CHECK(condition) expect((condition), #condition)
+
   class UnavailableSecretBackend final : public security::SecretStoreBackend {
   public:
     security::SecretStoreBackendResult probe(security::SecretStoreCancellation&) override { return unavailable(); }
