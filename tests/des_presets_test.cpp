@@ -9,8 +9,8 @@ int main() {
   {
     Style::setCornerStyle(Style::CornerStyle::Fixed);
     TEST_CHECK(Style::cornerStyle() == Style::CornerStyle::Fixed);
-    Style::setCornerStyle(Style::CornerStyle::Material);
-    TEST_CHECK(Style::cornerStyle() == Style::CornerStyle::Material);
+    Style::setCornerStyle(Style::CornerStyle::Grouped);
+    TEST_CHECK(Style::cornerStyle() == Style::CornerStyle::Grouped);
   }
 
   Style::setDesignSystem(origDs);

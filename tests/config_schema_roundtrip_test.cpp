@@ -348,6 +348,7 @@ location = "https://example.invalid/bad"
   Config makeProbe() {
     Config c;
     c.audio = AudioConfig{
+        .applicationVolumeSinks = {"Game Audio", "Music"},
         .enableOverdrive = true,
         .enableSounds = true,
         .enableVolumeSounds = false,

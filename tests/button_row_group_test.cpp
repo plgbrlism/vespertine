@@ -62,7 +62,7 @@ int main() {
 
   // Material + Alone: uniform md.
   {
-    Radii r = radiiFor(Style::CornerStyle::Material, FlexRowPosition::Alone);
+    Radii r = radiiFor(Style::CornerStyle::Grouped, FlexRowPosition::Alone);
     TEST_NEAR(r.tl, md, 1e-4F);
     TEST_NEAR(r.tr, md, 1e-4F);
     TEST_NEAR(r.br, md, 1e-4F);
@@ -71,7 +71,7 @@ int main() {
 
   // Material + First: left md, right sm.
   {
-    Radii r = radiiFor(Style::CornerStyle::Material, FlexRowPosition::First);
+    Radii r = radiiFor(Style::CornerStyle::Grouped, FlexRowPosition::First);
     TEST_NEAR(r.tl, md, 1e-4F);
     TEST_NEAR(r.bl, md, 1e-4F);
     TEST_NEAR(r.tr, sm, 1e-4F);
@@ -80,7 +80,7 @@ int main() {
 
   // Material + Middle: all sm.
   {
-    Radii r = radiiFor(Style::CornerStyle::Material, FlexRowPosition::Middle);
+    Radii r = radiiFor(Style::CornerStyle::Grouped, FlexRowPosition::Middle);
     TEST_NEAR(r.tl, sm, 1e-4F);
     TEST_NEAR(r.tr, sm, 1e-4F);
     TEST_NEAR(r.br, sm, 1e-4F);
@@ -89,7 +89,7 @@ int main() {
 
   // Material + Last: left sm, right md.
   {
-    Radii r = radiiFor(Style::CornerStyle::Material, FlexRowPosition::Last);
+    Radii r = radiiFor(Style::CornerStyle::Grouped, FlexRowPosition::Last);
     TEST_NEAR(r.tl, sm, 1e-4F);
     TEST_NEAR(r.bl, sm, 1e-4F);
     TEST_NEAR(r.tr, md, 1e-4F);
@@ -98,7 +98,7 @@ int main() {
 
   // Material First, Sharp shape → grow on press (square rounds out).
   {
-    Style::setCornerStyle(Style::CornerStyle::Material);
+    Style::setCornerStyle(Style::CornerStyle::Grouped);
     Style::setDesignSystem(Style::DesignSystem::Expressive);
     Style::setCornerShape(Style::CornerShapePreset::Sharp);
     Button b;
@@ -116,7 +116,7 @@ int main() {
 
   // cornerStyle toggle mid-life re-applies radii.
   {
-    Style::setCornerStyle(Style::CornerStyle::Material);
+    Style::setCornerStyle(Style::CornerStyle::Grouped);
     Button btn;
     btn.setSize(60.0F, 60.0F);
     btn.layout(renderer);
@@ -128,7 +128,7 @@ int main() {
     TEST_NEAR(fixed.tr, md, 1e-4F);
     TEST_NEAR(fixed.tl, md, 1e-4F);
 
-    Style::setCornerStyle(Style::CornerStyle::Material);
+    Style::setCornerStyle(Style::CornerStyle::Grouped);
     TEST_NEAR(btn.currentRadiiForTest().tr, sm, 1e-4F);
   }
 

@@ -1846,7 +1846,11 @@ void Bar::applyPendingWorkspaceReveal() {
 
   m_workspacePeekHideTimer.start(kWorkspacePeekHold, [this, peeked = std::move(peeked)] {
     for (BarInstance* instance : peeked) {
-      if (instance == nullptr || !instance->barConfig.isAutoHideEnabled() || instance->pointerInside) {
+      // Instances may have been destroyed (output removal, reload) while the timer was pending.
+      const bool alive = std::ranges::any_of(m_instances, [instance](const std::unique_ptr<BarInstance>& up) {
+        return up.get() == instance;
+      });
+      if (!alive || !instance->barConfig.isAutoHideEnabled() || instance->pointerInside) {
         continue;
       }
       if (instance->barConfig.smartAutoHide && instance->smartAutoHidePinnedVisible) {
@@ -2555,16 +2559,16 @@ void Bar::createInstance(const WaylandOutput& output, std::size_t barIndex, cons
     // Frame work is followed by rendering, then deferred calls on the next loop iteration.
     DeferredCall::callLater([this, output = inst->output, barName = inst->barConfig.name,
                              generation = inst->autoLayerTransitionGeneration] {
-      auto* instance = instanceForBar(output, barName);
-      if (instance == nullptr
-          || instance->surface == nullptr
-          || !instance->autoLayerDemotionPending
-          || instance->attachedPanelOpen
-          || instance->autoLayerTransitionGeneration != generation) {
+      auto* barInstance = instanceForBar(output, barName);
+      if (barInstance == nullptr
+          || barInstance->surface == nullptr
+          || !barInstance->autoLayerDemotionPending
+          || barInstance->attachedPanelOpen
+          || barInstance->autoLayerTransitionGeneration != generation) {
         return;
       }
-      instance->autoLayerDemotionPending = false;
-      instance->surface->setLayer(effectiveBarLayer(*instance));
+      barInstance->autoLayerDemotionPending = false;
+      barInstance->surface->setLayer(effectiveBarLayer(*barInstance));
     });
   });
 

@@ -47,6 +47,7 @@ circular_avatar       = true         # launcher and Control Center avatars; fals
 
 [shell.screenshot]
 skip_annotate_on_copy_save = false  # Ctrl+C / Ctrl+S in the region overlay skip the annotation editor
+delete_clears_clipboard    = true   # Delete in the saved notification also removes the capture from the clipboard
 
 [shell.privacy]
 mic_filter_regex = ""                # microphone app names to ignore in privacy indicators and OSD
@@ -320,6 +321,7 @@ effects         = true              # visual weather effects
 # ── Audio ─────────────────────────────────────────────────────────────────────
 
 [audio]
+application_volume_sinks = []       # dedicated virtual sink node names to group in Application Volumes
 colorize_icons = false             # tint application icons in the Control Center audio mixer
 enable_overdrive = false            # allow volume above 100% (up to 150%)
 enable_sounds = false               # master toggle for shell sounds (plugins unaffected)

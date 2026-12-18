@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:moonflower/vespertine-v5-index.md
 # Vespertine v5 index
+========
+# Noctalia v5 index
+>>>>>>>> garden:moonflower/noctalia-v5-index.md
 
 This file maps each subsystem to its files. It replaces `ARCHITECTURE.md` for agent reads.
 
@@ -125,6 +129,7 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 - `src/dbus/mpris/` — MPRIS art and image transport
 - `src/notification/` — notification history and image handling
 - `src/system/` — icon resolver and system services
+- `src/net/http_client.cpp` — HTTP client request path
 - `<verify>` — idle, PipeWire, clipboard, brightness, weather paths not stated
 - Invariants: none
 - Work items: none

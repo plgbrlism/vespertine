@@ -127,6 +127,10 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] .agents/fork-divergences.md record 29 applied commits and deviations pass
 [SYNC-2026-12] moonflower/vespertine-v5-index.md add i18n, mpris, notification, system, launcher, lock_surface entries pass
 [SYNC-2026-12] moonflower/vespertine-v5-index.md add src/shell/wallpaper/ entry pass
+[SYNC-2026-12] moonflower/noctalia-v5-index.md add src/shell/backdrop/ entry pass
+[SYNC-2026-12] .agents/fork-divergences.md record 29 applied commits and deviations pass
+[SYNC-2026-12] moonflower/noctalia-v5-index.md add i18n, mpris, notification, system, launcher, lock_surface entries pass
+[SYNC-2026-12] moonflower/noctalia-v5-index.md add src/shell/wallpaper/ entry pass
 [SYNC-2026-12] garden synced to upstream b27a87ee4; 61 cherry-picks, 4 duplicates, 1 skip pass
 [SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA pass
 [SYNC-2026-12] full test suite 224 pass; role-alpha baseline lowered to 43 pass
@@ -144,6 +148,9 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] moonflower/vespertine-v5-index.md add fixed_palette, panel_manager, plugin_api, ui_tree_reconciler pass
 [SYNC-2026-12] .agents/fork-divergences.md record 3 index amendments pass
 [SYNC-2026-12] moonflower/vespertine-v5-index.md add builtin_palettes entry pass
+[SYNC-2026-12] moonflower/noctalia-v5-index.md add fixed_palette, panel_manager, plugin_api, ui_tree_reconciler pass
+[SYNC-2026-12] .agents/fork-divergences.md record 3 index amendments pass
+[SYNC-2026-12] moonflower/noctalia-v5-index.md add builtin_palettes entry pass
 [SYNC-2026-12] garden cherry-pick 06fafcdcb,c248cf144,23772cb5c,6465dad5b,78341335a; skip eb26a8620,52bfe4476,f571fccfa,713f38e6e pass
 [SYNC-2026-12] tools/role-alpha-baseline.txt lower 43 to 41 committed pass
 [SYNC-2026-12] .agents/fork-divergences.md record final decisions and last-synced SHA e5c771ee5 pass
@@ -152,3 +159,9 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] full test suite 224 pass; role-alpha 41 pass
 [RENAME-001] moonflower/ rename tree, identity, scheme key, and motion token IDs; apply STE100 to core docs pass
 
+[SYNC-2026-12] moonflower/noctalia-v5-index.md add http_client read path pass
+[SYNC-2026-12] garden cherry-pick 31 of 36 upstream commits; 5 deferred pass
+[SYNC-2026-12] resolve conflicts: http_client, stepper, plugin_api, screenshot schema/registry, VERSION, meson, wallpaper docs, motion include pass
+[SYNC-2026-12] fix werror: bar shadow, notification toast APIs, button image API, json optional conversions, test helpers pass
+[SYNC-2026-12] .agents/fork-divergences.md record sync 0018fbb1c and 5 needs-customize pass
+[SYNC-2026-12] just build debug pass; just test debug 225 pass; role-alpha 41 pass

@@ -10,10 +10,10 @@ Source of truth for intentional Moonflower divergences. Read before resolving an
 | Product branch | `master`, tracks `origin/master` |
 | Upstream ref | `upstream/main` |
 | Upstream remote | `noctalia-dev/noctalia` |
-| Last synced SHA | `e5c771ee5` (2026-12-13) |
-| Previous synced SHA | `b27a87ee4` (2026-12-06) |
+| Last synced SHA | `0018fbb1c` (2026-12-18) |
+| Previous synced SHA | `e5c771ee5` (2026-12-13) |
 | Merge base | `76637f9d4` |
-| Last reviewed | 2026-12-13 |
+| Last reviewed | 2026-12-18 |
 | Method | `git cherry-pick -x` + ledger SHA; merge-base stays stale by design |
 
 Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behind counts, to find new work.
@@ -58,6 +58,11 @@ Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behi
 | `6246c873c` | refactor(control-center): make Wi-Fi rows collapsible | `src/shell/control_center/tabs/network_tab.cpp` | fork control center |
 | `9887f3d45` | feat(network): edit Wi-Fi autoconnect priority | `src/shell/control_center/tabs/network_tab.cpp` | fork control center |
 | `184d2a156` | fix: guard Bar::reload() against null ConfigService | `src/shell/bar/bar.cpp` | fork bar wiring |
+| `28af2135e` | fix(wallpaper): scope favorite theme overrides | `src/config/config_overrides.cpp` | 4 conflicts, INV-07 |
+| `ea8902243` | feat(launcher): add a Start Menu layout | `src/shell/launcher/launcher_panel.cpp` | 10 conflicts |
+| `b836a9920` | fix(render): keep queued frames cancellable | `lib/render/animation/animation_manager.cpp` | spring tick core |
+| `94a91443a` | fix(render): keep images synced with texture reloads | `lib/render/core/async_texture_cache.*`, `lib/ui/controls/image.cpp` | 11 conflicts |
+| `eb5fdb2fb` | chore(toolkit): describe behavior without naming consumers | `lib/ui/palette.h`, `lib/ui/style.h`, `lib/wayland/*` | 6 conflicts, INV-06 |
 
 ## Triage 2026-12-06
 
@@ -346,6 +351,44 @@ Verification: `just build debug` pass; `just test debug` 224 pass / 0 fail (firs
 | `src/shell/panel/panel_manager.cpp` | Shell panels | Unblock `06fafcdcb` |
 | `src/scripting/plugin_api.h`, `src/scripting/ui/ui_tree_reconciler.cpp` | Scripting | Unblock `c248cf144`, `23772cb5c` |
 
+## Sync 2026-12-18
+
+31 picks applied from 36 commits. 5 commits deferred.
+
+| Class | SHAs |
+|---|---|
+| CLEAN | `97360a3ad`, `2bc3704f7`, `b436abf02` |
+| DOC | `52d3feb3c`, `0018fbb1c` |
+| I18N | `4732e6088`, `a10e378c2` |
+| ADAPT | `10b7ee800`, `79e2356ca`, `6e6778726`, `72fc2ebbd`, `54efbf213`, `babd3aef8`, `c60e600f0`, `000f66115`, `a7117a5f4`, `c30329afc`, `1382918e3`, `102ad37c5`, `ff89abd23`, `863f733f4`, `193d8644a`, `262048187`, `8ab2beb97`, `9776e88e8`, `c828a5139`, `d479d8d80`, `6082556b1`, `54fe4b43c`, `ace7e0ed5`, `f1a043b72` |
+
+Conflict resolutions:
+
+| SHA | File | Resolution |
+|---|---|---|
+| `10b7ee800` | `src/net/http_client.cpp` | Kept fork post-transfer map. Took response size cap. |
+| `babd3aef8` | `stepper.cpp`, `desktop_entry_launch_test.cpp` | Kept no-separator design. Used `expectArgs`. |
+| `c60e600f0` | `src/scripting/plugin_api.h` | Glyph-object API 60. |
+| `000f66115` | schema and settings split files | Ported to fork files. Kept fork notification wording. |
+| `c30329afc` | `src/config/schema/config_schema_system.cpp` | Ported audio field to `config_schema.cpp`. |
+| `102ad37c5` | `VERSION` | Took upstream 5.8.0 on `garden`. |
+| `ff89abd23` | `meson.build` | Took upstream third-party warning args. |
+| `863f733f4` | `docs/user/desktop/wallpaper.mdx` | Took upstream text. |
+| `ace7e0ed5` | `lib/render/animation/motion_service.h` | Kept both includes. |
+
+Follow-up fixes for `-Werror` and fork APIs:
+
+| File | Fix |
+|---|---|
+| `lib/ui/controls/button.cpp` | Use fork `Image::setSourceFile` signature. |
+| `src/shell/bar/bar.cpp` | Rename shadowed `instance` to `barInstance`. |
+| `src/shell/notification/notification_toast.cpp` | Use fork `ButtonProps::radius` and `Image` signature. |
+| `src/compositors/*/*_runtime.cpp`, `src/theme/firefox_theme/native_messaging.cpp` | Make `optional<json>` conversion explicit. |
+| `tests/clipboard_service_test.cpp` | Map `TEST_CHECK` to fork `expect`. |
+| `tests/desktop_entry_launch_test.cpp` | Use fork `expectArgs`. |
+
+Verification: `just build debug` pass. `just test debug` 225 pass / 0 fail. `just role-alpha-check` pass at 41.
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |
@@ -354,3 +397,55 @@ Verification: `just build debug` pass; `just test debug` 224 pass / 0 fail (firs
 | 2026-11-26 | `d7f9a82d1` | cherry-picked through 2026-11-26 | 22 unpushed commits on `garden` |
 | 2026-12-06 | `b27a87ee4` | sync complete | 4 duplicates, 1 skip, 61 cherry-picks; last-synced SHA advanced |
 | 2026-12-13 | `e5c771ee5` | sync complete | 43 commits: 38 picks, 5 skips; 224 tests pass; role-alpha 41 |
+| 2026-12-18 | `0018fbb1c` | sync complete with 5 deferred | 36 commits: 31 picks, 5 needs-customize; 225 tests pass; role-alpha 41 |
+
+## Triage 2026-12-18
+
+36 commits after `e5c771ee5`, up to `0018fbb1c`. No already-applied commit.
+
+| Class | Count | Action |
+|---|---:|---|
+| ADAPT | 29 | `spec-design` -> approve -> edit -> test -> review |
+| CLEAN | 3 | `git cherry-pick -x` |
+| DOC | 2 | cherry-pick |
+| I18N | 2 | merge by key |
+| SKIP | 0 | none yet |
+
+| SHA | Class | Subject |
+|---|---|---|
+| `10b7ee800` | ADAPT | fix(http): prevent empty POST requests from freezing the shell (#5783) |
+| `79e2356ca` | ADAPT | chore(flake): update flake.lock |
+| `28af2135e` | ADAPT | fix(wallpaper): scope favorite theme overrides to the active wallpaper (#5785) |
+| `6e6778726` | ADAPT | fix(launcher): prevent calculator crashes on libqalculate 5.10.0 (#5788) |
+| `72fc2ebbd` | ADAPT | fix(plugins): keep the entry snapshot in watch and async callbacks |
+| `54efbf213` | ADAPT | fix(plugins): keep context in notification actions and publish the focused output to scripts |
+| `babd3aef8` | ADAPT | fix(launch): apply launch_apps_custom_command around the terminal command (#5793) |
+| `c60e600f0` | ADAPT | feat(plugins): allow `ui.button`, `ui.segmented` to accept `ui.glyph`/`ui.image` nodes in their `glyph` option (#5601) |
+| `000f66115` | ADAPT | feat(screenshot): preview and actions in the saved notification (#5735) |
+| `52d3feb3c` | DOC | docs(plugins): document the runAsync timeout argument (#5771) |
+| `a7117a5f4` | ADAPT | Move some files in /tmp to $XDG_CACHE_HOME (#5746) |
+| `c30329afc` | ADAPT | feat(audio): group playback streams on dedicated virtual sinks (#5794) |
+| `1382918e3` | ADAPT | fix(lockscreen): retry fingerprint verification after a thermal cutoff (#5421) |
+| `4732e6088` | I18N | chore(i18n): update |
+| `102ad37c5` | ADAPT | chore(version): bump version |
+| `ff89abd23` | ADAPT | build: enable werror in every just mode and add just warnings |
+| `863f733f4` | ADAPT | fix(wallpaper): preserve selection when toggling favorites (#5824) |
+| `a10e378c2` | I18N | fix(i18n): add the missing screenshot notification and setting strings (#5812) |
+| `193d8644a` | ADAPT | fix(switcher): close windows without a wlr toplevel handle (#5809) |
+| `ea8902243` | ADAPT | feat(launcher): add a Start Menu layout (#5826) |
+| `262048187` | ADAPT | fix(bar): skip destroyed instances in workspace peek hide timer |
+| `97360a3ad` | CLEAN | fix(text-input): drop bufferless wl_surface commits that broke viewport crop on NVIDIA |
+| `b836a9920` | ADAPT | fix(render): keep queued frames and animation completions cancellable |
+| `8ab2beb97` | ADAPT | fix(ui): respect popup dismissal and discard obsolete menu actions |
+| `9776e88e8` | ADAPT | fix(i18n): make concurrent language reads safe |
+| `94a91443a` | ADAPT | fix(render): keep images synchronized with texture reloads |
+| `2bc3704f7` | CLEAN | fix(render): preserve source identity during thumbnail decoding |
+| `c828a5139` | ADAPT | fix(input): isolate touch gestures from mouse state |
+| `d479d8d80` | ADAPT | fix(input): respect disabled fields and composition cancellation |
+| `6082556b1` | ADAPT | fix(input): recognize printable Unicode key symbols |
+| `b436abf02` | CLEAN | fix(ui): keep virtual list rows aligned with scrolling and clicks |
+| `54fe4b43c` | ADAPT | fix(core): preserve consecutive file changes across dispatches |
+| `ace7e0ed5` | ADAPT | fix(ui): pause spinners while motion is disabled |
+| `f1a043b72` | ADAPT | refactor(wayland): reuse pending toplevel dimensions |
+| `eb5fdb2fb` | ADAPT | chore(toolkit): describe behavior without naming consumers |
+| `0018fbb1c` | DOC | docs: direct support and questions to GitHub issues instead of Discord |

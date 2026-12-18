@@ -134,6 +134,17 @@ int main() {
       && ok;
   std::remove(fakeTerminal.c_str());
 
+  // Terminal candidates keep literal backslashes inside double quotes.
+  const std::string backslashTerminal = makeExecutableFixture();
+  terminalOptions.terminalCandidates = {backslashTerminal + R"( --title "a\\b")"};
+  const auto backslashCommand = desktop_entry_launch::prepareCommand("sample", true, terminalOptions);
+  std::remove(backslashTerminal.c_str());
+  ok = expectArgs(
+           backslashCommand, {backslashTerminal, "--title", R"(a\\b)", "-e", "sh", "-lc", "sample"},
+           "terminal backslashes should stay literal"
+       )
+      && ok;
+
   const char* oldPathRaw = std::getenv("PATH");
   const bool hadOldPath = oldPathRaw != nullptr;
   const std::string oldPath = hadOldPath ? oldPathRaw : std::string{};
@@ -168,6 +179,27 @@ int main() {
   ok = expect(
            !desktop_entry_launch::prepareCommand(" %f %U ", false).has_value(),
            "field-code-only command should not prepare an empty argv"
+       )
+      && ok;
+
+  const std::vector<std::string> terminalArgs{"ghostty", "-e", "sh", "-lc", R"(echo "a b" 'c')"};
+  ok = expectArgs(
+           desktop_entry_launch::wrapCommand("niri msg action spawn -- $CMD", terminalArgs),
+           {"niri", "msg", "action", "spawn", "--", "ghostty", "-e", "sh", "-lc", R"(echo "a b" 'c')"},
+           "terminal command should be appended after the custom command"
+       )
+      && ok;
+  // Quoted placeholders hand the shell a string that re-parses to the same argv.
+  ok = expectArgs(
+           desktop_entry_launch::wrapCommand(R"(sh -c "exec $CMD")", terminalArgs),
+           {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"},
+           "double-quoted placeholder should re-parse"
+       )
+      && ok;
+  ok = expectArgs(
+           desktop_entry_launch::wrapCommand("sh -c 'exec $CMD'", terminalArgs),
+           {"sh", "-c", R"(exec 'ghostty' '-e' 'sh' '-lc' 'echo "a b" '\''c'\''')"},
+           "single-quoted placeholder should re-parse"
        )
       && ok;
 

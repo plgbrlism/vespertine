@@ -33,6 +33,7 @@ namespace vespertine::config::schema {
 
   const Schema<AudioConfig>& audioSchema() {
     static const Schema<AudioConfig> s = {
+        field(&AudioConfig::applicationVolumeSinks, "application_volume_sinks"),
         field(&AudioConfig::colorizeIcons, "colorize_icons"),
         field(&AudioConfig::enableOverdrive, "enable_overdrive"),
         field(&AudioConfig::enableSounds, "enable_sounds"),
@@ -1673,6 +1674,7 @@ namespace vespertine::config::schema {
       static const Schema<ShellConfig::ScreenshotConfig> s = {
           field(&ShellConfig::ScreenshotConfig::saveToFile, "save_to_file"),
           field(&ShellConfig::ScreenshotConfig::copyToClipboard, "copy_to_clipboard"),
+          field(&ShellConfig::ScreenshotConfig::deleteClearsClipboard, "delete_clears_clipboard"),
           field(&ShellConfig::ScreenshotConfig::freezeScreen, "freeze_screen"),
           field(&ShellConfig::ScreenshotConfig::confirmRegion, "confirm_region"),
           field(&ShellConfig::ScreenshotConfig::rememberLastRegion, "remember_last_region"),
