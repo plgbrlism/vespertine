@@ -1,7 +1,8 @@
-# noctalia-v5 index
+# Noctalia v5 index
 
-Generated from ARCHITECTURE.md at commit ed7a4f167.
-Regenerate only via the spec-verify or spec-amend skills.
+This file maps each subsystem to its files. It replaces `ARCHITECTURE.md` for agent reads.
+
+It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the spec-verify or spec-amend skill.
 
 ## Animation core
 

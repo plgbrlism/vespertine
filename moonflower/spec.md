@@ -1,15 +1,15 @@
-# Noctalia v5 to Material 3 Expressive Spec (rev5)
+# Moonflower Spec (rev5)
 
-One-line: native C++/GLES M3E conversion of the Noctalia v5 shell, MVP-first (springs, radii morph, color), r(theta) shapes later, no web-only concepts.
+Summary: Moonflower is the design language of this Noctalia v5 fork. The work is native C++ and GLES. The MVP covers springs, radius morph, and color. The r(theta) shapes come later. The work has no web-only concepts.
 
 | Field | Value |
 |---|---|
-| Spec ID | NOCTALIA-M3E-001 rev5 |
-| Baseline | Noctalia v5 ARCHITECTURE.md + commit 6ef43e2 (re-run VG-00 before forking) |
-| Mode | Solo fork, additive changes in `lib/`, behind `[motion].scheme` |
-| References | M3 Expressive spec, Compose `MotionScheme.kt` (spring values), matraic/m3e (token and shape-name reference only, not a dependency) |
-| Non-goals | Liquid Glass, QML runtime, porting Dux/DMS code, plugin-only implementation, compositor protocol changes, CSS `linear()`/`cubic-bezier()` easing |
-| Estimate | MVP 4-6 weeks, full spec 4-6 months (solo, part-time, AI-assisted) |
+| Spec ID | MOONFLOWER-001 rev5 |
+| Baseline | Noctalia v5 `ARCHITECTURE.md` and commit 6ef43e2. Re-run VG-00 before you fork. |
+| Mode | Solo fork. Make additive changes in `lib/`. Put them behind `[motion].scheme`. |
+| References | Compose `MotionScheme.kt` (spring values). The reference web implementation is a token and shape-name reference only. It is not a dependency. |
+| Non-goals | Liquid Glass. QML runtime. Porting Dux/DMS code. Plugin-only implementation. Compositor protocol changes. CSS `linear()` and `cubic-bezier()` easing. |
+| Estimate | MVP: 4-6 weeks. Full spec: 4-6 months. The estimate is for one part-time developer with AI assistance. |
 
 ---
 
@@ -28,7 +28,7 @@ One-line: native C++/GLES M3E conversion of the Noctalia v5 shell, MVP-first (sp
 
 INV-05, INV-06, INV-08 apply unchanged (review gates only, no extra tests while solo).
 
-### 0.2 M3E invariants
+### 0.2 Moonflower invariants
 
 | ID | Rule |
 |---|---|
@@ -36,7 +36,7 @@ INV-05, INV-06, INV-08 apply unchanged (review gates only, no extra tests while 
 | PHASE-002 | Spatial (position/size/radius/morph amount) -> requestFrameTick; discrete style switch -> requestLayout; color/opacity/elevation -> requestRedraw |
 | LIB-001 | MotionScheme, SpringToken, ShapeName, ShapeProfile, ShapeController live in `lib/`; shell config maps tokens, never redefines them |
 | SHP-EXT-001 | Shape extends the generic rect primitive in `lib/render/programs/`; no shell-only RenderExtension |
-| REF-001 | ShapeName list matches m3e `ShapeName.ts` exactly (35 names, no `scallop`) |
+| REF-001 | ShapeName list matches reference `ShapeName.ts` exactly (35 names, no `scallop`) |
 | MOT-SPRING-001 | Springs are damping ratio (zeta) with mass 1; if `AnimationManager` uses absolute damping, convert `c = 2 * zeta * sqrt(k)` at the token boundary |
 | MOT-INT-001 | Spring integration is closed-form damped-spring solution (or semi-implicit Euler substepped); no easing-curve sampling |
 | MOT-DT-001 | PrepareFrame clamps dt to 32 ms max; stalled frames cannot explode a spring |
@@ -67,7 +67,7 @@ INV-05, INV-06, INV-08 apply unchanged (review gates only, no extra tests while 
 | VG-04 | Controls consume M3 color roles | Audit Button, Label, panels vs `lib/ui/palette.h` | Color audit expands |
 | VG-05 | ShapeController can live in `lib/ui/controls/` | Inspect control base classes | Use smaller control-level hook |
 | VG-06 | Plugin surface has no renderer/animation hooks | Audit `luau_host.cpp`, `plugin_bindings.cpp` | Expected closed |
-| VG-07 | Token and shape names vs m3e and Compose | Compare `ShapeName.ts`, `ThemeElement.ts`, `MotionScheme.kt` | Rename before M1 |
+| VG-07 | Token and shape names vs the reference web implementation and Compose | Compare `ShapeName.ts`, `ThemeElement.ts`, `MotionScheme.kt` | Rename before M1 |
 | VG-08 | Spring numbers vs Compose `MotionScheme.kt` | Diff against section 4 | Section 4 stays Provisional; springs load from one table so a fix is one line |
 
 ---
@@ -93,32 +93,32 @@ INV-05, INV-06, INV-08 apply unchanged (review gates only, no extra tests while 
 
 | Layer | Decision |
 |---|---|
-| Phase 1 (MVP) | Per-corner radii `(tl, tr, br, bl)` animated by spatial springs on the existing rect primitive. Press morph = radii change, e.g. round to squarer. Uneven radii allowed (example 4/12/4/12) |
-| Phase 2 | Named shapes as polar profiles `r(theta)`, N samples (start 64), baked in `lib/render/core/` |
-| Morph | Lerp between two profile arrays by `amount` in `[0,1]`; no neutral-polygon path, no blending arbitrary SDFs |
-| Generators | `sides`/`style` are offline or init-time generators for the tables, not runtime uniforms |
-| Star-convex | r(theta) is valid only for shapes star-convex about their origin. Candidates that may fail: heart, arch, semicircle, fan, ghost-ish. Per name: use an origin offset, or fall back to the radii path. Record result per name |
-| AA | Polar profile is not a true SDF; use fwidth-based approximate distance. Test pixel-triangle steps and boom spikes |
-| Fast path | Plain rounded rects keep the existing RectProgram fast path; morph is opt-in per control |
+| Phase 1 (MVP) | Spatial springs animate the per-corner radii `(tl, tr, br, bl)` on the existing rect primitive. A press morph changes the radii, for example from round to squarer. Uneven radii are allowed, for example 4/12/4/12. |
+| Phase 2 | Named shapes use polar profiles `r(theta)`. Start with 64 samples. Bake them in `lib/render/core/`. |
+| Morph | Lerp between two profile arrays by `amount` in `[0,1]`. Do not use a neutral-polygon path. Do not blend arbitrary SDFs. |
+| Generators | `sides` and `style` generate the tables offline or at init time. They are not runtime uniforms. |
+| Star-convex | r(theta) is valid only for shapes that are star-convex about their origin. These candidates may fail: heart, arch, semicircle, fan, ghost-ish. For each name, use an origin offset or fall back to the radii path. Record the result for each name. |
+| AA | The polar profile is not a true SDF. Use fwidth-based approximate distance. Test the pixel-triangle steps and the boom spikes. |
+| Fast path | Plain rounded rects keep the existing RectProgram fast path. Morph is opt-in per control. |
 
 ### 3.1 ShapeName (35, REF-001)
 
 4-leaf-clover, 4-sided-cookie, 6-sided-cookie, 7-sided-cookie, 8-leaf-clover, 9-sided-cookie, 12-sided-cookie, arch, arrow, boom, bun, burst, circle, diamond, fan, flower, gem, ghost-ish, heart, hexagon, oval, pentagon, pill, pixel-circle, pixel-triangle, puffy, puffy-diamond, semicircle, slanted, soft-boom, soft-burst, square, sunny, triangle, very-sunny
 
-Cookie shapes are for loaders, avatars, decoration. They are opt-in press targets, not the default.
+Cookie shapes are for loaders, avatars, and decoration. They are opt-in press targets. They are not the default.
 
 ### 3.2 Widget tiers
 
 | Tier | Widgets | Behavior |
 |---|---|---|
-| Interactive | buttons, switches, chips, bar capsules, session actions, control-center shortcuts | ShapeController: radii (later shape) morph on press/hover/select |
-| Static | clock, sysmon, media art, sticker, audio visualizer, tray icons | Fixed shape, no controller, no spring |
+| Interactive | buttons, switches, chips, bar capsules, session actions, control-center shortcuts | ShapeController morphs the radii (and later the shape) on press, hover, or select. |
+| Static | clock, sysmon, media art, sticker, audio visualizer, tray icons | Fixed shape. No controller. No spring. |
 
 ---
 
 ## 4. Motion tokens (Provisional until VG-08)
 
-Springs are damping ratio, mass 1. Config keys use lowercase dot form; internal IDs use `M3E-<SCHEME>-<FAMILY>-<SIZE>`.
+Springs use damping ratio and mass 1. Config keys use lowercase dot form. Internal IDs use `MOONFLOWER-<SCHEME>-<FAMILY>-<SIZE>`.
 
 | Token (config) | Family | Expressive zeta/k | Standard zeta/k | Overshoot |
 |---|---|---|---|---|
@@ -139,14 +139,14 @@ Springs are damping ratio, mass 1. Config keys use lowercase dot form; internal 
 
 ## 5. Work breakdown
 
-Tier: **MVP** = ship first, **P2** = after MVP, **P3** = last, **Opt** = only if upstreaming.
+Tier: **MVP** ships first. **P2** comes after the MVP. **P3** comes last. **Opt** applies only if we upstream the work.
 
 | ID | Requirement | Target | Acceptance | Tier | Effort |
 |---|---|---|---|---|---|
 | MOT-001 | MotionScheme (standard/expressive) + SpringToken resolver, both schemes populated, expressive default | lib animation core | 12 tokens resolve; unknown token rejected | MVP | M |
 | MOT-002 | Closed-form spring integration + dt clamp (MOT-INT-001, MOT-DT-001) | AnimationManager | 200 ms stall does not explode; effects overshoot = 0 | MVP | M |
 | MOT-003 | Retargeting preserved with tokens | AnimationManager | Mid-flight retarget does not snap | MVP | M |
-| MOT-004 | Wire Button, Switch, Chip to tokens | lib/ui/controls | No scalar-speed M3E transitions | MVP | M |
+| MOT-004 | Wire Button, Switch, Chip to tokens | lib/ui/controls | No scalar-speed Moonflower transitions | MVP | M |
 | MOT-005 | Settle detection with eps table (MOT-IDLE-001) | AnimationManager | Zero requestFrameTick after settle | MVP | S |
 | MOT-006 | `[motion].reduce` (MOT-REDUCE-001) | AnimationManager, config | Spatial overshoot gone when true | MVP | S |
 | SHP-001 | Animated per-corner radii on rect primitive with clamp and overshoot damage | lib/render/programs, controls | Press morph works; radius in `[0, min(w,h)/2]`; no clip | MVP | M |
@@ -171,7 +171,7 @@ Tier: **MVP** = ship first, **P2** = after MVP, **P3** = last, **Opt** = only if
 | TEST-001 | Golden visual tests | CI | Threshold enforced | Opt | M |
 | TEST-002 | RSS and frame-time budgets (RSS delta 10 MB max, 60fps 1080p) | bench | Within budget | Opt | M |
 
-Choreography numbers are tunable defaults, not M3 tokens.
+The choreography numbers are tunable defaults. They are not design tokens.
 
 ---
 
@@ -190,7 +190,7 @@ Choreography numbers are tunable defaults, not M3 tokens.
 | `[typography]` | font_variations (P3) | empty | valid OpenType tags |
 | `[choreography]` | stagger_ms, hero_delay_ms (P3) | 50, 125 | >= 0 |
 
-Runtime widget state goes to `state.toml` via StateStore, never into config sections.
+Runtime widget state goes to `state.toml` through StateStore. Never put it in config sections.
 
 ---
 
@@ -198,17 +198,17 @@ Runtime widget state goes to `state.toml` via StateStore, never into config sect
 
 | ID | Rule |
 |---|---|
-| COL-R-01 | Button variants map to M3 container/on-container ColorRole; AA contrast; no hex |
-| COL-R-02 | Panels use `surface_container_*` for tonal depth, no borders |
-| COL-R-03 | Expressive scheme is selectable with fallback to existing schemes |
-| COL-R-04 | OSD and notifications use `surface_container_high` + `on_surface` |
-| COL-R-05 | "color role" in UI strings; "theme" means the `[theme]` subsystem |
+| COL-R-01 | Button variants map to a container or on-container ColorRole. Keep AA contrast. Do not use hex colors. |
+| COL-R-02 | Panels use `surface_container_*` for tonal depth. Do not use borders. |
+| COL-R-03 | The expressive scheme is selectable. Existing schemes remain as fallback. |
+| COL-R-04 | OSD and notifications use `surface_container_high` with `on_surface`. |
+| COL-R-05 | Use "color role" in UI strings. "Theme" means the `[theme]` subsystem. |
 
 ---
 
 ## 8. Tests
 
-Keep these even solo. Everything else is Opt.
+Keep these tests even when you work solo. All other tests are Opt.
 
 | ID | Test | Pass |
 |---|---|---|
@@ -229,7 +229,7 @@ Keep these even solo. Everything else is Opt.
 | AT-INV-01 | Include-path audit | No `src/` includes in `lib/` |
 | AT-INV-02 | Grep gate | No raw nodes in `src/shell/` |
 
-P2 adds: AT-SHP all-35 render, star-convex per name, AA thin features, cross-profile morph interruptibility, AT-CMP golden checks, AT-COL contrast checker.
+P2 adds these tests: all 35 shapes render, the star-convex result for each name, AA on thin features, morph interruption across profiles, AT-CMP golden checks, and the AT-COL contrast checker.
 
 ---
 
@@ -270,9 +270,9 @@ P2 adds: AT-SHP all-35 render, star-convex per name, AA thin features, cross-pro
 
 | Tier | Done when |
 |---|---|
-| MVP | Both schemes live and tunable; reduce works; zero idle wakeups; controls use tokens; press radii morph clamped and damage-correct at fractional scales; expressive palette selectable; MVP tests pass |
-| P2 | 35 names render with per-name star-convex result; tier-1 widgets morph via ShapeController; components shipped; tonal panels |
-| P3 | Type scale and variable fonts (or descoped with warning); choreography with reduce support |
+| MVP | Both schemes are live and tunable. Reduce works. Idle wakeups are zero. Controls use tokens. Press radii morph is clamped and damage-correct at fractional scales. The expressive palette is selectable. MVP tests pass. |
+| P2 | All 35 names render with a star-convex result per name. Tier-1 widgets morph through ShapeController. Components ship. Panels use tonal elevation. |
+| P3 | Type scale and variable fonts work, or we descope them with a warning. Choreography supports reduce. |
 
 ---
 
@@ -280,9 +280,10 @@ P2 adds: AT-SHP all-35 render, star-convex per name, AA thin features, cross-pro
 
 | Rev | Change |
 |---|---|
-| rev1 to rev3 | Initial spec, architecture alignment, m3e alignment |
+| rev1 to rev3 | Initial spec. Architecture alignment. Moonflower alignment. |
 | rev4 | Standard springs, idle/dt/reduce rules, clamp/AA/damage/scale rules, components, expanded tests |
 | rev5 | Single shape model (radii first, r(theta) later, SHP-007 neutral-polygon removed); web easing (`linear()`, `cubic-bezier()`, AT-MOT-04 sampler) removed; spring convention gate added; press morph defaults to radii; amount clamp and settle epsilons added; duplicate rows merged; wavy progress gets a render-primitive note; MVP tier and timeline added; pipe-corrupted rows fixed; process-heavy tests moved to Opt |
 | rev6 | Additive Design System coordinator `[theme].design_system` (expressive/custom); rev7 preset layer + panel motion |
-| rev8 | M3 control redesign and settings cleanup. Expressive Checkbox (state layer, indeterminate), M3 toggle (halo hover), M3 XS slider (standard + range), tonal panel headers, template-store modals, density preset rework + migration v22, deprecated motion preset/ripple/reduce toggles removed, `m3-expressive` scheme exposed. Config reality: `[theme].expressive` bool, `[theme].corner_shape`, `[motion_preset].panel` only. See `m3e/spec/12-revisions.md`. |
-| rev9 | UI polish pass: context-menu de-tertiary hover, attached-popup host dim, standard picker/widget dialog headers, destructive action colors, simplified Screen Time chart. See `m3e/spec/12-revisions.md`. |
+| rev8 | M3 control redesign and settings cleanup. Expressive Checkbox (state layer, indeterminate), M3 toggle (halo hover), M3 XS slider (standard + range), tonal panel headers, template-store modals, density preset rework + migration v22, deprecated motion preset/ripple/reduce toggles removed, `moonflower` scheme exposed. Config reality: `[theme].expressive` bool, `[theme].corner_shape`, `[motion_preset].panel` only. See `moonflower/spec/12-revisions.md`. |
+| rev9 | UI polish pass: context-menu de-tertiary hover, attached-popup host dim, standard picker/widget dialog headers, destructive action colors, simplified Screen Time chart. See `moonflower/spec/12-revisions.md`. |
+| rev10 | Rename the design language to Moonflower. Move the document tree to `moonflower/`. Rename the motion token IDs to `MOONFLOWER-*`. Rename the wallpaper scheme key to `moonflower`. Apply the STE100 pass to the core documents. |

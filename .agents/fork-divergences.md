@@ -1,6 +1,6 @@
 # Fork divergence ledger
 
-Source of truth for intentional M3E divergences. Read before resolving any upstream conflict.
+Source of truth for intentional Moonflower divergences. Read before resolving any upstream conflict.
 
 ## State
 
@@ -20,10 +20,10 @@ Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behi
 
 ## Divergences
 
-| Path | M3E divergence | Invariants | Upstream commits | Disposition | Last reviewed |
+| Path | Moonflower divergence | Invariants | Upstream commits | Disposition | Last reviewed |
 |---|---|---|---|---|---|
 | `lib/ui/controls/button.{h,cpp}` | press morph radii, asymmetric rest radii, clamp, scale plumbing | SHP-CLAMP-001, SHP-SCALE-001, PHASE-002 | `83b42809f`, `7111f2f4`, `2feffcaf` | adapt `83b42809f`, skip others | 2026-12-06 |
-| `lib/ui/controls/slider.{h,cpp}`, `range_slider.{h,cpp}`, `lib/ui/builders.cpp` | M3E XS 7-Box layout, stop dots, `setScale()` | SHP-SCALE-001, INV-02 | none new | preserve | 2026-12-06 |
+| `lib/ui/controls/slider.{h,cpp}`, `range_slider.{h,cpp}`, `lib/ui/builders.cpp` | Moonflower XS 7-Box layout, stop dots, `setScale()` | SHP-SCALE-001, INV-02 | none new | preserve | 2026-12-06 |
 | `lib/ui/controls/toggle.{h,cpp}`, `checkbox.{h,cpp}` | animated halo, centered glyph, state layer | PHASE-002, INV-02 | none new | preserve | 2026-12-06 |
 | `lib/ui/controls/input.cpp` | fork text path | PHASE-002, INV-02 | `c00c210fc`, `293c62657` | adapt | 2026-12-06 |
 | `lib/ui/controls/segmented.{h,cpp}` | separators removed, tab/ghost palettes | INV-02 | `66e7d017d` | adapt | 2026-12-06 |
@@ -36,7 +36,7 @@ Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behi
 | `src/shell/dock/*` | dock model and magnification changes | INV-02 | `0d4a48d1b`, `ee0d1004a` | adapt | 2026-12-06 |
 | `src/scripting/plugin_*` | INV-08 plugin trust boundary, lint tolerances | INV-08 | `32a05d256`, `2ddbb8b64`, `66e7d017d`, `2b5d1517a` | adapt; `2b5d1517a` already applied | 2026-12-06 |
 | `src/theme/*`, `assets/templates/*` | M3 palettes and protected atomic writes | INV-06 | `87c63f1cc`, `8535e35c8`, `d2909a2d6` | adapt; `d2909a2d6` already applied | 2026-12-06 |
-| `m3e/`, `.agents/`, `AGENTS.md` | spec workflow, facts, skills, upstream docs | none | none | fork-only, never merge | 2026-12-06 |
+| `moonflower/`, `.agents/`, `AGENTS.md` | spec workflow, facts, skills, upstream docs | none | none | fork-only, never merge | 2026-12-06 |
 
 ## Needs-customize queue
 
@@ -51,10 +51,10 @@ Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behi
 | `3ac0dd640` | fix(blur): fit blur regions to the drawn shape | `lib/render/*` | panel reveal blur |
 | `95540308b` | fix(blur): keep effect object for empty blur regions | `lib/render/*` | panel reveal blur |
 | `ee0d1004a` | fix(dock): keep empty blur region while auto-hidden | `src/shell/dock/*` | dock blur state |
-| `83b42809f` | fix(ui): draw button badges opaque | `lib/ui/controls/button.cpp` | M3E button redesign |
+| `83b42809f` | fix(ui): draw button badges opaque | `lib/ui/controls/button.cpp` | Moonflower button redesign |
 | `c00c210fc` | fix(ui): preserve selection and undo history across Input preedit | `lib/ui/controls/input.cpp` | fork text path |
 | `293c62657` | fix(ui): center caret of empty centered Input | `lib/ui/controls/input.cpp` | fork text path |
-| `66e7d017d` | feat(plugins): expose ui.segmented exclusive button group to luau | `src/scripting/*`, `lib/ui/controls/segmented.cpp` | INV-08, M3E segmented |
+| `66e7d017d` | feat(plugins): expose ui.segmented exclusive button group to luau | `src/scripting/*`, `lib/ui/controls/segmented.cpp` | INV-08, Moonflower segmented |
 | `6246c873c` | refactor(control-center): make Wi-Fi rows collapsible | `src/shell/control_center/tabs/network_tab.cpp` | fork control center |
 | `9887f3d45` | feat(network): edit Wi-Fi autoconnect priority | `src/shell/control_center/tabs/network_tab.cpp` | fork control center |
 | `184d2a156` | fix: guard Bar::reload() against null ConfigService | `src/shell/bar/bar.cpp` | fork bar wiring |
@@ -69,7 +69,7 @@ Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behi
 | SKIP | 1 | superseded by applied fork commit |
 | CLEAN | 4 | `git cherry-pick -x` |
 | I18N | 4 | merge by key, fork catalogs modified |
-| DOC | 15 | cherry-pick if docs/CI only, no `m3e/` paths |
+| DOC | 15 | cherry-pick if docs/CI only, no `moonflower/` paths |
 | ADAPT | 37 | `spec-design` -> approve -> edit -> test -> review |
 | FINAL | 1 | flake.lock bump after first fetch, applied last |
 
@@ -203,7 +203,7 @@ Final verification: `just build debug` pass; `just test debug` 224 pass / 0 fail
 | Class | Count | Action |
 |---|---:|---|
 | CLEAN | 5 | `git cherry-pick -x` |
-| DOC | 5 | cherry-pick, no `m3e/` path |
+| DOC | 5 | cherry-pick, no `moonflower/` path |
 | I18N | 2 | merge by key, fork catalogs modified |
 | ADAPT | 31 | `spec-design` -> approve -> edit -> test -> review |
 | SKIP | 0 | none yet; `713f38e6e` and `52bfe4476` are skip candidates |
@@ -327,10 +327,10 @@ Verification: `just build debug` pass; `just test debug` 224 pass / 0 fail (firs
 
 | SHA | Final decision | Note |
 |---|---|---|
-| `713f38e6e` | SKIP | M3E owns focus, selection, and hover color roles |
-| `52bfe4476` | SKIP | M3E palettes own shadow roles; 20+ palette conflicts |
+| `713f38e6e` | SKIP | Moonflower owns focus, selection, and hover color roles |
+| `52bfe4476` | SKIP | Moonflower palettes own shadow roles; 20+ palette conflicts |
 | `78341335a` | ADAPTED | applied in batch C |
-| `eb26a8620` | SKIP | M3E Button computes grouped radii from row position |
+| `eb26a8620` | SKIP | Moonflower Button computes grouped radii from row position |
 | `6465dad5b` | ADAPTED | applied in batch C |
 | `f571fccfa` | SKIP | fork keeps its own template store tile |
 | `06fafcdcb` | ADAPTED | applied in batch C |
@@ -350,7 +350,7 @@ Verification: `just build debug` pass; `just test debug` 224 pass / 0 fail (firs
 
 | Date | Upstream SHA | Result | Notes |
 |---|---|---|---|
-| 2026-11-20 | `230768446` | 64 patch-identical, 38 patch-different | decisions recorded in `m3e/upstream/*.md` |
+| 2026-11-20 | `230768446` | 64 patch-identical, 38 patch-different | decisions recorded in `moonflower/upstream/*.md` |
 | 2026-11-26 | `d7f9a82d1` | cherry-picked through 2026-11-26 | 22 unpushed commits on `garden` |
 | 2026-12-06 | `b27a87ee4` | sync complete | 4 duplicates, 1 skip, 61 cherry-picks; last-synced SHA advanced |
 | 2026-12-13 | `e5c771ee5` | sync complete | 43 commits: 38 picks, 5 skips; 224 tests pass; role-alpha 41 |

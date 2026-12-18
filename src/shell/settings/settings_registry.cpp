@@ -259,7 +259,7 @@ namespace settings {
             {"m3-fruit-salad", "theme.scheme.m3-fruit-salad"},
             {"m3-rainbow", "theme.scheme.m3-rainbow"},
             {"m3-monochrome", "theme.scheme.m3-monochrome"},
-            {"m3-expressive", "theme.scheme.m3-expressive"},
+            {"moonflower", "theme.scheme.moonflower"},
             {"vibrant", "theme.scheme.vibrant"},
            {"faithful", "theme.scheme.faithful"},
            {"soft", "theme.scheme.soft"},

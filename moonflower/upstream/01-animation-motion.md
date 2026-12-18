@@ -13,7 +13,7 @@ Upstream had only duration tweens (`animate()`), a global enabled/speed pair in 
 Key design points:
 - Springs carry `(x0, v0, x, v, target, zeta, k, elapsed)` and preserve `(x, v)` on retarget.
 - Settle uses epsilons; settled springs stop requesting frames (MOT-IDLE-001).
-- Expressive/standard tables match Compose `MotionScheme.kt` (see `m3e/facts/VG-08-spring-numbers.md`).
+- Expressive/standard tables match Compose `MotionScheme.kt` (see `moonflower/facts/VG-08-spring-numbers.md`).
 - Reduce motion swaps spatial tokens to effects tokens.
 
 Work items: MOT-001..006, CFG-001. Gates: VG-01, VG-08.

@@ -484,7 +484,7 @@ void Button::updateButtonRadii() {
     // Decide direction once from max rest corner. If all corners are
     // already near-square (roundness ≈ 0), shrink produces no visible
     // change — grow instead so square buttons round out on press,
-    // matching standalone/M3E behavior.
+    // matching standalone/Moonflower behavior.
     const float maxRest = std::max({restTl, restTr, restBr, restBl});
     const bool canShrink = maxRest > 1.0F;
     const float deltaSigned = canShrink ? -delta : +delta;

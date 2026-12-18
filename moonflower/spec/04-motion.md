@@ -1,6 +1,6 @@
 # 4. Motion tokens (Provisional until VG-08)
 
-Springs are damping ratio, mass 1. Config keys use lowercase dot form; internal IDs use `M3E-<SCHEME>-<FAMILY>-<SIZE>`.
+Springs are damping ratio, mass 1. Config keys use lowercase dot form; internal IDs use `MOONFLOWER-<SCHEME>-<FAMILY>-<SIZE>`.
 
 | Token (config) | Family | Expressive zeta/k | Standard zeta/k | Overshoot |
 |---|---|---|---|---|

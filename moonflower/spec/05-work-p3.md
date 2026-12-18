@@ -1,6 +1,6 @@
 # 5. Work breakdown — P3 and Opt
 
-Full table (all tiers) lives in `m3e/spec.md` §5. This file is P3 and Opt only.
+Full table (all tiers) lives in `moonflower/spec.md` §5. This file is P3 and Opt only.
 
 | ID | Requirement | Target | Acceptance | Tier | Effort |
 |---|---|---|---|---|---|

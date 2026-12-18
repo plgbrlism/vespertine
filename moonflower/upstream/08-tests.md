@@ -19,7 +19,7 @@ New suites added by the fork (all `+` lines):
 
 Modified: `tests/config_schema_roundtrip_test.cpp`, `tests/ui_tree_reconciler_test.cpp` (schema + widget updates).
 
-Test IDs and acceptance criteria are in `m3e/spec/08-tests.md` (rev8 section). Run all with `ninja -C build-release test` / `meson test -C build-release`.
+Test IDs and acceptance criteria are in `moonflower/spec/08-tests.md` (rev8 section). Run all with `ninja -C build-release test` / `meson test -C build-release`.
 
 ## Upstream sync 2026-11-20
 

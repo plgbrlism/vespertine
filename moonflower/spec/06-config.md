@@ -13,7 +13,7 @@ Current schema as of rev8 (verified against `src/config/config_types.h` and `src
 | `[theme]` | density | comfortable | comfortable, standard, or compact |
 | `[theme]` | corner_style | material | material or fixed |
 | `[theme]` | corner_shape | standard | sharp, standard, or round |
-| `[theme]` | wallpaper_scheme | m3-content | any key in kSchemeEntries (incl. m3-expressive) |
+| `[theme]` | wallpaper_scheme | m3-content | any key in kSchemeEntries (incl. moonflower) |
 | `[shape]` | press_radii | squarer preset | non-negative radii tuple |
 | `[shape]` | press_morph (P2) | unset | must be a ShapeName |
 | `[widget.<name>]` | shape, shape_pressed, shape_hover (P2) | pill / inherits | existing ShapeName |

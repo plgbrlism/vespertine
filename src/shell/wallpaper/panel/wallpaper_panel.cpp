@@ -95,7 +95,7 @@ namespace {
         {.value = "m3-fruit-salad", .label = i18n::tr("theme.scheme.m3-fruit-salad")},
         {.value = "m3-rainbow", .label = i18n::tr("theme.scheme.m3-rainbow")},
         {.value = "m3-monochrome", .label = i18n::tr("theme.scheme.m3-monochrome")},
-        {.value = "m3-expressive", .label = i18n::tr("theme.scheme.m3-expressive")},
+        {.value = "moonflower", .label = i18n::tr("theme.scheme.moonflower")},
         {.value = "vibrant", .label = i18n::tr("theme.scheme.vibrant")},
         {.value = "faithful", .label = i18n::tr("theme.scheme.faithful")},
         {.value = "soft", .label = i18n::tr("theme.scheme.soft")},

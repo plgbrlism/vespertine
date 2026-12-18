@@ -102,7 +102,7 @@ int main() {
 
   TEST_CHECK(
       SpringTokenResolver::toInternalId(MotionScheme::Expressive, SpringToken::SpatialFast)
-      == "M3E-EXPRESSIVE-SPATIAL-FAST"
+      == "MOONFLOWER-EXPRESSIVE-SPATIAL-FAST"
   );
 
   {
