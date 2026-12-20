@@ -144,7 +144,7 @@ void ControlCenterPanel::create() {
         .out = &m_sidebarScrollView,
         .state = &m_sidebarScrollState,
         .contentScale = scale,
-        .scrollbarVisible = false,
+        .scrollbarVisible = true,
         .viewportPaddingH = 0.0F,
         .viewportPaddingV = 0.0F,
         .fillWidth = false,

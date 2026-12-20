@@ -168,3 +168,4 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [VER-003] master: version 0.0.4, upstream base 5.8.0 from 0018fbb1c pass
 [COL-R-09] panel transparency mode maps hover fill alpha via Style hoverFillOpacity and hoverFillColorSpec across launcher, pickers, clipboard, calendar, file rows, buttons pass
 [COL-R-09] surface opacity recipe adds Surface and SurfaceContainerLow..Highest tiers, dynamic surface fills, Glass shadow and rim boost pass
+[UI-FIX] header surfaces inherit card_borders; enable global scrollbars on control-center sidebar and launcher categories; hide empty launcher category row unless categories shown; add index entries for panel_header_style.h and launcher_panel.h pass

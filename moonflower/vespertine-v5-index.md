@@ -62,10 +62,12 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 - `src/shell/clipboard/` — clipboard panel and header actions
 - `src/shell/greeter/` — greeter appearance sync
 - `src/shell/launcher/launcher_panel.cpp` — launcher panel, categories, and filter state
+- `src/shell/launcher/launcher_panel.h` — launcher panel state and category row pointers
 - `src/shell/osd/osd_overlay.cpp` — OSD overlay and surface styling
 - `src/shell/settings/` — settings window, registry, content, and sheet modals
 - `src/shell/switcher/window_switcher.cpp` — window switcher panel and grid layout
 - `src/shell/panel/panel_manager.cpp` — panel reveal variants, attached and detached chrome
+- `src/shell/panel/panel_header_style.h` — shared header surface styling and card border toggle
 - Invariants: INV-02, INV-03, INV-04
 - Work items: MOT-004, COL-003, SHP-007
 ---

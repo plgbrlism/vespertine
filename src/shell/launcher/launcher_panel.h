@@ -152,6 +152,7 @@ private:
   Flex* m_container = nullptr;
   Input* m_input = nullptr;
   Segmented* m_categoryFilter = nullptr;
+  Flex* m_categoryRow = nullptr;
   Flex* m_body = nullptr;
   Flex* m_resultsViewport = nullptr;
   Flex* m_launcherToolbar = nullptr;
