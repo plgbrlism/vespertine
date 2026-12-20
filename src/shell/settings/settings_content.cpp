@@ -1214,7 +1214,7 @@ namespace settings {
            .justify = FlexJustify::Center,
            .gap = Style::spaceSm * scale,
            .padding = (Style::spaceLg * 2.0F) * scale,
-           .fill = colorSpecFromRole(ColorRole::SurfaceContainerLow),
+           .fill = surfaceFillColorSpec(ColorRole::SurfaceContainerLow),
            .radius = Style::scaledRadiusMd(scale),
            .border = colorSpecFromRole(ColorRole::OutlineVariant),
            .minWidth = 360.0F * scale,

@@ -27,6 +27,19 @@ namespace Style {
     Compact = 2,
   };
 
+  // Panel transparency recipe for surface roles and hover fills. Defaults are opaque;
+  // config maps [shell.panel].transparency_mode to these values.
+  struct SurfaceOpacities {
+    float surface = 1.0F;
+    float containerLow = 1.0F;
+    float container = 1.0F;
+    float containerHigh = 1.0F;
+    float containerHighest = 1.0F;
+    float hover = 1.0F;
+
+    bool operator==(const SurfaceOpacities&) const = default;
+  };
+
   inline constexpr int barThicknessDefault = 34;
 
   inline constexpr int animFast = 100;
@@ -168,11 +181,9 @@ namespace Style {
   void setInputBordersEnabled(bool enabled);
   Signal<>& inputBordersChanged();
 
-  // Alpha applied to hover background fills. Defaults to opaque; panels map their
-  // transparency mode to this value so hover layers follow the panel glass effect.
-  float hoverFillOpacity() noexcept;
-  void setHoverFillOpacity(float opacity) noexcept;
-  Signal<>& hoverFillOpacityChanged();
+  SurfaceOpacities surfaceOpacities() noexcept;
+  void setSurfaceOpacities(const SurfaceOpacities& opacities) noexcept;
+  Signal<>& surfaceOpacitiesChanged();
 
   bool popupBordersEnabled() noexcept;
   void setPopupBordersEnabled(bool enabled);

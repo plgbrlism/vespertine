@@ -409,7 +409,7 @@ namespace {
 
       m_iconSlot = static_cast<Box*>(m_leftCluster->addChild(
           ui::box({
-              .fill = colorSpecFromRole(ColorRole::SurfaceContainer),
+              .fill = surfaceFillColorSpec(ColorRole::SurfaceContainer),
               .radius = notificationIconRadius(kHistoryIconSize, scale),
               .width = kHistoryIconSize * scale,
               .height = kHistoryIconSize * scale,
@@ -507,11 +507,11 @@ namespace {
       setPadding(0.0F, 0.0F, 0.0F, childIndent);
 
       if (item.kind == NotificationDisplayItemKind::GroupHeader) {
-        m_card->setFill(colorSpecFromRole(ColorRole::SurfaceContainerHigh, m_fillOpacity));
-        m_iconSlot->setFill(colorSpecFromRole(ColorRole::SurfaceContainerHigh, m_fillOpacity));
+        m_card->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainerHigh));
+        m_iconSlot->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainerHigh));
       } else {
-        m_card->setFill(colorSpecFromRole(ColorRole::SurfaceContainer, m_fillOpacity));
-        m_iconSlot->setFill(colorSpecFromRole(ColorRole::SurfaceContainer, m_fillOpacity));
+        m_card->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
+        m_iconSlot->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
       }
 
       const float iconPx = kHistoryIconSize * m_scale;

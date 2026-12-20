@@ -44,10 +44,17 @@ namespace shell::panel_surface {
     return detachedPanelBackgroundOpacityForTransparencyMode(mode);
   }
 
+  inline float borderOpacity(const ConfigService* configService, float panelBackgroundOpacity) noexcept {
+    const auto mode =
+        configService != nullptr ? configService->config().shell.panel.transparencyMode : PanelTransparencyMode::Solid;
+    const float opacity = std::clamp(panelBackgroundOpacity, 0.0F, 1.0F);
+    return mode == PanelTransparencyMode::Glass ? std::min(1.0F, opacity * 1.5F) : opacity;
+  }
+
   inline ColorSpec borderColor(const ConfigService* configService, float panelBackgroundOpacity) noexcept {
     const ColorSpec spec = configService != nullptr ? configService->config().shell.panel.borderColor
                                                     : colorSpecFromRole(ColorRole::OutlineVariant);
-    return scaleAlpha(spec, panelBackgroundOpacity);
+    return scaleAlpha(spec, borderOpacity(configService, panelBackgroundOpacity));
   }
 
   inline float borderWidth(const ConfigService* configService) noexcept {
@@ -61,6 +68,14 @@ namespace shell::panel_surface {
     const auto mode =
         configService != nullptr ? configService->config().shell.panel.transparencyMode : PanelTransparencyMode::Solid;
     return panelCardOpacityForTransparencyMode(mode, panelBackgroundOpacity);
+  }
+
+  inline float shadowOpacity(const ConfigService* configService, float panelBackgroundOpacity) noexcept {
+    const auto mode =
+        configService != nullptr ? configService->config().shell.panel.transparencyMode : PanelTransparencyMode::Solid;
+    const float opacity = std::clamp(panelBackgroundOpacity, 0.0F, 1.0F);
+    // Clear glass keeps a full-strength shadow so the lighter surface stays grounded.
+    return mode == PanelTransparencyMode::Glass ? std::min(1.0F, opacity * 2.2F) : opacity;
   }
 
 } // namespace shell::panel_surface

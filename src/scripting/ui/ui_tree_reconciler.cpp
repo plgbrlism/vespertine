@@ -2091,7 +2091,7 @@ namespace ui {
       if (auto track = parseColor(desired, "track")) {
         progress->setTrack(*track);
       } else {
-        progress->setTrack(colorSpecFromRole(ColorRole::SurfaceContainer));
+        progress->setTrack(surfaceFillColorSpec(ColorRole::SurfaceContainer));
       }
       if (const double* radius = numProp(desired, "radius")) {
         progress->setRadius(scaled(*radius));

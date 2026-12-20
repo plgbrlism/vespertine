@@ -49,7 +49,7 @@ WindowSwitcherTile::WindowSwitcherTile(float contentScale, AsyncTextureCache* as
   addChild(
       ui::box({
           .out = &m_frame,
-          .fill = colorSpecFromRole(ColorRole::Surface),
+          .fill = surfaceFillColorSpec(ColorRole::Surface),
           .radius = cardRadius,
           .participatesInLayout = false,
           .configure = [](Box& box) { box.setClipChildren(true); },
@@ -58,7 +58,7 @@ WindowSwitcherTile::WindowSwitcherTile(float contentScale, AsyncTextureCache* as
   m_frame->addChild(
       ui::box({
           .out = &m_previewHost,
-          .fill = colorSpecFromRole(ColorRole::SurfaceContainer),
+          .fill = surfaceFillColorSpec(ColorRole::SurfaceContainer),
           .radius = previewRadius,
           .participatesInLayout = false,
           .configure = [](Box& box) { box.setClipChildren(true); },
@@ -138,7 +138,7 @@ WindowSwitcherTile::WindowSwitcherTile(float contentScale, AsyncTextureCache* as
 
   auto captionBadge = ui::box({
       .out = &m_captionBadge,
-      .fill = colorSpecFromRole(ColorRole::Surface),
+      .fill = surfaceFillColorSpec(ColorRole::Surface),
       .border = scaleAlpha(colorSpecFromRole(ColorRole::OutlineVariant), Style::disabledOutlineAlpha),
       .borderWidth = Style::borderWidth,
       .radius = cardRadius,
@@ -222,7 +222,7 @@ void WindowSwitcherTile::setShowAppIcon(bool show) {
 
 void WindowSwitcherTile::setIntegratedCaption(bool integrated) {
   m_integratedCaption = integrated;
-  m_captionBadge->setFill(integrated ? clearColorSpec() : colorSpecFromRole(ColorRole::Surface));
+  m_captionBadge->setFill(integrated ? clearColorSpec() : surfaceFillColorSpec(ColorRole::Surface));
   m_captionBadge->setBorder(
       integrated ? clearColorSpec()
                  : scaleAlpha(colorSpecFromRole(ColorRole::OutlineVariant), Style::disabledOutlineAlpha),
@@ -346,19 +346,19 @@ bool WindowSwitcherTile::refreshIcon(Renderer& renderer) {
 
 void WindowSwitcherTile::applyVisualState() {
   if (m_selected) {
-    m_frame->setFill(colorSpecFromRole(ColorRole::Surface));
+    m_frame->setFill(surfaceFillColorSpec(ColorRole::Surface));
     m_frame->setBorder(colorSpecFromRole(ColorRole::Primary), Style::emphasizedBorderWidth);
-    m_previewHost->setFill(colorSpecFromRole(ColorRole::SurfaceContainer));
+    m_previewHost->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
   } else if (m_pointerHovered) {
-    m_frame->setFill(colorSpecFromRole(ColorRole::Surface));
+    m_frame->setFill(surfaceFillColorSpec(ColorRole::Surface));
     m_frame->setBorder(colorSpecFromRole(ColorRole::Primary), Style::emphasizedBorderWidth);
-    m_previewHost->setFill(colorSpecFromRole(ColorRole::SurfaceContainer));
+    m_previewHost->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
   } else {
-    m_frame->setFill(colorSpecFromRole(ColorRole::Surface));
+    m_frame->setFill(surfaceFillColorSpec(ColorRole::Surface));
     m_frame->setBorder(
         scaleAlpha(colorSpecFromRole(ColorRole::OutlineVariant), Style::disabledOutlineAlpha), Style::borderWidth
     );
-    m_previewHost->setFill(colorSpecFromRole(ColorRole::SurfaceContainer));
+    m_previewHost->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
   }
   if (m_toneOverlay != nullptr) {
     const float tone = m_depth == WindowSwitcherTileDepth::Far

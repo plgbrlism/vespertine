@@ -24,7 +24,7 @@ namespace settings {
     setAlign(FlexAlign::Stretch);
     setGap(Style::spaceXs * scale);
     setPadding(Style::spaceSm * scale);
-    setFill(colorSpecFromRole(ColorRole::SurfaceContainer));
+    setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
     setBorder(colorSpecFromRole(ColorRole::OutlineVariant), Style::borderWidth);
     setRadius(Style::scaledRadiusMd(scale));
 
@@ -214,7 +214,7 @@ namespace settings {
     } else {
       m_badge->setVisible(true);
       m_badge->setParticipatesInLayout(true);
-      m_badge->setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
+      m_badge->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainerHighest));
       m_badgeLabel->setText(source);
       m_badgeLabel->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));
     }

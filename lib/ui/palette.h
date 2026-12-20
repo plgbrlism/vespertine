@@ -94,10 +94,13 @@ struct ColorSpec {
   std::optional<ColorRole> role;
   Color fixed = clearColor();
   float alpha = 1.0F;
+  // Surface fills resolve their role opacity from Style::surfaceOpacities() at paint time.
+  bool applySurfaceOpacity = false;
 };
 
 constexpr bool operator==(const ColorSpec& a, const ColorSpec& b) noexcept {
-  return a.role == b.role && a.fixed == b.fixed && a.alpha == b.alpha;
+  return a.role == b.role && a.fixed == b.fixed && a.alpha == b.alpha
+      && a.applySurfaceOpacity == b.applySurfaceOpacity;
 }
 
 constexpr ColorSpec clearColorSpec() noexcept {
@@ -158,8 +161,11 @@ std::optional<ColorRole> colorRoleFromToken(std::string_view token);
 std::optional<ColorRole> colorRoleFromPluginToken(std::string_view token);
 std::string_view colorRoleToken(ColorRole role) noexcept;
 ColorSpec colorSpecFromRole(ColorRole role, float alpha = 1.0F) noexcept;
-// Hover background fill. Keeps the Hover role intact and scales its alpha by
-// Style::hoverFillOpacity(), which follows the panel transparency mode.
+// Surface and hover background fills. Keeps the role intact and scales its alpha by
+// Style::surfaceOpacities(), which follows the panel transparency mode.
+bool isSurfaceFillRole(ColorRole role) noexcept;
+float surfaceRoleOpacity(ColorRole role) noexcept;
+ColorSpec surfaceFillColorSpec(ColorRole role, float alpha = 1.0F) noexcept;
 ColorSpec hoverFillColorSpec() noexcept;
 ColorSpec fixedColorSpec(const Color& color) noexcept;
 Color resolveColorSpec(const ColorSpec& color) noexcept;

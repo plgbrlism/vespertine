@@ -993,6 +993,7 @@ constexpr EnumOption<PanelTransparencyMode> kPanelTransparencyModes[] = {
     {PanelTransparencyMode::Glass, "glass", "settings.options.shell.panel-transparency.glass"},
 };
 
+Style::SurfaceOpacities panelSurfaceOpacitiesForTransparencyMode(PanelTransparencyMode mode) noexcept;
 float panelCardOpacityForTransparencyMode(PanelTransparencyMode mode, float panelBackgroundOpacity) noexcept;
 float detachedPanelBackgroundOpacityForTransparencyMode(PanelTransparencyMode mode) noexcept;
 float panelHoverFillOpacityForTransparencyMode(PanelTransparencyMode mode) noexcept;

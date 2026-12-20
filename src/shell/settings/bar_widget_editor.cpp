@@ -2947,7 +2947,7 @@ namespace settings {
           .align = FlexAlign::Stretch,
           .paddingV = 3.0F * ctx.scale,
           .paddingH = Style::spaceXs * ctx.scale,
-          .fill = colorSpecFromRole(ColorRole::Surface),
+          .fill = surfaceFillColorSpec(ColorRole::Surface),
           .radius = Style::scaledRadiusSm(ctx.scale),
           .border = isSelected ? colorSpecFromRole(ColorRole::Primary) : clearColorSpec(),
           .borderWidth = Style::borderWidth,
@@ -3082,7 +3082,7 @@ namespace settings {
           .align = FlexAlign::Stretch,
           .gap = Style::spaceXs * ctx.scale,
           .padding = Style::spaceSm * ctx.scale,
-          .fill = colorSpecFromRole(ColorRole::SurfaceContainerLow),
+          .fill = surfaceFillColorSpec(ColorRole::SurfaceContainerLow),
           .radius = Style::scaledRadiusMd(ctx.scale),
           .border = colorSpecFromRole(ColorRole::OutlineVariant),
           .minWidth = 160.0F * ctx.scale,
@@ -3151,7 +3151,7 @@ namespace settings {
                     .align = FlexAlign::Center,
                     .paddingV = 0,
                     .paddingH = Style::spaceXs * ctx.scale,
-                    .fill = colorSpecFromRole(ColorRole::SurfaceContainer),
+                    .fill = surfaceFillColorSpec(ColorRole::SurfaceContainer),
                     .radius = Style::scaledRadiusSm(ctx.scale),
                 },
                 makeLabel(
@@ -3251,7 +3251,7 @@ namespace settings {
             groupFillTint.alpha *= 0.15F;
             groupBorder = group->fill; // full opacity
           } else {
-            groupFillTint = colorSpecFromRole(ColorRole::SurfaceContainer); // slight neutral lift
+            groupFillTint = surfaceFillColorSpec(ColorRole::SurfaceContainer); // slight neutral lift
             groupBorder = colorSpecFromRole(ColorRole::OutlineVariant);     // full opacity
           }
           auto container = ui::column({
@@ -3529,7 +3529,7 @@ namespace settings {
                     .gap = 2.0F * ctx.scale,
                     .paddingV = Style::spaceMd * ctx.scale,
                     .paddingH = Style::spaceSm * ctx.scale,
-                    .fill = colorSpecFromRole(ColorRole::SurfaceContainerLow),
+                    .fill = surfaceFillColorSpec(ColorRole::SurfaceContainerLow),
                     .radius = Style::scaledRadiusSm(ctx.scale),
                     .border = colorSpecFromRole(ColorRole::OutlineVariant),
                 },

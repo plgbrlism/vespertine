@@ -204,7 +204,7 @@ namespace {
     auto block = ui::column({
         .align = FlexAlign::Start,
         .padding = pad,
-        .fill = colorSpecFromRole(ColorRole::SurfaceContainerLow),
+        .fill = surfaceFillColorSpec(ColorRole::SurfaceContainerLow),
         .radius = Style::scaledRadiusSm(ctx.scale),
         .fillWidth = true,
     });
@@ -291,13 +291,13 @@ namespace {
     for (std::size_t rowIndex = 0; rowIndex < ctx.tableRows.size(); ++rowIndex) {
       const auto& [cells, isHeader] = ctx.tableRows[rowIndex];
       const ColorSpec background = isHeader
-          ? colorSpecFromRole(ColorRole::SurfaceContainer)
-          : (bodyRowIndex % 2 == 0 ? colorSpecFromRole(ColorRole::Surface)
-                                   : colorSpecFromRole(ColorRole::SurfaceContainerLow));
+          ? surfaceFillColorSpec(ColorRole::SurfaceContainer)
+          : (bodyRowIndex % 2 == 0 ? surfaceFillColorSpec(ColorRole::Surface)
+                                   : surfaceFillColorSpec(ColorRole::SurfaceContainerLow));
       auto row = ui::row({
           .align = FlexAlign::Stretch,
           .gap = 0.0F,
-          .fill = colorSpecFromRole(ColorRole::Surface),
+          .fill = surfaceFillColorSpec(ColorRole::Surface),
           .fillWidth = true,
       });
       for (std::size_t i = 0; i < columnWidths.size(); ++i) {

@@ -866,7 +866,7 @@ namespace {
       setPadding(Style::spaceSm * scale, Style::spaceMd * scale);
       setMinHeight(Style::controlHeightLg * scale);
       setRadius(Style::scaledRadiusMd(scale));
-      setFill(colorSpecFromRole(ColorRole::Surface));
+      setFill(surfaceFillColorSpec(ColorRole::Surface));
       clearBorder();
 
       addChild(
@@ -953,7 +953,7 @@ namespace {
         return;
       }
 
-      setFill(colorSpecFromRole(ColorRole::Surface));
+      setFill(surfaceFillColorSpec(ColorRole::Surface));
       if (hovered()) {
         setBorder(colorSpecFromRole(ColorRole::Primary), Style::borderWidth);
       } else {
@@ -992,7 +992,7 @@ namespace {
       setPadding(Style::spaceSm * scale, Style::spaceMd * scale);
       setMinHeight((Style::controlHeightLg + Style::spaceSm) * scale);
       setRadius(Style::scaledRadiusMd(scale));
-      setFill(colorSpecFromRole(ColorRole::Surface));
+      setFill(surfaceFillColorSpec(ColorRole::Surface));
       clearBorder();
 
       constexpr float kIconSizeSm = 28.0F;
@@ -1420,7 +1420,7 @@ namespace {
                 .configure =
                     [scale](Flex& card) {
                       card.setRadius(Style::scaledRadiusMd(scale));
-                      card.setFill(colorSpecFromRole(ColorRole::Surface));
+                      card.setFill(surfaceFillColorSpec(ColorRole::Surface));
                       card.clearBorder();
                     },
             },

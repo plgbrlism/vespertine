@@ -53,7 +53,7 @@ private:
   Node* m_fillClip = nullptr;
   RectNode* m_fill = nullptr;
   RectNode* m_marker = nullptr;
-  ColorSpec m_trackColor = colorSpecFromRole(ColorRole::SurfaceContainer);
+  ColorSpec m_trackColor = surfaceFillColorSpec(ColorRole::SurfaceContainer);
   ColorSpec m_fillColor = colorSpecFromRole(ColorRole::Primary);
   ColorSpec m_markerColor = colorSpecFromRole(ColorRole::OnSurfaceVariant);
   std::optional<float> m_markerPos;

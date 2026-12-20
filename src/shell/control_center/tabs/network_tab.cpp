@@ -204,7 +204,7 @@ namespace {
         .align = FlexAlign::Center,
         .paddingV = Style::spaceXs * 0.5F * scale,
         .paddingH = Style::spaceSm * scale,
-        .fill = colorSpecFromRole(ColorRole::SurfaceContainer),
+        .fill = surfaceFillColorSpec(ColorRole::SurfaceContainer),
         .radius = Style::scaledRadiusSm(scale),
     });
     pill->addChild(
@@ -378,7 +378,7 @@ namespace {
       setPadding(Style::spaceSm * scale, Style::spaceMd * scale);
       setMinHeight(kRowMinHeight * scale);
       setRadius(Style::scaledRadiusMd(scale));
-      setFill(colorSpecFromRole(ColorRole::Surface));
+      setFill(surfaceFillColorSpec(ColorRole::Surface));
       clearBorder();
 
       addChild(
@@ -474,7 +474,7 @@ namespace {
         }
         return;
       }
-      setFill(colorSpecFromRole(ColorRole::Surface));
+      setFill(surfaceFillColorSpec(ColorRole::Surface));
       if (hov) {
         setBorder(colorSpecFromRole(ColorRole::Primary), Style::borderWidth);
       } else {
@@ -508,7 +508,7 @@ public:
     setPadding(Style::spaceSm * scale, Style::spaceMd * scale);
     setMinHeight(kRowMinHeight * scale);
     setRadius(Style::scaledRadiusMd(scale));
-    setFill(colorSpecFromRole(ColorRole::Surface));
+    setFill(surfaceFillColorSpec(ColorRole::Surface));
     clearBorder();
 
     addChild(

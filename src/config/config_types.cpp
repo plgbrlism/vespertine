@@ -197,33 +197,43 @@ std::vector<KeyChord> defaultKeybindSet(KeybindAction action) {
   return {};
 }
 
-float panelCardOpacityForTransparencyMode(PanelTransparencyMode mode, float panelBackgroundOpacity) noexcept {
-  const float backgroundOpacity = std::clamp(panelBackgroundOpacity, 0.0F, 1.0F);
+Style::SurfaceOpacities panelSurfaceOpacitiesForTransparencyMode(PanelTransparencyMode mode) noexcept {
   switch (mode) {
   case PanelTransparencyMode::Solid:
-    return 1.0F;
+    return Style::SurfaceOpacities{};
   case PanelTransparencyMode::Soft:
-    return std::clamp(backgroundOpacity + 0.08F, 0.82F, 0.92F);
+    return Style::SurfaceOpacities{
+        .surface = 0.80F,
+        .containerLow = 0.84F,
+        .container = 0.88F,
+        .containerHigh = 0.91F,
+        .containerHighest = 0.94F,
+        .hover = 0.86F,
+    };
   case PanelTransparencyMode::Glass:
-    return std::clamp(backgroundOpacity + 0.10F, 0.62F, 0.75F);
+    return Style::SurfaceOpacities{
+        .surface = 0.48F,
+        .containerLow = 0.52F,
+        .container = 0.58F,
+        .containerHigh = 0.64F,
+        .containerHighest = 0.70F,
+        .hover = 0.55F,
+    };
   }
-  return 1.0F;
+  return Style::SurfaceOpacities{};
+}
+
+float panelCardOpacityForTransparencyMode(PanelTransparencyMode mode, float panelBackgroundOpacity) noexcept {
+  (void)panelBackgroundOpacity;
+  return panelSurfaceOpacitiesForTransparencyMode(mode).container;
 }
 
 float detachedPanelBackgroundOpacityForTransparencyMode(PanelTransparencyMode mode) noexcept {
-  switch (mode) {
-  case PanelTransparencyMode::Solid:
-    return 1.0F;
-  case PanelTransparencyMode::Soft:
-    return 0.80F;
-  case PanelTransparencyMode::Glass:
-    return 0.55F;
-  }
-  return 1.0F;
+  return panelSurfaceOpacitiesForTransparencyMode(mode).surface;
 }
 
 float panelHoverFillOpacityForTransparencyMode(PanelTransparencyMode mode) noexcept {
-  return panelCardOpacityForTransparencyMode(mode, detachedPanelBackgroundOpacityForTransparencyMode(mode));
+  return panelSurfaceOpacitiesForTransparencyMode(mode).hover;
 }
 
 void normalizeIdleBehaviorAction(IdleBehaviorConfig& behavior) {

@@ -1806,8 +1806,11 @@ void Input::applyVisualState() {
 
   if (m_frameVisible) {
     m_background->setVisible(true);
-    const Color fill =
-        focused ? resolved(ColorRole::Surface, m_surfaceOpacity) : resolved(m_surfaceRole, m_surfaceOpacity);
+    const auto surfaceFill = [this](ColorRole role) {
+      return isSurfaceFillRole(role) ? resolveColorSpec(surfaceFillColorSpec(role))
+                                     : colorForRole(role, m_surfaceOpacity);
+    };
+    const Color fill = focused ? surfaceFill(ColorRole::Surface) : surfaceFill(m_surfaceRole);
     const Color border = m_invalid
         ? resolved(ColorRole::Error)
         : (focused ? resolveColorSpec(focusRingColorSpec())

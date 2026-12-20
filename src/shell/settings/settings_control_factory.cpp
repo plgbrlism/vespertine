@@ -233,7 +233,7 @@ namespace settings {
 
   std::unique_ptr<Flex> SettingsControlFactory::makeAdvancedBadge() {
     return makeStatusBadge(
-        i18n::tr("settings.badges.advanced"), colorSpecFromRole(ColorRole::SurfaceContainer),
+        i18n::tr("settings.badges.advanced"), surfaceFillColorSpec(ColorRole::SurfaceContainer),
         colorSpecFromRole(ColorRole::OnSurfaceVariant), false
     );
   }
@@ -277,7 +277,7 @@ namespace settings {
       ));
     } else if (monitorInherited) {
       titleRow->addChild(makeStatusBadge(
-          i18n::tr("settings.badges.inherited"), colorSpecFromRole(ColorRole::SurfaceContainer),
+          i18n::tr("settings.badges.inherited"), surfaceFillColorSpec(ColorRole::SurfaceContainer),
           colorSpecFromRole(ColorRole::OnSurfaceVariant), false
       ));
     }

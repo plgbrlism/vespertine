@@ -186,7 +186,7 @@ private:
   bool m_visualStateInitialized = false;
   Signal<>::ScopedConnection m_paletteConn;
   Signal<>::ScopedConnection m_buttonBordersConn;
-  Signal<>::ScopedConnection m_hoverFillOpacityConn;
+  Signal<>::ScopedConnection m_surfaceOpacitiesConn;
   Signal<>::ScopedConnection m_designSystemConn;
 };
 

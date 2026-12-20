@@ -39,7 +39,7 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = Style::borderWidth,
           .normal = makeState(
-              colorSpecFromRole(ColorRole::SurfaceContainer), colorSpecFromRole(ColorRole::OutlineVariant),
+              surfaceFillColorSpec(ColorRole::SurfaceContainer), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
           .hover =
@@ -127,7 +127,7 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = Style::borderWidth,
           .normal = makeState(
-              colorSpecFromRole(ColorRole::Surface), colorSpecFromRole(ColorRole::OutlineVariant),
+              surfaceFillColorSpec(ColorRole::Surface), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
           .hover =
@@ -151,11 +151,11 @@ namespace {
           .borderWidth = 0.0F,
           .normal = makeState(clearColorSpec(), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)),
           .hover = makeState(
-              colorSpecFromRole(ColorRole::SurfaceContainerHighest), clearColorSpec(),
+              surfaceFillColorSpec(ColorRole::SurfaceContainerHighest), clearColorSpec(),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
           .pressed = makeState(
-              colorSpecFromRole(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
+              surfaceFillColorSpec(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
           ),
           .disabled = makeState(
               clearColorSpec(), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface, Style::disabledAlpha)
@@ -166,18 +166,18 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = 0.0F,
           .normal = makeState(
-              colorSpecFromRole(ColorRole::SurfaceContainerHigh), clearColorSpec(),
+              surfaceFillColorSpec(ColorRole::SurfaceContainerHigh), clearColorSpec(),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
           .hover = makeState(
-              colorSpecFromRole(ColorRole::SurfaceContainerHighest), clearColorSpec(),
+              surfaceFillColorSpec(ColorRole::SurfaceContainerHighest), clearColorSpec(),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
           .pressed = makeState(
-              colorSpecFromRole(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
+              surfaceFillColorSpec(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
           ),
           .disabled = makeState(
-              colorSpecFromRole(ColorRole::SurfaceContainerLow), clearColorSpec(),
+              surfaceFillColorSpec(ColorRole::SurfaceContainerLow), clearColorSpec(),
               colorSpecFromRole(ColorRole::OnSurfaceVariant)
           ),
           .selected = std::nullopt,
@@ -284,7 +284,7 @@ Button::Button() {
   });
   m_buttonBordersConn =
       Style::buttonBordersChanged().connect([this] { setBorder(m_targetBorder, effectiveBorderWidth()); });
-  m_hoverFillOpacityConn = Style::hoverFillOpacityChanged().connect([this] { applyVariant(); });
+  m_surfaceOpacitiesConn = Style::surfaceOpacitiesChanged().connect([this] { applyVariant(); });
   m_designSystemConn = Style::designSystemChanged().connect([this] {
     if (m_shapeState.animId != 0 && animationManager() != nullptr) {
       animationManager()->cancel(m_shapeState.animId);
@@ -695,12 +695,25 @@ void Button::setSurfaceOpacity(float opacity) {
 
 void Button::applyVariant() {
   m_palette = m_customPalette.value_or(paletteForVariant(m_variant));
-  if (m_palette.hover.bg.role == ColorRole::Hover) {
-    m_palette.hover.bg = hoverFillColorSpec();
+  const auto applySurfaceOpacity = [](ColorSpec& spec) {
+    if (spec.role.has_value() && isSurfaceFillRole(*spec.role)) {
+      spec = surfaceFillColorSpec(*spec.role);
+    }
+  };
+  applySurfaceOpacity(m_palette.normal.bg);
+  applySurfaceOpacity(m_palette.hover.bg);
+  applySurfaceOpacity(m_palette.pressed.bg);
+  applySurfaceOpacity(m_palette.disabled.bg);
+  if (m_palette.selected.has_value()) {
+    applySurfaceOpacity(m_palette.selected->bg);
   }
   if (m_surfaceOpacity < 1.0F) {
-    m_palette.normal.bg.alpha *= m_surfaceOpacity;
-    m_palette.disabled.bg.alpha *= m_surfaceOpacity;
+    if (!(m_palette.normal.bg.role.has_value() && isSurfaceFillRole(*m_palette.normal.bg.role))) {
+      m_palette.normal.bg.alpha *= m_surfaceOpacity;
+    }
+    if (!(m_palette.disabled.bg.role.has_value() && isSurfaceFillRole(*m_palette.disabled.bg.role))) {
+      m_palette.disabled.bg.alpha *= m_surfaceOpacity;
+    }
   }
   setBorder(m_palette.normal.border, effectiveBorderWidth());
 
@@ -834,7 +847,7 @@ void Button::applyColors(const Color& bg, const Color& border, const Color& labe
     if (m_badgeLabel != nullptr) {
       // The badge sits on the button, so its text inverts the button colors. A translucent or clear background
       // (Ghost, panel transparency) would make the text vanish; composite it over Surface to keep it opaque.
-      const Color surface = resolveColorSpec(colorSpecFromRole(ColorRole::Surface));
+      const Color surface = resolveColorSpec(surfaceFillColorSpec(ColorRole::Surface));
       const float a = std::clamp(bg.a, 0.0F, 1.0F);
       m_badgeLabel->setColor(
           Color{

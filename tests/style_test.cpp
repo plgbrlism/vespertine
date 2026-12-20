@@ -4,7 +4,7 @@
 
 int main() {
   const auto originalShape = Style::cornerShape();
-  const float originalHoverFillOpacity = Style::hoverFillOpacity();
+  const Style::SurfaceOpacities originalSurfaceOpacities = Style::surfaceOpacities();
   TEST_CHECK(Style::cornerShape() == Style::CornerShapePreset::Standard);
 
   Style::setCornerShape(Style::CornerShapePreset::Sharp);
@@ -37,20 +37,30 @@ int main() {
   TEST_NEAR(Style::scaledRadiusMd(1.5F), 18.0F, 1e-4F);
   TEST_NEAR(Style::scaledRadiusSm(1.5F), 9.0F, 1e-4F);
 
-  int hoverFillEmissions = 0;
-  auto hoverFillConnection = Style::hoverFillOpacityChanged().connect([&hoverFillEmissions] { ++hoverFillEmissions; });
-  Style::setHoverFillOpacity(0.65F);
-  TEST_NEAR(Style::hoverFillOpacity(), 0.65F, 1e-4F);
+  int surfaceOpacityEmissions = 0;
+  auto surfaceOpacityConnection =
+      Style::surfaceOpacitiesChanged().connect([&surfaceOpacityEmissions] { ++surfaceOpacityEmissions; });
+  Style::SurfaceOpacities opacities = originalSurfaceOpacities;
+  opacities.container = 0.58F;
+  opacities.hover = 0.55F;
+  Style::setSurfaceOpacities(opacities);
+  TEST_NEAR(Style::surfaceOpacities().container, 0.58F, 1e-4F);
+  const ColorSpec surfaceFill = surfaceFillColorSpec(ColorRole::SurfaceContainer);
+  TEST_CHECK(surfaceFill.role == ColorRole::SurfaceContainer);
+  TEST_CHECK(surfaceFill.applySurfaceOpacity);
+  TEST_NEAR(resolveColorSpec(surfaceFill).a, 0.58F, 1e-4F);
   const ColorSpec hoverFill = hoverFillColorSpec();
   TEST_CHECK(hoverFill.role == ColorRole::Hover);
-  TEST_NEAR(hoverFill.alpha, 0.65F, 1e-4F);
-  Style::setHoverFillOpacity(0.65F);
-  TEST_CHECK(hoverFillEmissions == 1);
-  Style::setHoverFillOpacity(2.0F);
-  TEST_NEAR(Style::hoverFillOpacity(), 1.0F, 1e-4F);
-  TEST_CHECK(hoverFillEmissions == 2);
-  hoverFillConnection.disconnect();
-  Style::setHoverFillOpacity(originalHoverFillOpacity);
+  TEST_CHECK(hoverFill.applySurfaceOpacity);
+  TEST_NEAR(resolveColorSpec(hoverFill).a, 0.55F, 1e-4F);
+  Style::setSurfaceOpacities(opacities);
+  TEST_CHECK(surfaceOpacityEmissions == 1);
+  opacities.container = 2.0F;
+  Style::setSurfaceOpacities(opacities);
+  TEST_NEAR(Style::surfaceOpacities().container, 1.0F, 1e-4F);
+  TEST_CHECK(surfaceOpacityEmissions == 2);
+  surfaceOpacityConnection.disconnect();
+  Style::setSurfaceOpacities(originalSurfaceOpacities);
 
   Style::setCornerShape(originalShape);
   return 0;

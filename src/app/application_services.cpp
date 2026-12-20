@@ -77,6 +77,7 @@
 #include "shell/wayland/output_management_globals.h"
 #include "shell/wayland/shell_globals.h"
 #include "system/brightness_service.h"
+#include "ui/palette.h"
 #include "system/distro_info.h"
 #include "system/easyeffects_service.h"
 #include "system/keyboard_backlight_service.h"
@@ -584,7 +585,7 @@ void Application::initStyleThemeAndWayland() {
   };
   auto applyStyleConfig = [this, lastCornerShape = std::optional<Style::CornerShapePreset>{},
                            lastDensity = std::optional<Style::Density>{},
-                           lastHoverFillOpacity = std::optional<float>{}] mutable {
+                           lastSurfaceOpacities = std::optional<Style::SurfaceOpacities>{}] mutable {
     auto& cfg = m_configService.config();
     Style::setDesignSystem(cfg.motion.expressive
         ? Style::DesignSystem::Expressive
@@ -599,9 +600,11 @@ void Application::initStyleThemeAndWayland() {
         : density == Style::Density::Compact                        ? 0.75F
                                                                     : 1.0F;
     Style::setDensityScale(densityScale);
-    const float hoverFillOpacity = panelHoverFillOpacityForTransparencyMode(cfg.shell.panel.transparencyMode);
-    const bool hoverFillChanged = lastHoverFillOpacity.has_value() && *lastHoverFillOpacity != hoverFillOpacity;
-    Style::setHoverFillOpacity(hoverFillOpacity);
+    const Style::SurfaceOpacities surfaceOpacities =
+        panelSurfaceOpacitiesForTransparencyMode(cfg.shell.panel.transparencyMode);
+    const bool surfaceOpacitiesChanged =
+        lastSurfaceOpacities.has_value() && *lastSurfaceOpacities != surfaceOpacities;
+    Style::setSurfaceOpacities(surfaceOpacities);
     Style::setButtonBordersEnabled(m_configService.config().shell.buttonBorders);
     Style::setInputBordersEnabled(m_configService.config().shell.inputBorders);
     Style::setPopupBordersEnabled(m_configService.config().shell.popupBorders);
@@ -610,12 +613,13 @@ void Application::initStyleThemeAndWayland() {
     Style::setCloseButtonsEnabled(m_configService.config().shell.showCloseButtons);
     lastCornerShape = cornerShape;
     lastDensity = density;
-    lastHoverFillOpacity = hoverFillOpacity;
-    if (cornerChanged || densityChanged || hoverFillChanged) {
+    lastSurfaceOpacities = surfaceOpacities;
+    if (cornerChanged || densityChanged || surfaceOpacitiesChanged) {
       m_notificationToast.requestLayout();
       m_panelManager.requestLayout();
     }
-    if (hoverFillChanged) {
+    if (surfaceOpacitiesChanged) {
+      paletteChanged().emit();
       m_bar.refresh();
       m_panelManager.refresh();
     }

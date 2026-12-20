@@ -12,7 +12,7 @@ class Ring : public Node {
 public:
   static constexpr float kDefaultThickness = 2.0F;
   static inline const ColorSpec kDefaultFill = colorSpecFromRole(ColorRole::Primary);
-  static inline const ColorSpec kDefaultTrack = colorSpecFromRole(ColorRole::SurfaceContainer);
+  static inline const ColorSpec kDefaultTrack = surfaceFillColorSpec(ColorRole::SurfaceContainer);
 
   Ring();
 

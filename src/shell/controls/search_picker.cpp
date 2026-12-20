@@ -229,7 +229,7 @@ SearchPicker::SearchPicker() : m_measurementRow(std::make_unique<SearchPickerRow
   setAlign(FlexAlign::Stretch);
   setGap(Style::spaceSm);
   setPadding(Style::spaceSm);
-  setFill(colorSpecFromRole(ColorRole::Surface));
+  setFill(surfaceFillColorSpec(ColorRole::Surface));
   setBorder(colorSpecFromRole(ColorRole::OutlineVariant), Style::borderWidth);
   setRadius(Style::scaledRadiusMd());
   setSize(kDefaultWidth, kDefaultHeight);

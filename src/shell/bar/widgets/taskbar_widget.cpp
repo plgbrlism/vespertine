@@ -1244,7 +1244,7 @@ void TaskbarWidget::buildTaskButtons(Renderer& renderer) {
     const float minusWidth = std::max(0.0F, markerWidth - 4.0F * m_contentScale);
     const float minusHeight = std::min(markerHeight, std::round(2.0F * m_contentScale));
     auto minimizeIndicator = ui::box({
-        .fill = colorSpecFromRole(ColorRole::Surface),
+        .fill = surfaceFillColorSpec(ColorRole::Surface),
         .border = colorSpecFromRole(ColorRole::Secondary),
         .borderWidth = m_contentScale,
         .radius = markerHeight * 0.5F,

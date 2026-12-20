@@ -7,7 +7,7 @@ namespace {
   Style::CornerShapePreset g_cornerShape = Style::CornerShapePreset::Standard;
   bool g_buttonBordersEnabled = true;
   bool g_inputBordersEnabled = true;
-  float g_hoverFillOpacity = 1.0F;
+  Style::SurfaceOpacities g_surfaceOpacities{};
   bool g_popupBordersEnabled = true;
   bool g_rtl = false;
   bool g_popupShadowsEnabled = true;
@@ -114,18 +114,25 @@ namespace Style {
     return signal;
   }
 
-  float hoverFillOpacity() noexcept { return g_hoverFillOpacity; }
+  SurfaceOpacities surfaceOpacities() noexcept { return g_surfaceOpacities; }
 
-  void setHoverFillOpacity(float opacity) noexcept {
-    const float clamped = std::clamp(opacity, 0.0F, 1.0F);
-    if (g_hoverFillOpacity == clamped) {
+  void setSurfaceOpacities(const SurfaceOpacities& opacities) noexcept {
+    const SurfaceOpacities clamped{
+        .surface = std::clamp(opacities.surface, 0.0F, 1.0F),
+        .containerLow = std::clamp(opacities.containerLow, 0.0F, 1.0F),
+        .container = std::clamp(opacities.container, 0.0F, 1.0F),
+        .containerHigh = std::clamp(opacities.containerHigh, 0.0F, 1.0F),
+        .containerHighest = std::clamp(opacities.containerHighest, 0.0F, 1.0F),
+        .hover = std::clamp(opacities.hover, 0.0F, 1.0F),
+    };
+    if (g_surfaceOpacities == clamped) {
       return;
     }
-    g_hoverFillOpacity = clamped;
-    hoverFillOpacityChanged().emit();
+    g_surfaceOpacities = clamped;
+    surfaceOpacitiesChanged().emit();
   }
 
-  Signal<>& hoverFillOpacityChanged() {
+  Signal<>& surfaceOpacitiesChanged() {
     static Signal<> signal;
     return signal;
   }

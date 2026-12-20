@@ -2080,7 +2080,7 @@ void WindowSwitcher::buildScene(Instance& instance, std::uint32_t width, std::ui
   panel->addChild(
       ui::box({
           .out = &instance.panelBackground,
-          .fill = colorSpecFromRole(ColorRole::Surface),
+          .fill = surfaceFillColorSpec(ColorRole::Surface),
           .border = scaleAlpha(colorSpecFromRole(ColorRole::OutlineVariant), Style::disabledOutlineAlpha),
           .borderWidth = Style::borderWidth,
           .radius = Style::scaledRadiusXl(scale),
@@ -2165,7 +2165,7 @@ void WindowSwitcher::buildScene(Instance& instance, std::uint32_t width, std::ui
   if (switcherConfig.showCount) {
     auto countBackground = ui::box({
         .out = &instance.countBackground,
-        .fill = colorSpecFromRole(ColorRole::Surface),
+        .fill = surfaceFillColorSpec(ColorRole::Surface),
         .border = scaleAlpha(colorSpecFromRole(ColorRole::OutlineVariant), Style::disabledOutlineAlpha),
         .borderWidth = Style::borderWidth,
         .radius = Style::scaledRadiusMd(scale),

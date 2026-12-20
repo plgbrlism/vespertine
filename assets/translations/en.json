@@ -3105,7 +3105,7 @@
           "description": "Cast the global surface shadow from panel surfaces"
         },
         "transparency-mode": {
-          "description": "Panel glass style, including floating panel opacity, card translucency, and hover translucency",
+          "description": "Panel glass style, including floating panel opacity, surface-role translucency, and hover translucency",
           "label": "Transparency"
         },
         "wallpaper-show-names": {

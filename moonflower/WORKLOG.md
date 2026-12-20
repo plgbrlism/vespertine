@@ -167,3 +167,4 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] just build debug pass; just test debug 225 pass; role-alpha 41 pass
 [VER-003] master: version 0.0.4, upstream base 5.8.0 from 0018fbb1c pass
 [COL-R-09] panel transparency mode maps hover fill alpha via Style hoverFillOpacity and hoverFillColorSpec across launcher, pickers, clipboard, calendar, file rows, buttons pass
+[COL-R-09] surface opacity recipe adds Surface and SurfaceContainerLow..Highest tiers, dynamic surface fills, Glass shadow and rim boost pass

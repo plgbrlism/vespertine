@@ -97,7 +97,7 @@ void RadioButton::applyState() {
     return;
   }
 
-  ColorSpec fill = colorSpecFromRole(ColorRole::Surface);
+  ColorSpec fill = surfaceFillColorSpec(ColorRole::Surface);
   ColorSpec border = colorSpecFromRole(ColorRole::OutlineVariant);
   if (m_checked) {
     fill = colorSpecFromRole(ColorRole::Primary);
@@ -110,7 +110,7 @@ void RadioButton::applyState() {
   m_outer->setBorder(border, Style::borderWidth * m_scale);
 
   const ColorSpec innerFill =
-      m_checked ? colorSpecFromRole(ColorRole::OnPrimary) : colorSpecFromRole(ColorRole::Surface);
+      m_checked ? colorSpecFromRole(ColorRole::OnPrimary) : surfaceFillColorSpec(ColorRole::Surface);
   m_inner->setFill(innerFill);
   m_inner->setBorder(innerFill, 0.0F);
   m_inner->setVisible(m_checked);

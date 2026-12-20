@@ -1093,7 +1093,7 @@ void HomeTab::syncUserCardFill() {
     m_userCard->clearFill();
     return;
   }
-  m_userCard->setFill(colorSpecFromRole(ColorRole::SurfaceContainer, panelCardOpacity()));
+  m_userCard->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
 }
 
 void HomeTab::syncWallpaperLayerVisibility() {

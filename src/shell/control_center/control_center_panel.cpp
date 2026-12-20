@@ -338,7 +338,7 @@ void ControlCenterPanel::onPanelCardOpacityChanged(float opacity) {
     }
   }
   if (m_sidebar != nullptr) {
-    m_sidebar->setFill(colorSpecFromRole(ColorRole::SurfaceContainer, opacity));
+    m_sidebar->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
   }
 }
 

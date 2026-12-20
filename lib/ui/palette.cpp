@@ -143,8 +143,48 @@ ColorSpec colorSpecFromRole(ColorRole role, float alpha) noexcept {
   return ColorSpec{.role = role, .fixed = clearColor(), .alpha = alpha};
 }
 
+bool isSurfaceFillRole(ColorRole role) noexcept {
+  switch (role) {
+  case ColorRole::Surface:
+  case ColorRole::SurfaceContainerLow:
+  case ColorRole::SurfaceContainer:
+  case ColorRole::SurfaceContainerHigh:
+  case ColorRole::SurfaceContainerHighest:
+  case ColorRole::Hover:
+    return true;
+  default:
+    return false;
+  }
+}
+
+float surfaceRoleOpacity(ColorRole role) noexcept {
+  const Style::SurfaceOpacities opacities = Style::surfaceOpacities();
+  switch (role) {
+  case ColorRole::Surface:
+    return opacities.surface;
+  case ColorRole::SurfaceContainerLow:
+    return opacities.containerLow;
+  case ColorRole::SurfaceContainer:
+    return opacities.container;
+  case ColorRole::SurfaceContainerHigh:
+    return opacities.containerHigh;
+  case ColorRole::SurfaceContainerHighest:
+    return opacities.containerHighest;
+  case ColorRole::Hover:
+    return opacities.hover;
+  default:
+    return 1.0F;
+  }
+}
+
+ColorSpec surfaceFillColorSpec(ColorRole role, float alpha) noexcept {
+  ColorSpec spec = colorSpecFromRole(role, alpha);
+  spec.applySurfaceOpacity = true;
+  return spec;
+}
+
 ColorSpec hoverFillColorSpec() noexcept {
-  return scaleAlpha(colorSpecFromRole(ColorRole::Hover), Style::hoverFillOpacity());
+  return surfaceFillColorSpec(ColorRole::Hover);
 }
 
 ColorSpec fixedColorSpec(const Color& color) noexcept {
@@ -154,6 +194,9 @@ ColorSpec fixedColorSpec(const Color& color) noexcept {
 Color resolveColorSpec(const ColorSpec& color) noexcept {
   Color resolved = color.role.has_value() ? colorForRole(*color.role) : color.fixed;
   resolved.a *= color.alpha;
+  if (color.applySurfaceOpacity && color.role.has_value()) {
+    resolved.a *= surfaceRoleOpacity(*color.role);
+  }
   return resolved;
 }
 

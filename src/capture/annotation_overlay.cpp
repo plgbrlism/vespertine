@@ -150,13 +150,13 @@ namespace capture {
 
     const std::array<GradientPreset, kGradientPresetCount>& gradientPresets() {
       static const std::array<GradientPreset, kGradientPresetCount> presets = {{
-          {colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::SurfaceContainerHigh),
+          {colorSpecFromRole(ColorRole::Primary), surfaceFillColorSpec(ColorRole::SurfaceContainerHigh),
            "bar.annotate.gradient-theme"},
           {colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Secondary),
            "bar.annotate.gradient-theme-accent"},
-          {colorSpecFromRole(ColorRole::PrimaryContainer), colorSpecFromRole(ColorRole::SurfaceContainerHighest),
+          {colorSpecFromRole(ColorRole::PrimaryContainer), surfaceFillColorSpec(ColorRole::SurfaceContainerHighest),
            "bar.annotate.gradient-theme-soft"},
-          {colorSpecFromRole(ColorRole::SurfaceContainer), colorSpecFromRole(ColorRole::SurfaceContainerHigh),
+          {surfaceFillColorSpec(ColorRole::SurfaceContainer), surfaceFillColorSpec(ColorRole::SurfaceContainerHigh),
            "bar.annotate.gradient-theme-subtle"},
           {fixedColorSpec(rgbHex(0x232526)), fixedColorSpec(rgbHex(0x414345)), "bar.annotate.gradient-graphite"},
           {fixedColorSpec(rgbHex(0xE0E0E0)), fixedColorSpec(rgbHex(0xFAFAFA)), "bar.annotate.gradient-paper"},
@@ -1236,7 +1236,7 @@ namespace capture {
 
     if (m_mode == AnnotationMode::Image) {
       auto surround = ui::box({
-          .fill = colorSpecFromRole(ColorRole::Surface),
+          .fill = surfaceFillColorSpec(ColorRole::Surface),
           .width = surfaceW,
           .height = surfaceH,
           .opacity = kImageSurroundAlpha,

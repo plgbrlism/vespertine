@@ -23,7 +23,7 @@ Toggle::Toggle() {
   setAlign(FlexAlign::Center);
   setDirection(FlexDirection::Horizontal);
   setMirrorInRtl(false);
-  setBorder(colorSpecFromRole(ColorRole::SurfaceContainerHighest), Style::borderWidth);
+  setBorder(surfaceFillColorSpec(ColorRole::SurfaceContainerHighest), Style::borderWidth);
 
   auto halo = std::make_unique<RectNode>();
   halo->setParticipatesInLayout(false);

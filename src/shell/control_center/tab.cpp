@@ -55,7 +55,7 @@ namespace control_center {
   void applyExpandableRowStyle(Collapsible& row, float scale) {
     row.setScale(scale);
     row.setRadius(Style::scaledRadiusMd(scale));
-    row.setFill(colorSpecFromRole(ColorRole::Surface));
+    row.setFill(surfaceFillColorSpec(ColorRole::Surface));
     row.clearBorder();
   }
 

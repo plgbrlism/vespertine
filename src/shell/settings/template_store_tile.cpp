@@ -18,7 +18,7 @@ namespace settings {
     setGap(Style::spaceXs * scale);
     setPadding(Style::spaceXs * scale, Style::spaceSm * scale);
     setMinHeight((Style::checkboxTargetSize + Style::spaceXs * 2.0F) * scale);
-    setFill(colorSpecFromRole(ColorRole::SurfaceContainerLow));
+    setFill(surfaceFillColorSpec(ColorRole::SurfaceContainerLow));
     setBorder(colorSpecFromRole(ColorRole::OutlineVariant, Style::disabledOutlineAlpha), Style::borderWidth * scale);
     setRadius(Style::scaledRadiusMd(scale));
 
@@ -66,7 +66,7 @@ namespace settings {
               button.setRadius(20.0F * scale);
               button.setZIndex(20);
               auto palette = Button::defaultPalette(ButtonVariant::Ghost);
-              palette.hover.bg = colorSpecFromRole(ColorRole::SurfaceContainerHigh);
+              palette.hover.bg = surfaceFillColorSpec(ColorRole::SurfaceContainerHigh);
               button.setCustomPalette(palette);
             },
         })
@@ -148,7 +148,7 @@ namespace settings {
     });
     auto readmePalette = Button::defaultPalette(ButtonVariant::Ghost);
     readmePalette.normal.label = colorSpecFromRole(ColorRole::OnSurface);
-    readmePalette.hover.bg = colorSpecFromRole(ColorRole::Surface);
+    readmePalette.hover.bg = surfaceFillColorSpec(ColorRole::Surface);
     readmePalette.hover.label = colorSpecFromRole(ColorRole::OnSurface);
     m_readmeButton->setCustomPalette(readmePalette);
 
@@ -163,7 +163,7 @@ namespace settings {
     }
 
     const float borderWidth = Style::borderWidth * m_scale;
-    setFill(colorSpecFromRole(ColorRole::SurfaceContainerLow));
+    setFill(surfaceFillColorSpec(ColorRole::SurfaceContainerLow));
     setBorder(colorSpecFromRole(ColorRole::OutlineVariant, Style::disabledOutlineAlpha), borderWidth);
     m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnSurface));
     m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));

@@ -363,7 +363,7 @@ namespace settings {
             .configure =
                 [this](Flex& row) {
                   row.setRadius(Style::scaledRadiusMd(m_scale));
-                  row.setFill(colorSpecFromRole(ColorRole::SurfaceContainerLow));
+                  row.setFill(surfaceFillColorSpec(ColorRole::SurfaceContainerLow));
                   row.setBorder(colorSpecFromRole(ColorRole::OutlineVariant), Style::borderWidth);
                 },
         },

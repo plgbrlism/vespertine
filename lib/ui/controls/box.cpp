@@ -107,7 +107,7 @@ void Box::applyPalette() {
 }
 
 void Box::setFlatStyle() {
-  m_fill = colorSpecFromRole(ColorRole::Surface);
+  m_fill = surfaceFillColorSpec(ColorRole::Surface);
   m_border = colorSpecFromRole(ColorRole::OutlineVariant);
   m_borderWidth = 0.0F;
   m_resolveFill = true;
@@ -124,7 +124,7 @@ void Box::setFlatStyle() {
 }
 
 void Box::setPanelStyle(bool showBorder) {
-  m_fill = colorSpecFromRole(ColorRole::Surface);
+  m_fill = surfaceFillColorSpec(ColorRole::Surface);
   if (showBorder) {
     m_border = colorSpecFromRole(ColorRole::OutlineVariant);
     m_borderWidth = Style::borderWidth;

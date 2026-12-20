@@ -2668,7 +2668,7 @@ void PanelManager::applyAttachedDecorationStyle() {
     m_panelShadowNode->setVisible(panelShadow);
     if (panelShadow) {
       const RoundedRectStyle shadowStyle = surface_shadow::style(
-          shadowConfig, m_attachedBackgroundOpacity,
+          shadowConfig, shell::panel_surface::shadowOpacity(m_config, m_attachedBackgroundOpacity),
           surface_shadow::Shape{
               .corners = attached_panel::cornerShapes(m_attachedBarPosition),
               .logicalInset = attached_panel::logicalInset(m_attachedBarPosition, radius),
@@ -2759,7 +2759,7 @@ void PanelManager::onConfigReloaded() {
       const float shadowRadius = Style::scaledRadiusXl(m_activePanel->contentScale());
       m_panelShadowNode->setStyle(
           surface_shadow::style(
-              shadowConfig, panelBackgroundOpacity,
+              shadowConfig, shell::panel_surface::shadowOpacity(m_config, panelBackgroundOpacity),
               surface_shadow::Shape{.radius = Radii{shadowRadius, shadowRadius, shadowRadius, shadowRadius}}
           )
       );
@@ -3053,7 +3053,7 @@ void PanelManager::placePanelChrome() {
       const float shadowRadius = Style::scaledRadiusXl(m_activePanel->contentScale());
       m_panelShadowNode->setStyle(
           surface_shadow::style(
-              shadowConfig, m_detachedBackgroundOpacity,
+              shadowConfig, shell::panel_surface::shadowOpacity(m_config, m_detachedBackgroundOpacity),
               surface_shadow::Shape{.radius = Radii{shadowRadius, shadowRadius, shadowRadius, shadowRadius}}
           )
       );

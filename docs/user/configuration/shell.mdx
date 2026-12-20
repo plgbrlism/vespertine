@@ -331,7 +331,7 @@ Notes:
 
 - `shell.shadow` defines the shared shadow style for shell surfaces and xdg-popup chrome such as panels, menus, pickers, and select dropdowns. `direction` controls which way the shadow is cast; blur is fixed at 12 px. Components such as panels, bars, and the dock only opt in/out with `shadow = true|false`; popups and dropdowns opt in/out with the global `popup_shadows` toggle above.
 
-- `shell.panel.transparency_mode` controls panel glass styling. `solid` keeps cards opaque, floating panels solid, and hover backgrounds opaque, `soft` makes floating panels lightly translucent, cards subtly translucent, and hover backgrounds lightly translucent, and `glass` makes panels, cards, and hover backgrounds visibly translucent while clamping card and hover opacity high enough for readable text. Attached panels keep their own layer surface and use the attached-placement panel styling.
+- `shell.panel.transparency_mode` controls panel glass styling. `solid` keeps surface roles, cards, and hover backgrounds opaque, `soft` makes them lightly translucent, and `glass` makes them visibly translucent with a clearer panel base, stronger surface-role ramp, stronger border rim, and full-strength shadow while keeping card and hover opacity readable. Surface roles follow a mode ramp: `Surface`, `SurfaceContainerLow`, `SurfaceContainer`, `SurfaceContainerHigh`, `SurfaceContainerHighest`, and `Hover`. Attached panels keep their own layer surface and use the attached-placement panel styling.
 
 - `shell.panel.borders` draws an outline on floating panel surfaces. Attached panels stay borderless on the bar edge. Default is `true`; set to `false` for a flatter look. Section cards inside panels are controlled by `[shell].card_borders`.
 

@@ -27,7 +27,7 @@ ProgressBar::ProgressBar() {
   marker->setVisible(false);
   m_marker = static_cast<RectNode*>(addChild(std::move(marker)));
 
-  setTrack(colorSpecFromRole(ColorRole::SurfaceContainer));
+  setTrack(surfaceFillColorSpec(ColorRole::SurfaceContainer));
   setFill(colorSpecFromRole(ColorRole::Primary));
   setRadius(Style::scaledRadiusSm());
   m_paletteConn = paletteChanged().connect([this] { applyPalette(); });

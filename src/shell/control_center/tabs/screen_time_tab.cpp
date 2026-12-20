@@ -278,7 +278,7 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
         ui::progressBar({
             .out = &m_appRows[i].bar,
             .fill = colorSpecFromRole(ColorRole::Primary),
-            .track = colorSpecFromRole(ColorRole::SurfaceContainerHighest),
+            .track = surfaceFillColorSpec(ColorRole::SurfaceContainerHighest),
             .radius = kUsageBarHeight * 0.5F * scale,
             .progress = 0.0F,
             .height = kUsageBarHeight * scale,
@@ -741,9 +741,9 @@ void ScreenTimeTab::onPanelCardOpacityChanged(float opacity) {
     m_rangePicker->setSurfaceOpacity(opacity);
   }
   if (m_statsCard != nullptr) {
-    m_statsCard->setFill(colorSpecFromRole(ColorRole::SurfaceContainer, opacity));
+    m_statsCard->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
   }
   if (m_appsCard != nullptr) {
-    m_appsCard->setFill(colorSpecFromRole(ColorRole::SurfaceContainer, opacity));
+    m_appsCard->setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
   }
 }

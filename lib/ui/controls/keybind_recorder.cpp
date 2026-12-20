@@ -310,7 +310,7 @@ void KeybindRecorder::applyVisualState(VisualState state) {
 
   switch (state) {
   case VisualState::Idle:
-    setFill(colorSpecFromRole(ColorRole::SurfaceContainer));
+    setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
     setBorder(colorSpecFromRole(ColorRole::OutlineVariant), Style::borderWidth);
     if (m_label != nullptr) {
       const bool placeholder = !m_chord.has_value() || m_chord->sym == 0;
@@ -323,7 +323,7 @@ void KeybindRecorder::applyVisualState(VisualState state) {
     }
     break;
   case VisualState::Focused:
-    setFill(colorSpecFromRole(ColorRole::SurfaceContainer));
+    setFill(surfaceFillColorSpec(ColorRole::SurfaceContainer));
     setBorder(focusRingColorSpec(), Style::focusRingWidth);
     if (m_label != nullptr) {
       const bool placeholder = !m_chord.has_value() || m_chord->sym == 0;

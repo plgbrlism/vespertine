@@ -704,7 +704,7 @@ void TestPanel::create() {
   {
     auto transformStage = ui::box({
         .out = &m_transformStage,
-        .fill = colorSpecFromRole(ColorRole::Surface),
+        .fill = surfaceFillColorSpec(ColorRole::Surface),
         .radius = Style::scaledRadiusLg(scale),
         .width = 280.0F * scale,
         .height = 220.0F * scale,
@@ -715,7 +715,7 @@ void TestPanel::create() {
 
     auto demoBox = ui::box({
         .out = &m_transformDemoBox,
-        .fill = colorSpecFromRole(ColorRole::SurfaceContainer),
+        .fill = surfaceFillColorSpec(ColorRole::SurfaceContainer),
         .radius = Style::scaledRadiusLg(scale),
         .width = 180.0F * scale,
         .height = 100.0F * scale,
