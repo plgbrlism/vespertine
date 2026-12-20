@@ -7,7 +7,7 @@
 
 namespace panel_header_style {
   inline void applyHeaderSurface(Flex& header, float opacity, float scale) {
-    header.setCardStyle(1.0F, opacity, false);
+    header.setCardStyle(1.0F, opacity, Style::cardBordersEnabled());
     for (auto& child : header.children()) {
       if (auto* label = dynamic_cast<Label*>(child.get())) {
         label->setFontSize(panel_button_style::kIconButtonGlyphSize * scale);

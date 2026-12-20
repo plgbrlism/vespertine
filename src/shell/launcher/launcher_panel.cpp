@@ -1708,8 +1708,9 @@ void LauncherPanel::create() {
     categoryFilter->setSurfaceOpacity(0.0F);
     categoryFilter->setEqualSegmentWidths(false);
     auto categoryScroll = ui::scrollView({
+        .contentScale = scale,
         .orientation = ScrollOrientation::Horizontal,
-        .scrollbarVisible = false,
+        .scrollbarVisible = true,
         .viewportPaddingH = 0.0F,
         .viewportPaddingV = 0.0F,
         .fill = clearColorSpec(),
@@ -1723,7 +1724,16 @@ void LauncherPanel::create() {
     });
     categoryScroll->content()->setAlign(FlexAlign::Center);
     categoryScroll->content()->addChild(std::move(categoryFilter));
-    auto categoryRow = ui::row({.align = FlexAlign::Center, .fillWidth = true}, std::move(categoryScroll));
+    auto categoryRow = ui::row(
+        {
+            .out = &m_categoryRow,
+            .align = FlexAlign::Center,
+            .fillWidth = true,
+            .visible = false,
+            .participatesInLayout = false,
+        },
+        std::move(categoryScroll)
+    );
     panel_header_style::applyHeaderSurface(*categoryRow, panelCardOpacity(), scale);
     body->addChild(std::move(categoryRow));
   }
@@ -2465,6 +2475,7 @@ void LauncherPanel::onClose() {
   m_container = nullptr;
   m_input = nullptr;
   m_categoryFilter = nullptr;
+  m_categoryRow = nullptr;
   m_body = nullptr;
   m_resultsViewport = nullptr;
   m_launcherToolbar = nullptr;
@@ -3276,6 +3287,10 @@ void LauncherPanel::setCategoryFilterVisible(bool visible) {
           && (!m_scopedProviderId.empty() || categoriesEnabled || m_forceCategoryFilterVisible);
   m_categoryFilter->setVisible(show);
   m_categoryFilter->setParticipatesInLayout(show);
+  if (m_categoryRow != nullptr) {
+    m_categoryRow->setVisible(show);
+    m_categoryRow->setParticipatesInLayout(show);
+  }
   if (m_container != nullptr) {
     m_container->markLayoutDirty();
   }
