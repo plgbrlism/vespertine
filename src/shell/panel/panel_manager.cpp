@@ -2574,6 +2574,14 @@ void PanelManager::applyPanelCompositorBlur(
     return;
   }
 
+  if (m_config != nullptr && !m_config->config().shell.panel.blur) {
+    if (blurTraceEnabled()) {
+      kLog.debug("blur-trace panel-blur-clear reason=disabled");
+    }
+    m_layerSurface->setBlurRegion({});
+    return;
+  }
+
   const float backgroundOpacity =
       m_attachedToBar ? m_attachedBackgroundOpacity : activeDetachedBackgroundOpacity();
   if (shell::panel_surface::cardOpacity(m_config, backgroundOpacity) >= 0.999F) {

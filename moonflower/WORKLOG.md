@@ -170,3 +170,4 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [COL-R-09] surface opacity recipe adds Surface and SurfaceContainerLow..Highest tiers, dynamic surface fills, Glass shadow and rim boost pass
 [UI-FIX] header surfaces inherit card_borders; enable global scrollbars on control-center sidebar and launcher categories; hide empty launcher category row unless categories shown; add index entries for panel_header_style.h and launcher_panel.h pass
 [UI-FIX] control-center sidebar reserves scrollbar lane so compact icon buttons stay square; full sidebar width includes gutter pass
+[UI-FIX] shell.panel.blur gates compositor backdrop blur for soft/glass panels; Panels Effects toggle visible only for translucent modes and disabled without background effect support pass

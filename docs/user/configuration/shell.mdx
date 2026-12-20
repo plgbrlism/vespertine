@@ -86,6 +86,7 @@ alpha     = 0.55    # multiplied by each component's background opacity
 
 [shell.panel]
 transparency_mode     = "solid"  # solid | soft | glass; controls floating panel opacity, card translucency, and hover transparency
+blur                  = true   # compositor backdrop blur behind translucent panels
 borders               = true   # outline on floating panel surfaces
 border_color          = "outline_variant"   # floating panel outline color: theme role token or #RRGGBB
 border_width          = 1.0         # floating panel outline width in px, 0 hides the stroke
@@ -332,6 +333,8 @@ Notes:
 - `shell.shadow` defines the shared shadow style for shell surfaces and xdg-popup chrome such as panels, menus, pickers, and select dropdowns. `direction` controls which way the shadow is cast; blur is fixed at 12 px. Components such as panels, bars, and the dock only opt in/out with `shadow = true|false`; popups and dropdowns opt in/out with the global `popup_shadows` toggle above.
 
 - `shell.panel.transparency_mode` controls panel glass styling. `solid` keeps surface roles, cards, and hover backgrounds opaque, `soft` makes them lightly translucent, and `glass` makes them visibly translucent with a clearer panel base, stronger surface-role ramp, stronger border rim, and full-strength shadow while keeping card and hover opacity readable. Surface roles follow a mode ramp: `Surface`, `SurfaceContainerLow`, `SurfaceContainer`, `SurfaceContainerHigh`, `SurfaceContainerHighest`, and `Hover`. Attached panels keep their own layer surface and use the attached-placement panel styling.
+
+- `shell.panel.blur` asks the compositor to blur behind `soft` and `glass` panels through `ext-background-effect-v1`. Blur strength is controlled by the compositor. Set to `false` to keep translucency without blur. Hidden in Settings when `transparency_mode = "solid"`; disabled when the compositor lacks background effect support.
 
 - `shell.panel.borders` draws an outline on floating panel surfaces. Attached panels stay borderless on the bar edge. Default is `true`; set to `false` for a flatter look. Section cards inside panels are controlled by `[shell].card_borders`.
 

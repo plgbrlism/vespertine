@@ -2828,6 +2828,10 @@
         }
       },
       "panels": {
+        "backdrop-blur": {
+          "description": "Allow the compositor to blur behind translucent panels",
+          "label": "Backdrop Blur"
+        },
         "border-color": {
           "description": "Outline color for floating panels; a theme role name follows the active theme, or pick a custom color",
           "label": "Border Color"

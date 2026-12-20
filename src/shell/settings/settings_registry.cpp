@@ -1289,6 +1289,18 @@ namespace settings {
         asSegmented(enumSelect(kPanelTransparencyModes, cfg.shell.panel.transparencyMode)),
         "glass alpha transparency translucent opacity cards blur"
     ));
+    {
+      auto blurEntry = makeEntry(
+          SettingsSection::Panels, "effects", tr("settings.schema.panels.backdrop-blur.label"),
+          tr("settings.schema.panels.backdrop-blur.description"), {"shell", "panel", "blur"},
+          ToggleSetting{cfg.shell.panel.blur, env.backgroundEffectBlurSupported},
+          "backdrop blur frosted glass translucent transparency compositor"
+      );
+      blurEntry.visibleWhen = [](const Config& c) {
+        return c.shell.panel.transparencyMode != PanelTransparencyMode::Solid;
+      };
+      entries.push_back(std::move(blurEntry));
+    }
     entries.push_back(makeEntry(
         SettingsSection::Panels, "effects", tr("settings.schema.panels.borders.label"),
         tr("settings.schema.panels.borders.description"), {"shell", "panel", "borders"},
