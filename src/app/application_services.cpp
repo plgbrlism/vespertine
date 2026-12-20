@@ -581,6 +581,9 @@ void Application::initStyleThemeAndWayland() {
     auto& motion = MotionService::instance();
     auto& cfg = m_configService.config();
     motion.setSpeed(cfg.shell.animation.speed);
+    motion.setPressMorphSpeed(cfg.motion.morphSpeed == MorphSpeed::Slow
+        ? 0.7F
+        : cfg.motion.morphSpeed == MorphSpeed::Fast ? 1.4F : 1.0F);
     motion.setEnabled(cfg.shell.animation.enabled);
   };
   auto applyStyleConfig = [this, lastCornerShape = std::optional<Style::CornerShapePreset>{},

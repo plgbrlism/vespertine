@@ -5,6 +5,11 @@
       "directional": "Directional",
       "depth": "Depth",
       "fluid": "Fluid"
+    },
+    "morph-speed": {
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast"
     }
   },
   "auth": {
@@ -2087,6 +2092,10 @@
         "expressive": {
           "description": "Shapeshifting effects when pressing or clicking buttons.",
           "label": "Button Morphing"
+        },
+        "morphing-speed": {
+          "description": "How fast buttons morph when pressed or released.",
+          "label": "Morphing Speed"
         },
         "motion-panel": {
           "description": "Animation style for opening and closing panels.",

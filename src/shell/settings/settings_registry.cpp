@@ -680,6 +680,18 @@ namespace settings {
         ToggleSetting{cfg.motion.expressive},
         "button morphing expressive classic morph material"
     ));
+    {
+      auto entry = makeEntry(
+          SettingsSection::Appearance, "motion",
+          tr("settings.schema.appearance.morphing-speed.label"),
+          tr("settings.schema.appearance.morphing-speed.description"),
+          {"motion", "morph_speed"},
+          asSegmented(enumSelect(kMorphSpeeds, cfg.motion.morphSpeed)),
+          "button morphing press speed animation"
+      );
+      entry.visibleWhen = [](const Config& c) { return c.motion.expressive; };
+      entries.push_back(std::move(entry));
+    }
     for (std::size_t i = motionDependentStart; i < entries.size(); ++i) {
       SettingVisibility prev = std::move(entries[i].visibleWhen);
       entries[i].visibleWhen = prev

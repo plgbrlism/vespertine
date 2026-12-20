@@ -35,14 +35,17 @@ int main() {
   const auto& fields = vespertine::config::schema::motionSchema();
   const auto& expressiveField = fields[0];
   const auto& panelField = fields[1];
+  const auto& morphSpeedField = fields[2];
 
   {
     Diagnostics diag;
     MotionUiConfig out;
     expressiveField.read(toml::table{}, out, kParent, diag);
     panelField.read(toml::table{}, out, kParent, diag);
+    morphSpeedField.read(toml::table{}, out, kParent, diag);
     TEST_CHECK(out.expressive);
     TEST_CHECK(out.panel == PanelMotion::Directional);
+    TEST_CHECK(out.morphSpeed == MorphSpeed::Normal);
     TEST_CHECK(diag.entries.empty());
   }
 
@@ -53,11 +56,14 @@ int main() {
 [motion]
 expressive = false
 panel = "depth"
+morph_speed = "fast"
 )");
     expressiveField.read(table, out, kParent, diag);
     panelField.read(table, out, kParent, diag);
+    morphSpeedField.read(table, out, kParent, diag);
     TEST_CHECK(!out.expressive);
     TEST_CHECK(out.panel == PanelMotion::Depth);
+    TEST_CHECK(out.morphSpeed == MorphSpeed::Fast);
     TEST_CHECK(diag.entries.empty());
   }
 
@@ -67,10 +73,14 @@ panel = "depth"
     const toml::table table = motionSection(R"(
 [motion]
 panel = "bogus"
+morph_speed = "warp"
 )");
     panelField.read(table, out, kParent, diag);
+    morphSpeedField.read(table, out, kParent, diag);
     TEST_CHECK(out.panel == PanelMotion::Directional);
+    TEST_CHECK(out.morphSpeed == MorphSpeed::Normal);
     TEST_CHECK(hasDiagnostic(diag, "panel", "unknown value"));
+    TEST_CHECK(hasDiagnostic(diag, "morph_speed", "unknown value"));
   }
 
   {
@@ -89,15 +99,18 @@ expressive = "yes"
     MotionUiConfig original;
     original.expressive = false;
     original.panel = PanelMotion::Fluid;
+    original.morphSpeed = MorphSpeed::Slow;
 
     toml::table written;
     expressiveField.write(written, original);
     panelField.write(written, original);
+    morphSpeedField.write(written, original);
 
     Diagnostics diag;
     MotionUiConfig roundTripped;
     expressiveField.read(written, roundTripped, kParent, diag);
     panelField.read(written, roundTripped, kParent, diag);
+    morphSpeedField.read(written, roundTripped, kParent, diag);
     TEST_CHECK(roundTripped == original);
     TEST_CHECK(diag.entries.empty());
   }

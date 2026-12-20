@@ -1441,6 +1441,7 @@ namespace vespertine::config::schema {
     static const Schema<MotionUiConfig> s = {
         field(&MotionUiConfig::expressive, "expressive"),
         enumField(&MotionUiConfig::panel, "panel", kPanelMotions),
+        enumField(&MotionUiConfig::morphSpeed, "morph_speed", kMorphSpeeds),
     };
     return s;
   }

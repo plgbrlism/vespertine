@@ -566,7 +566,7 @@ void Button::syncPressMorph(bool isPressed) {
   }
   m_shapeState.animId = animationManager()->animateSpring(
       m_shapeState.progress, targetProgress,
-      MotionService::instance().resolve(SpringToken::SpatialFast),
+      MotionService::instance().resolvePressMorph(),
       [this](float progress) {
         m_shapeState.progress = MotionService::instance().enabled() ? progress : 0.0F;
         updateButtonRadii();

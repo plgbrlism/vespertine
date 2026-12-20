@@ -1855,9 +1855,22 @@ constexpr EnumOption<ControlCenterSidebarMode> kControlCenterSidebarModes[] = {
       {PanelMotion::Fluid, "fluid", "motion.panel.fluid"},
   };
 
+  enum class MorphSpeed : std::uint8_t {
+    Slow = 0,
+    Normal = 1,
+    Fast = 2,
+  };
+
+  constexpr EnumOption<MorphSpeed> kMorphSpeeds[] = {
+      {MorphSpeed::Slow, "slow", "motion.morph-speed.slow"},
+      {MorphSpeed::Normal, "normal", "motion.morph-speed.normal"},
+      {MorphSpeed::Fast, "fast", "motion.morph-speed.fast"},
+  };
+
   struct MotionUiConfig {
     bool expressive = true;
     PanelMotion panel = PanelMotion::Directional;
+    MorphSpeed morphSpeed = MorphSpeed::Normal;
     bool operator==(const MotionUiConfig&) const = default;
   };
 

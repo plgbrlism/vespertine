@@ -46,6 +46,7 @@ int main() {
   expectKnown({"shell", "corner_shape"});
   expectKnown({"motion", "expressive"});
   expectKnown({"motion", "panel"});
+  expectKnown({"motion", "morph_speed"});
   expectKnown({"shell", "animation", "speed"});
   expectKnown({"shell", "panel_anchor_bar"});
   expectKnown({"shell", "panel", "control_center_placement"});

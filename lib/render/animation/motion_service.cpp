@@ -43,6 +43,8 @@ void MotionService::setEnabled(bool enabled) {
 
 void MotionService::setSpeed(float speed) { m_speed = std::clamp(speed, 0.05F, 4.0F); }
 
+void MotionService::setPressMorphSpeed(float speed) { m_pressMorphSpeed = std::clamp(speed, 0.35F, 2.0F); }
+
 void MotionService::setMotionConfig(const MotionConfig& config) { m_motionConfig = config; }
 
 const MotionConfig& MotionService::motionConfig() const { return m_motionConfig; }
@@ -56,6 +58,15 @@ SpringSpec MotionService::resolve(SpringToken token) const {
   }
   if (m_speed != 1.0F && m_speed > 0.0F) {
     const float kMultiplier = std::clamp(m_speed * m_speed, 0.01F, 16.0F);
+    spec.stiffness *= kMultiplier;
+  }
+  return spec;
+}
+
+SpringSpec MotionService::resolvePressMorph() const {
+  SpringSpec spec = resolve(SpringToken::SpatialFast);
+  if (m_enabled && m_pressMorphSpeed != 1.0F && m_pressMorphSpeed > 0.0F) {
+    const float kMultiplier = std::clamp(m_pressMorphSpeed * m_pressMorphSpeed, 0.05F, 8.0F);
     spec.stiffness *= kMultiplier;
   }
   return spec;
