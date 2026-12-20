@@ -458,7 +458,7 @@ namespace {
       if (m_selected) {
         m_background->setFill(colorSpecFromRole(ColorRole::Primary));
       } else if (m_hovered) {
-        m_background->setFill(colorSpecFromRole(ColorRole::Hover));
+        m_background->setFill(hoverFillColorSpec());
       } else {
         m_background->setFill(m_listItemBackground.value_or(clearColorSpec()));
       }

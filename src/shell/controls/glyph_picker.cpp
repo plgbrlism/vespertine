@@ -90,7 +90,7 @@ public:
         glyph->setColor(colorSpecFromRole(ColorRole::OnPrimary));
       }
     } else if (hovered) {
-      flex->setFill(colorSpecFromRole(ColorRole::Hover));
+      flex->setFill(hoverFillColorSpec());
       if (glyph != nullptr) {
         glyph->setColor(colorSpecFromRole(ColorRole::OnHover));
       }

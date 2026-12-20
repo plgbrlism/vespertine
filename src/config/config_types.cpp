@@ -222,6 +222,10 @@ float detachedPanelBackgroundOpacityForTransparencyMode(PanelTransparencyMode mo
   return 1.0F;
 }
 
+float panelHoverFillOpacityForTransparencyMode(PanelTransparencyMode mode) noexcept {
+  return panelCardOpacityForTransparencyMode(mode, detachedPanelBackgroundOpacityForTransparencyMode(mode));
+}
+
 void normalizeIdleBehaviorAction(IdleBehaviorConfig& behavior) {
   if (behavior.action == "suspend" && behavior.lockBeforeSuspend) {
     behavior.action = "lock_and_suspend";

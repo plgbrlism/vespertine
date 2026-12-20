@@ -162,7 +162,7 @@ void FileEntryRow::setVisualState(bool selected, bool hovered, bool disabled) {
 
 void FileEntryRow::applyVisualState() {
   const Color bg = m_selected ? colorForRole(ColorRole::Primary)
-      : m_hovered             ? colorForRole(ColorRole::Hover)
+      : m_hovered             ? resolveColorSpec(hoverFillColorSpec())
                               : clearColor();
   const Color fg = m_selected ? colorForRole(ColorRole::OnPrimary)
       : m_hovered             ? colorForRole(ColorRole::OnHover)

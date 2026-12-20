@@ -1268,7 +1268,7 @@ void WorkspacesWidget::updateHoverOverlay() {
   for (auto& item : m_items) {
     if (&item == &hoveredItem) {
       if (item.indicator != nullptr) {
-        item.indicator->setFill(colorSpecFromRole(ColorRole::Hover));
+        item.indicator->setFill(hoverFillColorSpec());
       }
       if (item.text != nullptr) {
         item.text->setColor(colorSpecFromRole(isMinimal() ? ColorRole::Hover : ColorRole::OnHover));

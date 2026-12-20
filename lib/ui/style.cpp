@@ -7,6 +7,7 @@ namespace {
   Style::CornerShapePreset g_cornerShape = Style::CornerShapePreset::Standard;
   bool g_buttonBordersEnabled = true;
   bool g_inputBordersEnabled = true;
+  float g_hoverFillOpacity = 1.0F;
   bool g_popupBordersEnabled = true;
   bool g_rtl = false;
   bool g_popupShadowsEnabled = true;
@@ -109,6 +110,22 @@ namespace Style {
   }
 
   Signal<>& inputBordersChanged() {
+    static Signal<> signal;
+    return signal;
+  }
+
+  float hoverFillOpacity() noexcept { return g_hoverFillOpacity; }
+
+  void setHoverFillOpacity(float opacity) noexcept {
+    const float clamped = std::clamp(opacity, 0.0F, 1.0F);
+    if (g_hoverFillOpacity == clamped) {
+      return;
+    }
+    g_hoverFillOpacity = clamped;
+    hoverFillOpacityChanged().emit();
+  }
+
+  Signal<>& hoverFillOpacityChanged() {
     static Signal<> signal;
     return signal;
   }

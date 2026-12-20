@@ -452,7 +452,7 @@ namespace {
       if (m_selected) {
         m_row->setFill(colorSpecFromRole(ColorRole::Primary));
       } else if (m_hovered) {
-        m_row->setFill(colorSpecFromRole(ColorRole::Hover));
+        m_row->setFill(hoverFillColorSpec());
       } else {
         m_row->setFill(m_style.listItemBackground.value_or(clearColorSpec()));
       }
@@ -711,7 +711,7 @@ namespace {
       if (m_selected) {
         m_col->setFill(colorSpecFromRole(ColorRole::Primary));
       } else if (m_hovered) {
-        m_col->setFill(colorSpecFromRole(ColorRole::Hover));
+        m_col->setFill(hoverFillColorSpec());
       } else {
         m_col->setFill(m_style.listItemBackground.value_or(clearColorSpec()));
       }

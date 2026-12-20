@@ -158,6 +158,9 @@ std::optional<ColorRole> colorRoleFromToken(std::string_view token);
 std::optional<ColorRole> colorRoleFromPluginToken(std::string_view token);
 std::string_view colorRoleToken(ColorRole role) noexcept;
 ColorSpec colorSpecFromRole(ColorRole role, float alpha = 1.0F) noexcept;
+// Hover background fill. Keeps the Hover role intact and scales its alpha by
+// Style::hoverFillOpacity(), which follows the panel transparency mode.
+ColorSpec hoverFillColorSpec() noexcept;
 ColorSpec fixedColorSpec(const Color& color) noexcept;
 Color resolveColorSpec(const ColorSpec& color) noexcept;
 bool isLightPalette() noexcept;

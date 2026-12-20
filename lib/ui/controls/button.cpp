@@ -44,7 +44,7 @@ namespace {
           ),
           .hover =
               makeState(
-                  colorSpecFromRole(ColorRole::Hover), colorSpecFromRole(ColorRole::Primary),
+                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
                   colorSpecFromRole(ColorRole::OnHover)
               ),
           .pressed = makeState(
@@ -86,7 +86,7 @@ namespace {
           ),
           .hover =
               makeState(
-                  colorSpecFromRole(ColorRole::Hover), colorSpecFromRole(ColorRole::Primary),
+                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
                   colorSpecFromRole(ColorRole::OnHover)
               ),
           .pressed = makeState(
@@ -109,7 +109,7 @@ namespace {
           ),
           .hover =
               makeState(
-                  colorSpecFromRole(ColorRole::Hover), colorSpecFromRole(ColorRole::Primary),
+                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
                   colorSpecFromRole(ColorRole::OnHover)
               ),
           .pressed = makeState(
@@ -132,7 +132,7 @@ namespace {
           ),
           .hover =
               makeState(
-                  colorSpecFromRole(ColorRole::Hover), colorSpecFromRole(ColorRole::Primary),
+                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
                   colorSpecFromRole(ColorRole::OnHover)
               ),
           .pressed = makeState(
@@ -284,6 +284,7 @@ Button::Button() {
   });
   m_buttonBordersConn =
       Style::buttonBordersChanged().connect([this] { setBorder(m_targetBorder, effectiveBorderWidth()); });
+  m_hoverFillOpacityConn = Style::hoverFillOpacityChanged().connect([this] { applyVariant(); });
   m_designSystemConn = Style::designSystemChanged().connect([this] {
     if (m_shapeState.animId != 0 && animationManager() != nullptr) {
       animationManager()->cancel(m_shapeState.animId);
@@ -694,6 +695,9 @@ void Button::setSurfaceOpacity(float opacity) {
 
 void Button::applyVariant() {
   m_palette = m_customPalette.value_or(paletteForVariant(m_variant));
+  if (m_palette.hover.bg.role == ColorRole::Hover) {
+    m_palette.hover.bg = hoverFillColorSpec();
+  }
   if (m_surfaceOpacity < 1.0F) {
     m_palette.normal.bg.alpha *= m_surfaceOpacity;
     m_palette.disabled.bg.alpha *= m_surfaceOpacity;

@@ -583,7 +583,8 @@ void Application::initStyleThemeAndWayland() {
     motion.setEnabled(cfg.shell.animation.enabled);
   };
   auto applyStyleConfig = [this, lastCornerShape = std::optional<Style::CornerShapePreset>{},
-                           lastDensity = std::optional<Style::Density>{}] mutable {
+                           lastDensity = std::optional<Style::Density>{},
+                           lastHoverFillOpacity = std::optional<float>{}] mutable {
     auto& cfg = m_configService.config();
     Style::setDesignSystem(cfg.motion.expressive
         ? Style::DesignSystem::Expressive
@@ -598,6 +599,9 @@ void Application::initStyleThemeAndWayland() {
         : density == Style::Density::Compact                        ? 0.75F
                                                                     : 1.0F;
     Style::setDensityScale(densityScale);
+    const float hoverFillOpacity = panelHoverFillOpacityForTransparencyMode(cfg.shell.panel.transparencyMode);
+    const bool hoverFillChanged = lastHoverFillOpacity.has_value() && *lastHoverFillOpacity != hoverFillOpacity;
+    Style::setHoverFillOpacity(hoverFillOpacity);
     Style::setButtonBordersEnabled(m_configService.config().shell.buttonBorders);
     Style::setInputBordersEnabled(m_configService.config().shell.inputBorders);
     Style::setPopupBordersEnabled(m_configService.config().shell.popupBorders);
@@ -606,9 +610,14 @@ void Application::initStyleThemeAndWayland() {
     Style::setCloseButtonsEnabled(m_configService.config().shell.showCloseButtons);
     lastCornerShape = cornerShape;
     lastDensity = density;
-    if (cornerChanged || densityChanged) {
+    lastHoverFillOpacity = hoverFillOpacity;
+    if (cornerChanged || densityChanged || hoverFillChanged) {
       m_notificationToast.requestLayout();
       m_panelManager.requestLayout();
+    }
+    if (hoverFillChanged) {
+      m_bar.refresh();
+      m_panelManager.refresh();
     }
     if (densityChanged) {
       m_settingsWindow.onExternalOptionsChanged();

@@ -168,7 +168,7 @@ namespace {
       if (highlighted) {
         setFill(colorSpecFromRole(ColorRole::Primary));
       } else if (hovered) {
-        setFill(colorSpecFromRole(ColorRole::Hover));
+        setFill(hoverFillColorSpec());
       } else if (selected) {
         setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
       } else {

@@ -474,7 +474,7 @@ namespace calendar_view {
       area->setCursorShape(WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_POINTER);
       const auto setHovered = [chip, label, glyph, requestRedraw = options.requestRedraw](bool hovered) {
         if (hovered) {
-          chip->setFill(colorSpecFromRole(ColorRole::Hover));
+          chip->setFill(hoverFillColorSpec());
         } else {
           chip->clearFill();
         }
@@ -654,7 +654,7 @@ namespace calendar_view {
           const auto setHovered = [row, titleLabel, timeLabel, locationLabel, linkGlyph, eventAlpha,
                                    requestRedraw = options.requestRedraw](bool hovered) {
             if (hovered) {
-              row->setFill(colorSpecFromRole(ColorRole::Hover));
+              row->setFill(hoverFillColorSpec());
             } else {
               row->clearFill();
             }

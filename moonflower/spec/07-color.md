@@ -10,3 +10,4 @@
 | COL-R-06 | `[theme].design_system` is theme-level. When = expressive, settings GUI recommends `[theme].wallpaper_scheme = "moonflower"` (existing user value preserved if set). Palette generation unchanged — UX guidance only. |
 | COL-R-07 | Destructive icon actions use `Error` as background and `OnError` as glyph. |
 | COL-R-08 | Attached-popup dim overlays use `Shadow` on the host panel surface. |
+| COL-R-09 | Hover background fills use `ColorRole::Hover` with alpha from `[shell.panel].transparency_mode`: Solid 1.0, Soft 0.88, Glass 0.65. `OnHover` foreground stays opaque. |

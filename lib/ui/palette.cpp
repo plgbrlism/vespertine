@@ -143,6 +143,10 @@ ColorSpec colorSpecFromRole(ColorRole role, float alpha) noexcept {
   return ColorSpec{.role = role, .fixed = clearColor(), .alpha = alpha};
 }
 
+ColorSpec hoverFillColorSpec() noexcept {
+  return scaleAlpha(colorSpecFromRole(ColorRole::Hover), Style::hoverFillOpacity());
+}
+
 ColorSpec fixedColorSpec(const Color& color) noexcept {
   return ColorSpec{.role = std::nullopt, .fixed = color, .alpha = 1.0F};
 }

@@ -168,6 +168,12 @@ namespace Style {
   void setInputBordersEnabled(bool enabled);
   Signal<>& inputBordersChanged();
 
+  // Alpha applied to hover background fills. Defaults to opaque; panels map their
+  // transparency mode to this value so hover layers follow the panel glass effect.
+  float hoverFillOpacity() noexcept;
+  void setHoverFillOpacity(float opacity) noexcept;
+  Signal<>& hoverFillOpacityChanged();
+
   bool popupBordersEnabled() noexcept;
   void setPopupBordersEnabled(bool enabled);
 
