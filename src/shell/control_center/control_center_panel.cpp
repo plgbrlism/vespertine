@@ -121,8 +121,11 @@ void ControlCenterPanel::create() {
   });
 
   if (m_showSidebar) {
+    // Reserve the scrollbar lane outside the icon column so compact buttons stay square.
+    const float scrollbarLane = (Style::scrollbarWidth + Style::scrollbarGap) * scale;
     const std::optional<float> sidebarScrollWidth =
-        m_compact ? std::optional<float>{panel_button_style::kIconButtonSize * scale} : std::nullopt;
+        m_compact ? std::optional<float>{panel_button_style::kIconButtonSize * scale + scrollbarLane}
+                  : std::nullopt;
 
     auto sidebar = ui::column({
         .out = &m_sidebar,
@@ -154,6 +157,7 @@ void ControlCenterPanel::create() {
         .configure = [](ScrollView& scrollView) {
           scrollView.clearFill();
           scrollView.clearBorder();
+          scrollView.setReserveScrollbarGutter(true);
           scrollView.setClipChildren(true);
           if (scrollView.content() != nullptr) {
             scrollView.content()->setClipChildren(true);
@@ -902,7 +906,7 @@ void ControlCenterPanel::layoutFullSidebarWidth(Renderer& renderer) {
 
   const float minWidth = Style::controlHeightSm * scale;
   const float contentWidth = std::max(minWidth, std::ceil(maxTabWidth));
-  const float targetWidth = contentWidth;
+  const float targetWidth = contentWidth + m_sidebarScrollView->scrollbarGutter();
 
   if (std::abs(m_sidebarScrollView->width() - targetWidth) > 0.5F) {
     m_sidebarScrollView->setSize(targetWidth, m_sidebarScrollView->height());
