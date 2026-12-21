@@ -387,7 +387,7 @@ void RenderContext::renderNode(
         shadowColor.a *= effectiveOpacity;
         const Mat3 shadowTransform = worldTransform * Mat3::translation(text->shadowOffsetX(), text->shadowOffsetY());
         m_textRenderer.draw(
-            renderScale, sw, sh, 0.0F, 0.0F, text->text(), text->fontSize() * m_frameTextScale, shadowColor,
+            renderScale, sw, sh, 0.0F, 0.0F, text->text(), text->fontSize(), shadowColor,
             shadowTransform, font, text->maxWidth(), text->maxLines(), text->textAlign(), text->ellipsize(),
             text->useMarkup()
         );
@@ -395,7 +395,7 @@ void RenderContext::renderNode(
       auto color = text->color();
       color.a *= effectiveOpacity;
       m_textRenderer.draw(
-          renderScale, sw, sh, 0.0F, 0.0F, text->text(), text->fontSize() * m_frameTextScale, color, worldTransform,
+          renderScale, sw, sh, 0.0F, 0.0F, text->text(), text->fontSize(), color, worldTransform,
           font, text->maxWidth(), text->maxLines(), text->textAlign(), text->ellipsize(), text->useMarkup()
       );
     }
