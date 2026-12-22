@@ -389,6 +389,39 @@ Follow-up fixes for `-Werror` and fork APIs:
 
 Verification: `just build debug` pass. `just test debug` 225 pass / 0 fail. `just role-alpha-check` pass at 41.
 
+## Sync 2026-12-22 batch 1
+
+Upstream `b6a727bcd`. 34 commits triaged: 33 ADAPT, 1 CLEAN.
+
+| Result | Count |
+|---|---:|
+| Applied in batch 1 | 12 |
+| Deferred | 2 |
+| Remaining batches | 20 |
+
+Applied: `179e892c4`, `a20b4c797`, `2ceac56dd`, `991d07a53`, `5f21f1c7e`, `aa6407d86`, `1de664eb0`, `f3b001886`, `558209818`, `e344d7085`, `1e839fb88`, `98966b3fb`.
+
+Deferred:
+
+| SHA | Subject | Reason |
+|---|---|---|
+| `71d8fa4c0` | fix(capture): ignore repeated screenshot requests | 3 capture-service conflicts, fork capture path |
+| `7c6dd914d` | perf(capture): request screenshots from all monitors concurrently | 10 capture-service conflicts |
+
+Conflict notes:
+
+| SHA | File | Resolution |
+|---|---|---|
+| `f3b001886` | `src/dbus/tray/tray_service.h` | Kept 2-arg `MenuToggleCallback`. Merged caller passes `contentScale`. |
+| `98966b3fb` | `tests/caldav_client_test.cpp` | Mapped upstream `TEST_CHECK` to fork `expect` and kept `ok` return. |
+
+Index amendments:
+
+| Path | Section | Reason |
+|---|---|---|
+| `src/capture/screenshot_service.cpp` | Services | Capture conflict review |
+| `src/dbus/tray/` | Services | Tray callback conflict |
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |

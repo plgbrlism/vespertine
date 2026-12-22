@@ -129,9 +129,11 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 
 - `lib/i18n/` — i18n service and catalog loading
 - `src/dbus/mpris/` — MPRIS art and image transport
+- `src/dbus/tray/` — system tray service
 - `src/notification/` — notification history and image handling
 - `src/system/` — icon resolver and system services
 - `src/net/http_client.cpp` — HTTP client request path
+- `src/capture/screenshot_service.cpp` — screenshot request and capture dispatch
 - `<verify>` — idle, PipeWire, clipboard, brightness, weather paths not stated
 - Invariants: none
 - Work items: none
