@@ -422,6 +422,17 @@ Index amendments:
 | `src/capture/screenshot_service.cpp` | Services | Capture conflict review |
 | `src/dbus/tray/` | Services | Tray callback conflict |
 
+## Sync 2026-12-22 step 1
+
+Applied: `3f0ad9ada`, `d62939930`, `41301948b`, `b6a727bcd`.
+
+| SHA | Note |
+|---|---|
+| `41301948b` | Doc conflict. Kept the fork Nix note. Added the upstream readines text. Rebranded to Vespertine. |
+| `120e7b3de` | Deferred. Rewrites the location HTTP path. The fork keeps the cached-download path and the per-user cache dir. |
+
+Verification: `just build debug` pass. `just test debug` 229 pass / 0 fail.
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |
