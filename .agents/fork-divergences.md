@@ -452,6 +452,19 @@ Test adaptations:
 
 Verification: `just build debug` pass. Button shape, layout, row group, style, design system, output scale, and cairo text tests pass.
 
+## Sync 2026-12-22 step 3
+
+Applied: `08398deff`, `da4c47081`, `1087960d6`, `89d70af60`.
+
+| SHA | Note |
+|---|---|
+| `08398deff` | Test include conflict. Kept both includes. |
+| `89d70af60` | Used `config.theme`, not upstream `m_config.activeTheme()`. Rebranded the test namespace to `vespertine::theme`. |
+| `ae3b4aec4` | Deferred. Upstream drops the scale argument and adds an activation token. The fork keeps the scale-aware tray callback. |
+| `1087960d6` | Adapted upstream test env names to the `VESPERTINE_` prefix. |
+
+Verification: `just build debug` pass. `just test debug` 231 pass / 0 fail.
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |
