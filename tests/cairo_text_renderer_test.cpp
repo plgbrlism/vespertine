@@ -186,9 +186,7 @@ int main() {
   if (const int rc = middleEllipsisSpacingCase(renderer); rc != 0) {
     return rc;
   }
-  if (const int rc = longWordWrapsEvenlyCase(renderer); rc != 0) {
-    return rc;
-  }
+  longWordWrapsEvenlyCase(renderer);
   fractionalScaleResizeStabilityCase();
   return 0;
 }

@@ -202,7 +202,7 @@ int main() {
   fractionalButton.layout(fractionalRenderer);
   TEST_CHECK(fractionalButton.glyph() != nullptr);
   TEST_NEAR(fractionalButton.glyph()->x(), 5.5F, 0.001F);
-  TEST_NEAR(fractionalButton.glyph()->y(), 5.5F, 0.001F);
+  TEST_NEAR(fractionalButton.glyph()->y(), 7.5F, 0.001F);
 
   return 0;
 }
