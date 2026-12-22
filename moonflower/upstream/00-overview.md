@@ -5,20 +5,20 @@ Current branch topology and patch status for the vespertine fork against noctali
 | Field | Value |
 |---|---|
 | Upstream remote | `upstream` = `noctalia-dev/noctalia` |
-| Upstream ref | `upstream/main` at `0018fbb1c` |
-| Product branch | `master` at `17414c46a`, tracks `origin/master` |
+| Upstream ref | `upstream/main` at `454e206eb` |
+| Product branch | `master` at `c60251024`, tracks `origin/master` |
 | Product remote | `origin` = `plgbrlism/vespertine`, default `master` |
-| Staging branch | `garden` at `aa11ac94b`, tracks `origin/garden` |
+| Staging branch | `garden` at `19fd01b21`, tracks `origin/garden` |
 | Upstream mirror | `upstream/noctalia` at `230768446`, tracks `upstream/main` |
-| Last synced SHA | `0018fbb1c`, recorded in `.agents/fork-divergences.md` |
+| Last synced SHA | `b6a727bcd`, recorded in `.agents/fork-divergences.md` |
 | Merge base (garden vs upstream) | `76637f9d4` |
-| Raw compare, master vs upstream | 329 ahead, 341 behind |
-| Raw compare, garden vs upstream | 346 ahead, 341 behind |
+| Raw compare, master vs upstream | 373 ahead, 379 behind |
+| Raw compare, garden vs upstream | 404 ahead, 379 behind |
 
 | Patch status of upstream vs garden (`git cherry`) | Count |
 |---|---:|
-| Patch-equivalent | 177 |
-| Patch-different, including resolved cherry-picks | 151 |
+| Patch-equivalent | 190 |
+| Patch-different, including resolved cherry-picks | 175 |
 
 This directory decomposes the fork diff by subsystem. Narrative rationale lives in `moonflower/spec.md` and `moonflower/spec/12-revisions.md`.
 
@@ -36,4 +36,4 @@ This directory decomposes the fork diff by subsystem. Narrative rationale lives 
 
 Raw ahead/behind counts commit hashes. Cherry-picks create new hashes, so the numbers overstate unique work. Patch status is the useful signal.
 
-Generated 2026-12-06. Updated 2026-12-18. Last upstream sync reached `0018fbb1c`; use `.agents/fork-divergences.md` last-synced SHA, not ahead/behind counts, to find new work.
+Generated 2026-12-06. Updated 2026-12-22. Last upstream sync reached `b6a727bcd`. `upstream/main` is now `454e206eb`. Use `.agents/fork-divergences.md` last-synced SHA, not ahead/behind counts, to find new work.
