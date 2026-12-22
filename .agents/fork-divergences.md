@@ -10,10 +10,10 @@ Source of truth for intentional Moonflower divergences. Read before resolving an
 | Product branch | `master`, tracks `origin/master` |
 | Upstream ref | `upstream/main` |
 | Upstream remote | `noctalia-dev/noctalia` |
-| Last synced SHA | `0018fbb1c` (2026-12-18) |
-| Previous synced SHA | `e5c771ee5` (2026-12-13) |
+| Last synced SHA | `b6a727bcd` (2026-12-22) |
+| Previous synced SHA | `0018fbb1c` (2026-12-18) |
 | Merge base | `76637f9d4` |
-| Last reviewed | 2026-12-18 |
+| Last reviewed | 2026-12-22 |
 | Method | `git cherry-pick -x` + ledger SHA; merge-base stays stale by design |
 
 Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behind counts, to find new work.
@@ -63,6 +63,12 @@ Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behi
 | `b836a9920` | fix(render): keep queued frames cancellable | `lib/render/animation/animation_manager.cpp` | spring tick core |
 | `94a91443a` | fix(render): keep images synced with texture reloads | `lib/render/core/async_texture_cache.*`, `lib/ui/controls/image.cpp` | 11 conflicts |
 | `eb5fdb2fb` | chore(toolkit): describe behavior without naming consumers | `lib/ui/palette.h`, `lib/ui/style.h`, `lib/wayland/*` | 6 conflicts, INV-06 |
+| `120e7b3de` | fix(location): re-resolve auto_locate on network/VPN change | `src/system/location_service.cpp` | rewrites the HTTP path; fork keeps cached downloads and the per-user cache dir |
+| `ae3b4aec4` | fix(tray): provide xdg activation token before Activate and menu clicks | `src/dbus/tray/*`, `src/shell/tray/*`, `src/app/application_services.cpp` | upstream drops the scale argument; fork keeps the scale-aware callback |
+| `71d8fa4c0` | fix(capture): ignore repeated screenshot requests | `src/capture/screenshot_service.cpp` | capture service redesign |
+| `7c6dd914d` | perf(capture): request screenshots from all monitors concurrently | `src/capture/screenshot_service.*` | 10 conflicts, capture redesign |
+| `464523485` | fix(screenshot): encode and save screenshots off the main loop | `src/capture/screenshot_service.h` | depends on the color-picker capture work |
+| `b680c086b` | feat(capture): integrate native Umbriel screenshots and region selection | `src/capture/screenshot_service.*` | 5 conflicts, capture redesign |
 
 ## Triage 2026-12-06
 
@@ -465,6 +471,17 @@ Applied: `08398deff`, `da4c47081`, `1087960d6`, `89d70af60`.
 
 Verification: `just build debug` pass. `just test debug` 231 pass / 0 fail.
 
+## Sync 2026-12-22 step 4
+
+Applied: `a444dfe2f`. Skipped: `419882e4a`.
+
+| SHA | Decision | Reason |
+|---|---|---|
+| `a444dfe2f` | ADAPTED | Removed fzy from the build and the docs. Kept Material Color Utilities. Restored `ARCHITECTURE.md` unchanged. |
+| `419882e4a` | SKIP | Replaces the vendored Material Color Utilities. Moonflower palette generation depends on it. This needs a separate design project. |
+
+Remaining from this upstream tip: `120e7b3de`, `ae3b4aec4`, and the capture cluster `71d8fa4c0`, `7c6dd914d`, `464523485`, `b680c086b`.
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |
@@ -474,6 +491,7 @@ Verification: `just build debug` pass. `just test debug` 231 pass / 0 fail.
 | 2026-12-06 | `b27a87ee4` | sync complete | 4 duplicates, 1 skip, 61 cherry-picks; last-synced SHA advanced |
 | 2026-12-13 | `e5c771ee5` | sync complete | 43 commits: 38 picks, 5 skips; 224 tests pass; role-alpha 41 |
 | 2026-12-18 | `0018fbb1c` | sync complete with 5 deferred | 36 commits: 31 picks, 5 needs-customize; 225 tests pass; role-alpha 41 |
+| 2026-12-22 | `b6a727bcd` | partial sync | 6 needs-customize, 1 skip (`419882e4a`); 231 tests pass; role-alpha 41 |
 
 ## Triage 2026-12-18
 

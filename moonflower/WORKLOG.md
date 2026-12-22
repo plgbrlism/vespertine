@@ -171,3 +171,8 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [UI-FIX] header surfaces inherit card_borders; enable global scrollbars on control-center sidebar and launcher categories; hide empty launcher category row unless categories shown; add index entries for panel_header_style.h and launcher_panel.h pass
 [UI-FIX] control-center sidebar reserves scrollbar lane so compact icon buttons stay square; full sidebar width includes gutter pass
 [UI-FIX] shell.panel.blur gates compositor backdrop blur for soft/glass panels; Panels Effects toggle visible only for translucent modes and disabled without background effect support pass
+[SYNC-2026-12] moonflower/vespertine-v5-index.md add screenshot_service and dbus/tray entries pass
+[SYNC-2026-12] garden cherry-pick upstream b6a727bcd batches; 6 deferred, 1 skip pass
+[SYNC-2026-12] a444dfe2f remove fzy, keep Material Color Utilities, restore ARCHITECTURE.md pass
+[SYNC-2026-12] .agents/fork-divergences.md record b6a727bcd sync and needs-customize queue pass
+[SYNC-2026-12] just build debug pass; just test debug 231 pass; role-alpha 41 pass
