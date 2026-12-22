@@ -433,6 +433,25 @@ Applied: `3f0ad9ada`, `d62939930`, `41301948b`, `b6a727bcd`.
 
 Verification: `just build debug` pass. `just test debug` 229 pass / 0 fail.
 
+## Sync 2026-12-22 step 2
+
+Applied: `83dee930e`, `0f8cb731f`, `f112674cd`.
+
+| SHA | Note |
+|---|---|
+| `83dee930e` | Test conflict. Kept fork early-return style. `longWordWrapsEvenlyCase` returns void. |
+| `0f8cb731f` | Include conflict in `bar.cpp`. Kept both includes. |
+| `f112674cd` | `ARCHITECTURE.md` conflict. Kept the fork file unchanged per hard rule. |
+
+Test adaptations:
+
+| File | Change |
+|---|---|
+| `tests/button_layout_test.cpp` | Glyph y 5.5 to 7.5. The glyph centers on measured line height. The position stays fractional. |
+| `tests/cairo_text_renderer_test.cpp` | Call the void upstream case in fork style. |
+
+Verification: `just build debug` pass. Button shape, layout, row group, style, design system, output scale, and cairo text tests pass.
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |
