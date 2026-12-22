@@ -77,8 +77,8 @@ int main() {
   peripheralHooks.reset(batteryState(BatteryState::Discharging, 95.0, true, false));
   events = peripheralHooks.update(batteryState(BatteryState::FullyCharged, 100.0, true, false));
   expectSingleHook(events, HookKind::BatteryPercentageChanged);
-  TEST_CHECK(envValue(events[0], "NOCTALIA_BATTERY_STATE") == "fully_charged");
-  TEST_CHECK(envValue(events[0], "NOCTALIA_BATTERY_PERCENT") == "100");
+  TEST_CHECK(envValue(events[0], "VESPERTINE_BATTERY_STATE") == "fully_charged");
+  TEST_CHECK(envValue(events[0], "VESPERTINE_BATTERY_PERCENT") == "100");
 
   events = peripheralHooks.update(batteryState(BatteryState::Charging, 100.0, true, false));
   expectSingleHook(events, HookKind::BatteryCharging);

@@ -123,7 +123,7 @@ namespace {
   void testCommunityTemplateCachedLater(const std::filesystem::path& root) {
     const auto output = root / "community.out";
     writeFile(
-        root / "config" / "noctalia" / "config.toml",
+        root / "config" / "vespertine" / "config.toml",
         "[theme.templates]\n"
         "enable_builtin_templates = false\n"
         "enable_community_templates = true\n"
@@ -150,7 +150,7 @@ namespace {
             + output.string()
             + "\"\n"
     );
-    writeFile(dir / ".noctalia-cache.json", R"({"files": {"input.tmpl": "1", "template.toml": "2"}, "version": 1})");
+    writeFile(dir / ".vespertine-cache.json", R"({"files": {"input.tmpl": "1", "template.toml": "2"}, "version": 1})");
 
     service.apply(paletteWith(0x888888), "dark", /*force=*/false, /*paletteChanged=*/false);
     waitFor([&] { return applications == 2; });
