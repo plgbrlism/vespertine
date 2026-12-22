@@ -63,12 +63,8 @@ Cherry-picks do not move the merge base. Use the last-synced SHA, not ahead/behi
 | `b836a9920` | fix(render): keep queued frames cancellable | `lib/render/animation/animation_manager.cpp` | spring tick core |
 | `94a91443a` | fix(render): keep images synced with texture reloads | `lib/render/core/async_texture_cache.*`, `lib/ui/controls/image.cpp` | 11 conflicts |
 | `eb5fdb2fb` | chore(toolkit): describe behavior without naming consumers | `lib/ui/palette.h`, `lib/ui/style.h`, `lib/wayland/*` | 6 conflicts, INV-06 |
-| `120e7b3de` | fix(location): re-resolve auto_locate on network/VPN change | `src/system/location_service.cpp` | rewrites the HTTP path; fork keeps cached downloads and the per-user cache dir |
-| `ae3b4aec4` | fix(tray): provide xdg activation token before Activate and menu clicks | `src/dbus/tray/*`, `src/shell/tray/*`, `src/app/application_services.cpp` | upstream drops the scale argument; fork keeps the scale-aware callback |
-| `71d8fa4c0` | fix(capture): ignore repeated screenshot requests | `src/capture/screenshot_service.cpp` | capture service redesign |
 | `7c6dd914d` | perf(capture): request screenshots from all monitors concurrently | `src/capture/screenshot_service.*` | 10 conflicts, capture redesign |
-| `464523485` | fix(screenshot): encode and save screenshots off the main loop | `src/capture/screenshot_service.h` | depends on the color-picker capture work |
-| `b680c086b` | feat(capture): integrate native Umbriel screenshots and region selection | `src/capture/screenshot_service.*` | 5 conflicts, capture redesign |
+| `b680c086b` | feat(capture): integrate native Umbriel screenshots and region selection | `src/capture/screenshot_service.*` | 5 conflicts, `CaptureBatch` replaces the fork batch model |
 
 ## Triage 2026-12-06
 
@@ -482,6 +478,17 @@ Applied: `a444dfe2f`. Skipped: `419882e4a`.
 
 Remaining from this upstream tip: `120e7b3de`, `ae3b4aec4`, and the capture cluster `71d8fa4c0`, `7c6dd914d`, `464523485`, `b680c086b`.
 
+## Sync 2026-12-22 final batch
+
+| SHA | Decision | Note |
+|---|---|---|
+| `120e7b3de` | ADAPTED | Kept the fork cached-download path and per-user cache dir. Ported route detection, debounce, and re-resolve. |
+| `ae3b4aec4` | ADAPTED | Kept the scale-aware tray callback. Ported the activation token provider. |
+| `464523485` | ADAPTED | Ported worker save. Dropped color-picker declarations absent from the fork. |
+| `71d8fa4c0` | SKIP | The non-color-picker part only removes fork cancellation checks. |
+| `7c6dd914d` | DEFERRED | 10 capture state-machine conflicts. Needs one capture design. |
+| `b680c086b` | DEFERRED | Replaces the fork batch model with `CaptureBatch`. 5 conflicts. Needs the same design. |
+
 ## Sync history
 
 | Date | Upstream SHA | Result | Notes |
@@ -491,7 +498,7 @@ Remaining from this upstream tip: `120e7b3de`, `ae3b4aec4`, and the capture clus
 | 2026-12-06 | `b27a87ee4` | sync complete | 4 duplicates, 1 skip, 61 cherry-picks; last-synced SHA advanced |
 | 2026-12-13 | `e5c771ee5` | sync complete | 43 commits: 38 picks, 5 skips; 224 tests pass; role-alpha 41 |
 | 2026-12-18 | `0018fbb1c` | sync complete with 5 deferred | 36 commits: 31 picks, 5 needs-customize; 225 tests pass; role-alpha 41 |
-| 2026-12-22 | `b6a727bcd` | partial sync | 6 needs-customize, 1 skip (`419882e4a`); 231 tests pass; role-alpha 41 |
+| 2026-12-22 | `b6a727bcd` | partial sync | 2 needs-customize, 2 skip (`419882e4a`, `71d8fa4c0`); 233 tests pass; role-alpha 41 |
 
 ## Triage 2026-12-18
 

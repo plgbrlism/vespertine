@@ -176,3 +176,9 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] a444dfe2f remove fzy, keep Material Color Utilities, restore ARCHITECTURE.md pass
 [SYNC-2026-12] .agents/fork-divergences.md record b6a727bcd sync and needs-customize queue pass
 [SYNC-2026-12] just build debug pass; just test debug 231 pass; role-alpha 41 pass
+[SYNC-2026-12] 120e7b3de adapt location route refresh onto fork cache path pass
+[SYNC-2026-12] ae3b4aec4 adapt tray activation token onto scale-aware callback pass
+[SYNC-2026-12] 464523485 adapt screenshot worker save; drop color-picker hunks pass
+[SYNC-2026-12] 71d8fa4c0 skip; 7c6dd914d, b680c086b deferred for capture design pass
+[SYNC-2026-12] .agents/fork-divergences.md record final batch decisions pass
+[SYNC-2026-12] meson compile -j2 pass; full test suite 233 pass; role-alpha 41 pass
