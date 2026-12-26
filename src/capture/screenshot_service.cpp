@@ -1019,13 +1019,6 @@ void ScreenshotService::finishNativeCapture(
     notifyError("Screenshot failed");
     return;
   }
-  if (kind == UmbrielScreenshots::Kind::PickColor) {
-    deliverPickedColor(
-        {static_cast<std::uint8_t>(frame.rgb >> 16), static_cast<std::uint8_t>(frame.rgb >> 8),
-         static_cast<std::uint8_t>(frame.rgb)}
-    );
-    return;
-  }
   applyConfirmAction(*options, frame.action);
   if (!options->annotate && !hasAnyOutput(*options)) {
     notifyError("No screenshot output enabled");
