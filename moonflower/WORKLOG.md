@@ -187,3 +187,5 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [CATCHUP] apply 42d39b416 render scale lock; keep fork font-size text scale pass
 [CATCHUP] apply capture cluster 71d8fa4c0..454e206eb; drop color-picker hunks absent from fork pass
 [CATCHUP] reject f571fccfa settings UX change; mark eb26a8620 obsolete pass
+[CI-FIX] apply clang-format 23 across src, lib, tests; format-code-check pass
+[CI-FIX] resolve clang-tidy 23 diagnostics in 15 files; targeted lint, build, 233 tests pass
