@@ -1,8 +1,4 @@
-<<<<<<<< HEAD:moonflower/vespertine-v5-index.md
 # Vespertine v5 index
-========
-# Noctalia v5 index
->>>>>>>> garden:moonflower/noctalia-v5-index.md
 
 This file maps each subsystem to its files. It replaces `ARCHITECTURE.md` for agent reads.
 
@@ -32,6 +28,8 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 ## RenderCore
 
 - `lib/render` — generic render library (rect, text, image, glyph, spinner, blur)
+- `lib/render/render_context.cpp` — render context and logical-to-buffer scale
+- `lib/render/render_target.cpp`, `lib/render/render_target.h` — render target and buffer scale
 - `lib/render/animation/` — AnimationManager, MotionService, spring integration
 - `render/core/` — RenderContext types, backend, texture, style headers
 - Invariants: INV-01, SHP-EXT-001, SHP-SCALE-001
@@ -41,10 +39,16 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 
 - `lib/meson.build` — library source list and test registration
 - `meson.build` — root targets, test suite, and version
+
+## Tests
+
+- `tests/cairo_text_renderer_test.cpp` — Cairo text renderer regression tests
+- `tools/role-alpha-baseline.txt` — palette role alpha baseline
 ---
 ## Controls
 
 - `lib/ui/controls/` — Button, Label, Switch, Chip, and other primitive controls
+- `lib/ui/controls/segmented.cpp`, `lib/ui/controls/segmented.h` — segmented control and grouped RTL corners
 - `src/shell/controls/` — shell-owned controls: MarkdownView, SearchPicker, ColorPicker
 - `src/shell/settings/widget_add_popup.*` — bar widget picker modal
 - Invariants: INV-02, PHASE-002, LIB-001
@@ -65,6 +69,10 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 - `src/shell/launcher/launcher_panel.h` — launcher panel state and category row pointers
 - `src/shell/osd/osd_overlay.cpp` — OSD overlay and surface styling
 - `src/shell/settings/` — settings window, registry, content, and sheet modals
+- `src/shell/settings/settings_content.cpp` — built-in settings content
+- `src/shell/settings/template_store_content.cpp`, `src/shell/settings/template_store_content.h` — community template store content
+- `src/shell/settings/template_store_tile.cpp`, `src/shell/settings/template_store_tile.h` — fork template store tile
+- `src/shell/settings/template_tile.cpp`, `src/shell/settings/template_tile.h` — shared template tile
 - `src/shell/switcher/window_switcher.cpp` — window switcher panel and grid layout
 - `src/shell/panel/panel_manager.cpp` — panel reveal variants, attached and detached chrome
 - `src/shell/panel/panel_header_style.h` — shared header surface styling and card border toggle
@@ -111,6 +119,7 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 ## Wayland and compositor
 
 - `lib/wayland` — protocol transport, plain xdg-toplevel globals
+- `lib/wayland/surface.cpp`, `lib/wayland/surface.h` — Wayland surface scale and buffer state
 - `src/shell/wayland/` — shell-only compositor extensions and layer shell
 - `src/shell/backdrop/` — backdrop surface render and buffer-swap path
 - `src/shell/wallpaper/` — wallpaper layer and per-output instances
@@ -133,7 +142,11 @@ It comes from `ARCHITECTURE.md` at commit ed7a4f167. Regenerate it only with the
 - `src/notification/` — notification history and image handling
 - `src/system/` — icon resolver and system services
 - `src/net/http_client.cpp` — HTTP client request path
-- `src/capture/screenshot_service.cpp` — screenshot request and capture dispatch
+- `src/capture/screenshot_service.cpp`, `src/capture/screenshot_service.h` — screenshot request and capture dispatch
+- `src/capture/screenshot_image.cpp`, `src/capture/screenshot_image.h` — captured image data
+- `src/capture/umbriel_screenshots.cpp`, `src/capture/umbriel_screenshots.h` — native Umbriel capture
+- `src/capture/screenshot_region_overlay.cpp`, `src/capture/screenshot_region_overlay.h` — region selection overlay
+- `protocols/umbriel-screen-capture-v1.xml` — Umbriel screen capture protocol
 - `<verify>` — idle, PipeWire, clipboard, brightness, weather paths not stated
 - Invariants: none
 - Work items: none
