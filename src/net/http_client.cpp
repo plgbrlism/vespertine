@@ -80,7 +80,6 @@ namespace {
   }
 
   constexpr std::size_t kMaxResponseBytes = 64 * 1024 * 1024;
-  constexpr std::size_t kMaxHeaderBytes = 256 * 1024;
 
   std::size_t captureResponse(char* ptr, std::size_t size, std::size_t nmemb, void* userdata) {
     const std::size_t bytes = size * nmemb;

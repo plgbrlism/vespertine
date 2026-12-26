@@ -18,8 +18,6 @@
 namespace {
   constexpr Logger kLog("notification");
   constexpr auto kImplicitDuplicateWindow = std::chrono::seconds(1);
-  // Bounds memory and the per-Notify duplicate scan against senders that flood never-expiring notifications.
-  constexpr std::size_t kMaxLiveNotifications = 100;
   // Toasts draw image-data at most 45 logical px and history rows at 36, so 256 covers combined scales up to ~5.
   constexpr int kMaxLiveImageSide = 256;
   constexpr std::string_view urgencyStr(Urgency u) noexcept {

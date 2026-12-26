@@ -1153,23 +1153,23 @@ namespace vespertine::config {
         toml::table& root, std::string_view fromSection, std::string_view fromKey, std::string_view toSection,
         std::string_view toKey, OnChanged&& onChanged
     ) {
-      auto* source = root[std::string(fromSection)].as_table();
-      if (source == nullptr || !source->contains(std::string(fromKey))) {
+      auto* source = root[fromSection].as_table();
+      if (source == nullptr || !source->contains(fromKey)) {
         return;
       }
 
       const std::string oldPath = std::string(fromSection) + "." + std::string(fromKey);
       toml::table target;
-      if (auto* existing = root[std::string(toSection)].as_table()) {
+      if (auto* existing = root[toSection].as_table()) {
         target = *existing;
       }
-      if (!target.contains(std::string(toKey))) {
-        target.insert_or_assign(std::string(toKey), (*source)[std::string(fromKey)]);
+      if (!target.contains(toKey)) {
+        target.insert_or_assign(toKey, (*source)[fromKey]);
       }
-      source->erase(std::string(fromKey));
-      root.insert_or_assign(std::string(toSection), std::move(target));
+      source->erase(fromKey);
+      root.insert_or_assign(toSection, std::move(target));
       if (source->empty()) {
-        root.erase(std::string(fromSection));
+        root.erase(fromSection);
       }
       onChanged(oldPath);
     }
@@ -1183,7 +1183,7 @@ namespace vespertine::config {
 
       if (auto* motion = root["motion"].as_table()) {
         for (const std::string_view key : {"scheme", "reduce", "spatial", "effects"}) {
-          if (motion->erase(std::string(key)) > 0) {
+          if (motion->erase(key) > 0) {
             onChanged("motion." + std::string(key));
           }
         }

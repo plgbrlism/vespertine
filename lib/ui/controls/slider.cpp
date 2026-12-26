@@ -402,7 +402,7 @@ void Slider::updateGeometry() {
   const float maxCenter = trackX + trackW - thumbWidth * 0.5F;
 
   const double norm1 = std::clamp((m_value - m_min) / (m_max - m_min), 0.0, 1.0);
-  const float t1 = static_cast<float>(norm1);
+  const auto t1 = static_cast<float>(norm1);
   const float t1Vis = Style::rtl() ? 1.0F - t1 : t1;
   const float center1 = std::clamp(trackX + t1Vis * trackW, minCenter, maxCenter);
   const float thumbX1 = center1 - thumbWidth * 0.5F;
@@ -453,7 +453,7 @@ void Slider::updateGeometry() {
     m_dotLeft->setVisible(false);
   } else {
     const double norm2 = std::clamp((m_value2 - m_min) / (m_max - m_min), 0.0, 1.0);
-    const float t2 = static_cast<float>(norm2);
+    const auto t2 = static_cast<float>(norm2);
     const float t2Vis = Style::rtl() ? 1.0F - t2 : t2;
     const float center2Raw = std::clamp(trackX + t2Vis * trackW, minCenter, maxCenter);
 

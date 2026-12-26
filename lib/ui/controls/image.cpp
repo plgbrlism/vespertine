@@ -226,8 +226,8 @@ int Image::textureTargetSize(
   float side = std::max(frameWidth, frameHeight);
   if (m_fit != ImageFit::Stretch && path == m_sourcePath && m_texture.sourceWidth > 0 && m_texture.sourceHeight > 0) {
     // Once the source aspect is known, bound the long edge so the fitted texture matches the frame exactly.
-    float sourceWidth = static_cast<float>(m_texture.sourceWidth);
-    float sourceHeight = static_cast<float>(m_texture.sourceHeight);
+    auto sourceWidth = static_cast<float>(m_texture.sourceWidth);
+    auto sourceHeight = static_cast<float>(m_texture.sourceHeight);
     if (centerSquareCrop) {
       sourceWidth = sourceHeight = std::min(sourceWidth, sourceHeight);
     }

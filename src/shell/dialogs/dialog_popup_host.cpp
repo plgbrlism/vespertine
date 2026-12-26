@@ -284,8 +284,8 @@ void DialogPopupHost::buildDimScene(std::uint32_t width, std::uint32_t height) {
     return;
   }
 
-  const float w = static_cast<float>(width);
-  const float h = static_cast<float>(height);
+  const auto w = static_cast<float>(width);
+  const auto h = static_cast<float>(height);
   const float alpha = Style::popupBordersEnabled() ? 0.38F : 0.55F;
   m_dimRoot = ui::node({});
   m_dimRoot->setSize(w, h);

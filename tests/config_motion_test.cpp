@@ -11,7 +11,7 @@
 
 namespace {
 
-  using Diagnostics = vespertine::config::schema::Diagnostics;
+  using vespertine::config::schema::Diagnostics;
 
   constexpr std::string_view kParent = "motion";
 

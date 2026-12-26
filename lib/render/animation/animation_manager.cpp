@@ -2,6 +2,7 @@
 
 #include "render/animation/motion_service.h"
 
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 
@@ -283,9 +284,7 @@ bool AnimationManager::retargetSpringSpec(Id id, SpringSpec spec) {
 void AnimationManager::tickSprings(float dt) {
   constexpr float kZetaEps = 1e-4F;
 
-  if (dt > 0.032F) {
-    dt = 0.032F;
-  }
+  dt = std::min(dt, 0.032F);
 
   m_frameRequested = false;
 
@@ -369,13 +368,7 @@ void AnimationManager::tickSprings(float dt) {
 }
 
 bool AnimationManager::hasActiveSprings() const {
-  for (const auto& [id, state] : m_springs) {
-    (void)id;
-    if (!state.finished) {
-      return true;
-    }
-  }
-  return false;
+  return std::ranges::any_of(m_springs, [](const auto& entry) { return !entry.second.finished; });
 }
 
 std::optional<float> AnimationManager::springValue(Id id) const {

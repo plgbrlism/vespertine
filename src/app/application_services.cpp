@@ -579,7 +579,7 @@ void Application::initStyleThemeAndWayland() {
 
   auto applyMotionConfig = [this] {
     auto& motion = MotionService::instance();
-    auto& cfg = m_configService.config();
+    const auto& cfg = m_configService.config();
     motion.setSpeed(cfg.shell.animation.speed);
     motion.setPressMorphSpeed(
         cfg.motion.morphSpeed == MorphSpeed::Slow       ? 0.7F
@@ -591,7 +591,7 @@ void Application::initStyleThemeAndWayland() {
   auto applyStyleConfig = [this, lastCornerShape = std::optional<Style::CornerShapePreset>{},
                            lastDensity = std::optional<Style::Density>{},
                            lastSurfaceOpacities = std::optional<Style::SurfaceOpacities>{}] mutable {
-    auto& cfg = m_configService.config();
+    const auto& cfg = m_configService.config();
     Style::setDesignSystem(cfg.motion.expressive ? Style::DesignSystem::Expressive : Style::DesignSystem::Custom);
     Style::setCornerStyle(cfg.shell.cornerStyle);
     const Style::CornerShapePreset cornerShape = cfg.shell.cornerShape;

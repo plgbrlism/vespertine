@@ -164,8 +164,7 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
       .fillWidth = true,
   });
 
-  for (std::size_t i = 0; i < m_chartColumns.size(); ++i) {
-    auto& widgets = m_chartColumns[i];
+  for (auto& widgets : m_chartColumns) {
     auto plotColumn = ui::column({
         .out = &widgets.column,
         .align = FlexAlign::Stretch,
@@ -231,9 +230,9 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
       .fillWidth = true,
   });
 
-  for (std::size_t i = 0; i < m_appRows.size(); ++i) {
+  for (auto& widgets : m_appRows) {
     auto row = ui::row({
-        .out = &m_appRows[i].row,
+        .out = &widgets.row,
         .align = FlexAlign::Center,
         .gap = Style::spaceSm * scale,
         .fillWidth = true,
@@ -241,13 +240,13 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
     });
 
     auto iconSlot = ui::row(
-        {.out = &m_appRows[i].iconSlot,
+        {.out = &widgets.iconSlot,
          .align = FlexAlign::Center,
          .justify = FlexJustify::Center,
          .width = kAppIconSize * scale,
          .height = kAppIconSize * scale},
         ui::image({
-            .out = &m_appRows[i].icon,
+            .out = &widgets.icon,
             .fit = ImageFit::Cover,
             .radius = Style::scaledRadiusMd(scale),
             .width = kAppIconSize * scale,
@@ -256,7 +255,7 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
             .participatesInLayout = false,
         }),
         ui::glyph({
-            .out = &m_appRows[i].iconFallback,
+            .out = &widgets.iconFallback,
             .glyph = "app-window",
             .glyphSize = kAppIconSize * 0.55F * scale,
             .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
@@ -267,7 +266,7 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
     row->addChild(std::move(iconSlot));
     row->addChild(
         ui::label({
-            .out = &m_appRows[i].name,
+            .out = &widgets.name,
             .fontSize = Style::fontSizeBody * scale,
             .color = colorSpecFromRole(ColorRole::OnSurface),
             .maxLines = 1,
@@ -276,7 +275,7 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
     );
     row->addChild(
         ui::progressBar({
-            .out = &m_appRows[i].bar,
+            .out = &widgets.bar,
             .fill = colorSpecFromRole(ColorRole::Primary),
             .track = surfaceFillColorSpec(ColorRole::SurfaceContainerHighest),
             .radius = kUsageBarHeight * 0.5F * scale,
@@ -287,7 +286,7 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
     );
     row->addChild(
         ui::label({
-            .out = &m_appRows[i].duration,
+            .out = &widgets.duration,
             .fontSize = Style::fontSizeCaption * scale,
             .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
             .maxLines = 1,
@@ -450,10 +449,8 @@ void ScreenTimeTab::syncChart(const ScreenTimeSnapshot& snapshot, float scale) {
       } else if (i == 18) {
         label = i18n::tr("control-center.screen-time.hour-18");
       }
-    } else if (bucketCount <= 3 || i % 4 == 0 || i + 1 == bucketCount) {
-      if (i < snapshot.bucketLabels.size()) {
-        label = snapshot.bucketLabels[i];
-      }
+    } else if ((bucketCount <= 3 || i % 4 == 0 || i + 1 == bucketCount) && i < snapshot.bucketLabels.size()) {
+      label = snapshot.bucketLabels[i];
     }
     widgets.label->setText(label);
     widgets.label->setVisible(!label.empty());
@@ -495,7 +492,7 @@ void ScreenTimeTab::bindAppRowWidths(Renderer& renderer, float rowWidth) {
   maxDurationWidth = std::ceil(maxDurationWidth);
   const float availableForName =
       std::max(1.0F, innerWidth - kAppIconSize * scale - maxDurationWidth - rowGap * 3.0F - minBarWidth);
-  const float nameWidth = std::min(maxNameWidth, std::min(availableForName, innerWidth * 0.42F));
+  const float nameWidth = std::min({maxNameWidth, availableForName, innerWidth * 0.42F});
 
   for (auto& widgets : m_appRows) {
     if (widgets.row == nullptr || !widgets.row->visible()) {
@@ -539,9 +536,8 @@ void ScreenTimeTab::syncContent(Renderer& renderer) {
 
   std::chrono::seconds topTotal{0};
   if (hasApps) {
-    topTotal = std::max_element(snapshot.apps.begin(), snapshot.apps.end(), [](const auto& a, const auto& b) {
-                 return a.total < b.total;
-               })->total;
+    topTotal =
+        std::ranges::max_element(snapshot.apps, [](const auto& a, const auto& b) { return a.total < b.total; })->total;
   }
 
   const float scale = contentScale();

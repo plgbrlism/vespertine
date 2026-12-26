@@ -68,7 +68,7 @@ namespace settings {
 
   void TemplateStoreContent::sortFiltered() {
     m_sortedIndices.resize(m_catalog.size());
-    std::iota(m_sortedIndices.begin(), m_sortedIndices.end(), std::size_t{0});
+    std::ranges::iota(m_sortedIndices, std::size_t{0});
     std::ranges::sort(m_sortedIndices, [this](std::size_t a, std::size_t b) {
       const auto& left = m_catalog[a];
       const auto& right = m_catalog[b];

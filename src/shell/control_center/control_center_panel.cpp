@@ -212,7 +212,7 @@ void ControlCenterPanel::create() {
               .radius = Style::scaledRadiusLg(scale),
               .width = m_compact ? std::optional<float>{panel_button_style::kIconButtonSize * scale} : std::nullopt,
               .onClick = onClick,
-              .configure = [this, scale](Button& button) {
+              .configure = [scale](Button& button) {
                 if (button.label() != nullptr) {
                   button.label()->setFontWeight(FontWeight::Bold);
                   button.label()->setFontSize(Style::fontSizeBody * scale);

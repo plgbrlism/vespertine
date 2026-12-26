@@ -1,6 +1,7 @@
 #include "render/animation/animation_manager.h"
 #include "tests/test_check.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace {
@@ -37,9 +38,7 @@ int main() {
     for (float t = 0.0F; t < 5.0F && manager.hasActiveSprings(); t += kDt) {
       manager.tickSprings(kDt);
       const float x = *manager.springValue(id);
-      if (x > maxX) {
-        maxX = x;
-      }
+      maxX = std::max(maxX, x);
       ++frames;
     }
 
