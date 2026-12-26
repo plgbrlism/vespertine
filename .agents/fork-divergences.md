@@ -550,3 +550,17 @@ Remaining from this upstream tip: `120e7b3de`, `ae3b4aec4`, and the capture clus
 | `f1a043b72` | ADAPT | refactor(wayland): reuse pending toplevel dimensions |
 | `eb5fdb2fb` | ADAPT | chore(toolkit): describe behavior without naming consumers |
 | `0018fbb1c` | DOC | docs: direct support and questions to GitHub issues instead of Discord |
+
+## Architecture catch-up 2026-12-26
+
+| Upstream commit | Decision | Note |
+|---|---|---|
+| `42d39b416` | ADAPTED | Applied logical-to-buffer scale lock. Kept fork font-size text scale in draw calls. |
+| `eb26a8620` | OBSOLETE | Fork `Flex::applyRowGroupingRow` already handles RTL row positions. |
+| `f571fccfa` | REJECTED | Upstream inline template grid conflicts with Moonflower settings summary/browse UX and template store tile. |
+| `71d8fa4c0` | ADAPTED | Applied repeated-request guard. Dropped color-picker hunks absent from fork. |
+| `7c6dd914d` | ADAPTED | Applied concurrent capture batch path. Kept fork without color picker. |
+| `b680c086b` | ADAPTED | Applied native Umbriel screenshots. Dropped color-picker hunks. |
+| `8bad26b02` | ADAPTED | Applied native remembered-region selector. Kept Vespertine CLI names. |
+| `8d0b311c9` | ADAPTED | Applied Umbriel screen capture v1. Dropped color-picker hunks. |
+| `454e206eb` | ADAPTED | Applied region preferences on Umbriel. |

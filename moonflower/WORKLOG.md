@@ -184,3 +184,6 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] meson compile -j2 pass; full test suite 233 pass; role-alpha 41 pass
 [CLEANUP] prune upstream docs, docs pipeline, triage workflows, release keys, and Guix packaging; fix flake workflows for master; simplify release workflow pass
 [CLEANUP] add moonflower/roadmap.md for deferred upstream architecture; rewrite README in concise ASD-STE100 tone pass
+[CATCHUP] apply 42d39b416 render scale lock; keep fork font-size text scale pass
+[CATCHUP] apply capture cluster 71d8fa4c0..454e206eb; drop color-picker hunks absent from fork pass
+[CATCHUP] reject f571fccfa settings UX change; mark eb26a8620 obsolete pass
