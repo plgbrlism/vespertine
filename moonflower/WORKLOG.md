@@ -189,3 +189,4 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [CATCHUP] reject f571fccfa settings UX change; mark eb26a8620 obsolete pass
 [CI-FIX] apply clang-format 23 across src, lib, tests; format-code-check pass
 [CI-FIX] resolve clang-tidy 23 diagnostics in 15 files; targeted lint, build, 233 tests pass
+[CI-FIX] restore sdbus-c++ 2.2 value parameter with NOLINT; clang-format and targeted lint pass
