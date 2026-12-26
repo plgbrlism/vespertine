@@ -98,9 +98,9 @@ _check_formatter:
         exit 1
     fi
 
-format: format-code format-docs
+format: format-code
 
-format-check: format-code-check format-docs-check
+format-check: format-code-check
 
 format-code: _check_formatter
     find src lib tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 clang-format -i
@@ -108,19 +108,6 @@ format-code: _check_formatter
 
 format-code-check: _check_formatter
     find src lib tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 clang-format --dry-run -Werror
-
-_docs_formatter:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [[ ! tools/remark/node_modules/.package-lock.json -nt tools/remark/package-lock.json ]]; then
-        npm ci --prefix tools/remark --no-audit --no-fund --loglevel=error
-    fi
-
-format-docs: _docs_formatter
-    git ls-files -z '*.md' '*.mdx' ':!third_party' | xargs -0 -r node tools/remark/format.mjs
-
-format-docs-check: _docs_formatter
-    git ls-files -z '*.md' '*.mdx' ':!third_party' | xargs -0 -r node tools/remark/format.mjs --check
 
 _clang_tidy m *args:
     #!/usr/bin/env bash

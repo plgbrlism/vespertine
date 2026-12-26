@@ -19,6 +19,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: master
       - uses: cachix/install-nix-action@v31
 
       - name: Compare glibc versions

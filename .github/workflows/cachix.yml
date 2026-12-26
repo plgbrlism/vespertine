@@ -3,13 +3,13 @@ name: cachix
 on:
   push:
     branches:
-      - main
+      - master
   workflow_run:
     workflows: ["update flake"]
     types:
       - completed
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
           fetch-depth: 0
       - name: push to cachix branch
         run: |
-          git fetch origin main origin/cachix 2>/dev/null || true
-          git merge-base --is-ancestor "${{ github.sha }}" origin/main || exit 0
+          git fetch origin master origin/cachix 2>/dev/null || true
+          git merge-base --is-ancestor "${{ github.sha }}" origin/master || exit 0
           git merge-base --is-ancestor "${{ github.sha }}" origin/cachix 2>/dev/null && exit 0
           git push origin "${{ github.sha }}":refs/heads/cachix --force

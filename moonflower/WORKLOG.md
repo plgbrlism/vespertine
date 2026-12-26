@@ -182,3 +182,5 @@ Status: `pending-test` | `pass` | `fail` | `reverted`
 [SYNC-2026-12] 71d8fa4c0 skip; 7c6dd914d, b680c086b deferred for capture design pass
 [SYNC-2026-12] .agents/fork-divergences.md record final batch decisions pass
 [SYNC-2026-12] meson compile -j2 pass; full test suite 233 pass; role-alpha 41 pass
+[CLEANUP] prune upstream docs, docs pipeline, triage workflows, release keys, and Guix packaging; fix flake workflows for master; simplify release workflow pass
+[CLEANUP] add moonflower/roadmap.md for deferred upstream architecture; rewrite README in concise ASD-STE100 tone pass
