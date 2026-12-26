@@ -193,7 +193,8 @@ void WpaSupplicantService::subscribeInterface(const std::string& ifacePath) {
     // Pre-populate BSS cache for already-visible BSSes.
     proxy->getPropertyAsync("BSSs")
         .onInterface(kWpaIfaceInterface)
-        .uponReplyInvoke([this](const std::optional<sdbus::Error>& error, const sdbus::Variant& value) {
+        // NOLINTNEXTLINE(performance-unnecessary-value-param) -- sdbus-c++ 2.2 requires value parameter
+        .uponReplyInvoke([this](std::optional<sdbus::Error> error, const sdbus::Variant& value) {
           if (error.has_value()) {
             return;
           }
