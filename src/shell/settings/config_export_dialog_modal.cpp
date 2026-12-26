@@ -251,47 +251,47 @@ namespace settings {
     );
 
     auto buttonRow = ui::row(
-            {
-                .align = FlexAlign::Center,
-                .justify = FlexJustify::End,
-                .gap = Style::spaceSm * m_scale,
-            },
-            ui::button({
-                .text = i18n::tr("common.actions.cancel"),
-                .fontSize = Style::fontSizeBody * m_scale,
-                .variant = ButtonVariant::Ghost,
-                .minHeight = Style::controlHeight * m_scale,
-                .paddingV = Style::spaceXs * m_scale,
-                .paddingH = Style::spaceMd * m_scale,
-                .radius = Style::scaledRadiusMd(m_scale),
-                .onClick =
-                    [this] {
-                      const std::weak_ptr<void> aliveGuard = m_aliveGuard;
-                      DeferredCall::callLater([this, aliveGuard] {
-                        if (!aliveGuard.expired()) {
-                          close();
-                        }
-                      });
-                    },
-            }),
-            ui::button({
-                .out = &m_exportButton,
-                .text = i18n::tr("settings.export-config.export"),
-                .fontSize = Style::fontSizeBody * m_scale,
-                .variant = ButtonVariant::Primary,
-                .minHeight = Style::controlHeight * m_scale,
-                .paddingV = Style::spaceXs * m_scale,
-                .paddingH = Style::spaceMd * m_scale,
-                .radius = Style::scaledRadiusMd(m_scale),
-                .onClick = [this] {
+        {
+            .align = FlexAlign::Center,
+            .justify = FlexJustify::End,
+            .gap = Style::spaceSm * m_scale,
+        },
+        ui::button({
+            .text = i18n::tr("common.actions.cancel"),
+            .fontSize = Style::fontSizeBody * m_scale,
+            .variant = ButtonVariant::Ghost,
+            .minHeight = Style::controlHeight * m_scale,
+            .paddingV = Style::spaceXs * m_scale,
+            .paddingH = Style::spaceMd * m_scale,
+            .radius = Style::scaledRadiusMd(m_scale),
+            .onClick =
+                [this] {
                   const std::weak_ptr<void> aliveGuard = m_aliveGuard;
                   DeferredCall::callLater([this, aliveGuard] {
                     if (!aliveGuard.expired()) {
-                      accept();
+                      close();
                     }
                   });
                 },
-            })
+        }),
+        ui::button({
+            .out = &m_exportButton,
+            .text = i18n::tr("settings.export-config.export"),
+            .fontSize = Style::fontSizeBody * m_scale,
+            .variant = ButtonVariant::Primary,
+            .minHeight = Style::controlHeight * m_scale,
+            .paddingV = Style::spaceXs * m_scale,
+            .paddingH = Style::spaceMd * m_scale,
+            .radius = Style::scaledRadiusMd(m_scale),
+            .onClick = [this] {
+              const std::weak_ptr<void> aliveGuard = m_aliveGuard;
+              DeferredCall::callLater([this, aliveGuard] {
+                if (!aliveGuard.expired()) {
+                  accept();
+                }
+              });
+            },
+        })
     );
     buttonRow->setRowGrouping(true);
     root->addChild(std::move(buttonRow));

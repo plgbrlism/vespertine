@@ -6,8 +6,8 @@
 #include "core/log.h"
 #include "i18n/i18n.h"
 #include "launcher/panel_catalog.h"
-#include "render/text/system_font.h"
 #include "pipewire/sound_player.h"
+#include "render/text/system_font.h"
 #include "shell/app_icon_colorization_settings.h"
 #include "shell/bar/widget_gesture.h"
 #include "shell/bar/widget_gesture_defaults.h"
@@ -254,13 +254,13 @@ namespace settings {
 
     SelectSetting wallpaperSchemeSelect(std::string_view selected) {
       return plainSelect(
-           {{"m3-content", "theme.scheme.m3-content"},
-            {"m3-tonal-spot", "theme.scheme.m3-tonal-spot"},
-            {"m3-fruit-salad", "theme.scheme.m3-fruit-salad"},
-            {"m3-rainbow", "theme.scheme.m3-rainbow"},
-            {"m3-monochrome", "theme.scheme.m3-monochrome"},
-            {"moonflower", "theme.scheme.moonflower"},
-            {"vibrant", "theme.scheme.vibrant"},
+          {{"m3-content", "theme.scheme.m3-content"},
+           {"m3-tonal-spot", "theme.scheme.m3-tonal-spot"},
+           {"m3-fruit-salad", "theme.scheme.m3-fruit-salad"},
+           {"m3-rainbow", "theme.scheme.m3-rainbow"},
+           {"m3-monochrome", "theme.scheme.m3-monochrome"},
+           {"moonflower", "theme.scheme.moonflower"},
+           {"vibrant", "theme.scheme.vibrant"},
            {"faithful", "theme.scheme.faithful"},
            {"soft", "theme.scheme.soft"},
            {"dysfunctional", "theme.scheme.dysfunctional"},
@@ -268,8 +268,6 @@ namespace settings {
           selected
       );
     }
-
-
 
     std::vector<SelectOption> controlCenterShortcutOptions(const Config& cfg) {
       auto catalog = ShortcutRegistry::catalog();
@@ -609,18 +607,14 @@ namespace settings {
         "locale translation", true
     ));
     entries.push_back(makeEntry(
-        SettingsSection::Appearance, "interface",
-        tr("settings.schema.appearance.theme-corner-style.label"),
+        SettingsSection::Appearance, "interface", tr("settings.schema.appearance.theme-corner-style.label"),
         tr("settings.schema.appearance.theme-corner-style.description"), {"shell", "corner_style"},
         asSegmented(enumSelect(kCornerStyles, cfg.shell.cornerStyle)), "corner style grouped fixed"
     ));
     entries.push_back(makeEntry(
-        SettingsSection::Appearance, "interface",
-        tr("settings.schema.appearance.corner-shape.label"),
-        tr("settings.schema.appearance.corner-shape.description"),
-        {"shell", "corner_shape"},
-        asSegmented(enumSelect(kCornerShapePresets, cfg.shell.cornerShape)),
-        "rounded corners radius shape"
+        SettingsSection::Appearance, "interface", tr("settings.schema.appearance.corner-shape.label"),
+        tr("settings.schema.appearance.corner-shape.description"), {"shell", "corner_shape"},
+        asSegmented(enumSelect(kCornerShapePresets, cfg.shell.cornerShape)), "rounded corners radius shape"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "interface", tr("settings.schema.appearance.app-icon-source.label"),
@@ -650,8 +644,7 @@ namespace settings {
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "accessibility", tr("settings.schema.accessibility.density.label"),
         tr("settings.schema.accessibility.density.description"), {"accessibility", "density"},
-        asSegmented(enumSelect(kDensities, cfg.accessibility.density)),
-        "density spacing compact standard comfortable"
+        asSegmented(enumSelect(kDensities, cfg.accessibility.density)), "density spacing compact standard comfortable"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "motion", tr("settings.schema.appearance.animations.label"),
@@ -660,12 +653,9 @@ namespace settings {
     ));
     const std::size_t motionDependentStart = entries.size();
     entries.push_back(makeEntry(
-        SettingsSection::Appearance, "motion",
-        tr("settings.schema.appearance.motion-panel.label"),
-        tr("settings.schema.appearance.motion-panel.description"),
-        {"motion", "panel"},
-        asSegmented(enumSelect(kPanelMotions, cfg.motion.panel)),
-        "panel motion reveal fade directional depth fluid"
+        SettingsSection::Appearance, "motion", tr("settings.schema.appearance.motion-panel.label"),
+        tr("settings.schema.appearance.motion-panel.description"), {"motion", "panel"},
+        asSegmented(enumSelect(kPanelMotions, cfg.motion.panel)), "panel motion reveal fade directional depth fluid"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "motion", tr("settings.schema.appearance.animation-speed.label"),
@@ -673,30 +663,25 @@ namespace settings {
         sliderFor(cfg.shell.animation.speed, vespertine::config::schema::kAnimationSpeedRange, false), "motion"
     ));
     entries.push_back(makeEntry(
-        SettingsSection::Appearance, "motion",
-        tr("settings.schema.appearance.expressive.label"),
-        tr("settings.schema.appearance.expressive.description"),
-        {"motion", "expressive"},
-        ToggleSetting{cfg.motion.expressive},
-        "button morphing expressive classic morph material"
+        SettingsSection::Appearance, "motion", tr("settings.schema.appearance.expressive.label"),
+        tr("settings.schema.appearance.expressive.description"), {"motion", "expressive"},
+        ToggleSetting{cfg.motion.expressive}, "button morphing expressive classic morph material"
     ));
     {
       auto entry = makeEntry(
-          SettingsSection::Appearance, "motion",
-          tr("settings.schema.appearance.morphing-speed.label"),
-          tr("settings.schema.appearance.morphing-speed.description"),
-          {"motion", "morph_speed"},
-          asSegmented(enumSelect(kMorphSpeeds, cfg.motion.morphSpeed)),
-          "button morphing press speed animation"
+          SettingsSection::Appearance, "motion", tr("settings.schema.appearance.morphing-speed.label"),
+          tr("settings.schema.appearance.morphing-speed.description"), {"motion", "morph_speed"},
+          asSegmented(enumSelect(kMorphSpeeds, cfg.motion.morphSpeed)), "button morphing press speed animation"
       );
       entry.visibleWhen = [](const Config& c) { return c.motion.expressive; };
       entries.push_back(std::move(entry));
     }
     for (std::size_t i = motionDependentStart; i < entries.size(); ++i) {
       SettingVisibility prev = std::move(entries[i].visibleWhen);
-      entries[i].visibleWhen = prev
-          ? SettingVisibility{[prev = std::move(prev)](const Config& c) { return c.shell.animation.enabled && prev(c); }}
-          : SettingVisibility{[](const Config& c) { return c.shell.animation.enabled; }};
+      entries[i].visibleWhen = prev ? SettingVisibility{[prev = std::move(prev)](const Config& c) {
+        return c.shell.animation.enabled && prev(c);
+      }}
+                                    : SettingVisibility{[](const Config& c) { return c.shell.animation.enabled; }};
     }
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "borders", tr("settings.schema.appearance.button-borders.label"),
@@ -990,7 +975,6 @@ namespace settings {
       e.visibleWhen = communityTemplatesOn;
       entries.push_back(std::move(e));
     }
-
 
     // Dock and per-monitor dock pages share the same controls. Override pages display effective values while
     // writing to their own table, so untouched fields continue to inherit from the global dock.
@@ -3434,7 +3418,8 @@ namespace settings {
           SettingsSection::Calendar, "calendar-accounts",
           tr("settings.schema.services.calendar-refresh-interval.label"),
           tr("settings.schema.services.calendar-refresh-interval.description"), {"calendar", "refresh_minutes"},
-          sliderFor(cfg.calendar.refreshMinutes, vespertine::config::schema::kRefreshMinutesRange, true), "calendar sync"
+          sliderFor(cfg.calendar.refreshMinutes, vespertine::config::schema::kRefreshMinutesRange, true),
+          "calendar sync"
       );
       e.visibleWhen = calendarOn;
       entries.push_back(std::move(e));
@@ -3771,7 +3756,8 @@ namespace settings {
         sliderFor(cfg.notification.scale, vespertine::config::schema::kScaleRange, false), "toast size scale"
     ));
     {
-      SliderSetting width = sliderFor(cfg.notification.width, vespertine::config::schema::kNotificationWidthRange, true);
+      SliderSetting width =
+          sliderFor(cfg.notification.width, vespertine::config::schema::kNotificationWidthRange, true);
       width.valueSuffix = "px";
       entries.push_back(makeEntry(
           SettingsSection::Notifications, "toasts", tr("settings.schema.notifications.width.label"),

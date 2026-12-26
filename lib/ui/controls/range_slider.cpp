@@ -232,10 +232,7 @@ void RangeSlider::updateSquishState() {
         updateGeometry();
         markLayoutDirty();
       },
-      [this] {
-        m_squishAnimId = 0;
-      },
-      this
+      [this] { m_squishAnimId = 0; }, this
   );
   markPaintDirty();
 }
@@ -371,8 +368,7 @@ void RangeSlider::updateGeometry() {
   const float innerR = Style::sliderTrackRadiusInner * m_scale;
   const auto clampR = [](float radius, float segW) { return std::min(radius, segW * 0.5F); };
 
-  const float hw =
-      std::lerp(Style::sliderHandleWidth, Style::sliderHandlePressedWidth, m_handleSquish) * m_scale;
+  const float hw = std::lerp(Style::sliderHandleWidth, Style::sliderHandlePressedWidth, m_handleSquish) * m_scale;
   const float hh = Style::sliderHandleHeight * m_scale;
   const float handleY = (heightPx - hh) * 0.5F;
   const float gap = Style::sliderGap * m_scale;
@@ -406,23 +402,23 @@ void RangeSlider::updateGeometry() {
   m_inactiveTrackLeft->setVisible(leftW > 0.0F && m_enabled);
   m_inactiveTrackLeft->setPosition(trackX, trackY);
   m_inactiveTrackLeft->setFrameSize(leftW, m_trackHeight);
-  m_inactiveTrackLeft->setRadii(Radii{
-      clampR(outerR, leftW), clampR(innerR, leftW), clampR(innerR, leftW), clampR(outerR, leftW)
-  });
+  m_inactiveTrackLeft->setRadii(
+      Radii{clampR(outerR, leftW), clampR(innerR, leftW), clampR(innerR, leftW), clampR(outerR, leftW)}
+  );
 
   m_activeTrack->setVisible(activeW > 0.0F && m_enabled);
   m_activeTrack->setPosition(activeStart, trackY);
   m_activeTrack->setFrameSize(activeW, m_trackHeight);
-  m_activeTrack->setRadii(Radii{
-      clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW)
-  });
+  m_activeTrack->setRadii(
+      Radii{clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW)}
+  );
 
   m_inactiveTrackRight->setVisible(rightW > 0.0F && m_enabled);
   m_inactiveTrackRight->setPosition(rightStart, trackY);
   m_inactiveTrackRight->setFrameSize(rightW, m_trackHeight);
-  m_inactiveTrackRight->setRadii(Radii{
-      clampR(innerR, rightW), clampR(outerR, rightW), clampR(outerR, rightW), clampR(innerR, rightW)
-  });
+  m_inactiveTrackRight->setRadii(
+      Radii{clampR(innerR, rightW), clampR(outerR, rightW), clampR(outerR, rightW), clampR(innerR, rightW)}
+  );
 
   m_lowHandle->setVisible(m_enabled);
   m_lowHandle->setPosition(lowCenter - hw * 0.5F, handleY);
@@ -509,8 +505,7 @@ float RangeSlider::thumbCenterX(double value) const noexcept {
   const float widthPx = width() > 0.0F ? width() : Style::sliderDefaultWidth * m_scale;
   const float trackX = Style::sliderHorizontalPadding * m_scale;
   const float trackW = std::max(0.0F, widthPx - trackX * 2.0F);
-  const float hw =
-      std::lerp(Style::sliderHandleWidth, Style::sliderHandlePressedWidth, m_handleSquish) * m_scale;
+  const float hw = std::lerp(Style::sliderHandleWidth, Style::sliderHandlePressedWidth, m_handleSquish) * m_scale;
   const float t = normalized(value);
   const float raw = trackX + (Style::rtl() ? 1.0F - t : t) * trackW;
   return std::clamp(raw, trackX + hw * 0.5F, trackX + trackW - hw * 0.5F);

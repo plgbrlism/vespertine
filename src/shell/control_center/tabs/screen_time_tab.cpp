@@ -493,10 +493,8 @@ void ScreenTimeTab::bindAppRowWidths(Renderer& renderer, float rowWidth) {
   }
 
   maxDurationWidth = std::ceil(maxDurationWidth);
-  const float availableForName = std::max(
-      1.0F,
-      innerWidth - kAppIconSize * scale - maxDurationWidth - rowGap * 3.0F - minBarWidth
-  );
+  const float availableForName =
+      std::max(1.0F, innerWidth - kAppIconSize * scale - maxDurationWidth - rowGap * 3.0F - minBarWidth);
   const float nameWidth = std::min(maxNameWidth, std::min(availableForName, innerWidth * 0.42F));
 
   for (auto& widgets : m_appRows) {
@@ -541,11 +539,9 @@ void ScreenTimeTab::syncContent(Renderer& renderer) {
 
   std::chrono::seconds topTotal{0};
   if (hasApps) {
-    topTotal = std::max_element(
-                  snapshot.apps.begin(),
-                  snapshot.apps.end(),
-                  [](const auto& a, const auto& b) { return a.total < b.total; }
-    )->total;
+    topTotal = std::max_element(snapshot.apps.begin(), snapshot.apps.end(), [](const auto& a, const auto& b) {
+                 return a.total < b.total;
+               })->total;
   }
 
   const float scale = contentScale();
@@ -613,13 +609,11 @@ void ScreenTimeTab::layoutChart(Renderer& renderer) {
     return;
   }
 
-  const float slotWidth =
-      (rowWidth - gap * static_cast<float>(activeBuckets - 1)) / static_cast<float>(activeBuckets);
+  const float slotWidth = (rowWidth - gap * static_cast<float>(activeBuckets - 1)) / static_cast<float>(activeBuckets);
   if (slotWidth <= 0.0F) {
     return;
   }
-  const float barWidth =
-      std::min(slotWidth, std::max(kChartMinBarWidth * scale, slotWidth * kChartBarWidthRatio));
+  const float barWidth = std::min(slotWidth, std::max(kChartMinBarWidth * scale, slotWidth * kChartBarWidthRatio));
   const float barRadius = barWidth * 0.5F;
 
   for (auto& widgets : m_chartColumns) {
@@ -633,8 +627,9 @@ void ScreenTimeTab::layoutChart(Renderer& renderer) {
       widgets.labelCell->setMinWidth(slotWidth);
     }
 
-    const float fillHeight =
-        widgets.fillRatio > 0.0F ? std::min(chartHeight, std::max(2.0F * scale, chartHeight * widgets.fillRatio)) : 0.0F;
+    const float fillHeight = widgets.fillRatio > 0.0F
+        ? std::min(chartHeight, std::max(2.0F * scale, chartHeight * widgets.fillRatio))
+        : 0.0F;
     const float barX = (slotWidth - barWidth) * 0.5F;
 
     if (widgets.fill != nullptr) {
@@ -651,7 +646,9 @@ void ScreenTimeTab::layoutChart(Renderer& renderer) {
   }
 
   for (auto& widgets : m_chartColumns) {
-    if (widgets.labelCell == nullptr || !widgets.labelCell->visible() || widgets.label == nullptr
+    if (widgets.labelCell == nullptr
+        || !widgets.labelCell->visible()
+        || widgets.label == nullptr
         || !widgets.label->visible()) {
       continue;
     }

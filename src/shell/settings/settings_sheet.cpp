@@ -90,19 +90,21 @@ namespace settings {
       header->addChild(
           ui::button({
               .glyph = "trash",
-              .onClick = [removeAction = m_removeAction] {
-                if (removeAction) {
-                  DeferredCall::callLater(removeAction);
-                }
-              },
-              .configure = [scale = m_scale](Button& button) {
-                panel_button_style::configureHeaderIconButton(button, scale, 1.0F);
-                auto palette = Button::defaultPalette(ButtonVariant::Destructive);
-                palette.normal.bg = colorSpecFromRole(ColorRole::Error);
-                palette.normal.label = colorSpecFromRole(ColorRole::OnError);
-                palette.normal.border = clearColorSpec();
-                button.setCustomPalette(palette);
-              },
+              .onClick =
+                  [removeAction = m_removeAction] {
+                    if (removeAction) {
+                      DeferredCall::callLater(removeAction);
+                    }
+                  },
+              .configure =
+                  [scale = m_scale](Button& button) {
+                    panel_button_style::configureHeaderIconButton(button, scale, 1.0F);
+                    auto palette = Button::defaultPalette(ButtonVariant::Destructive);
+                    palette.normal.bg = colorSpecFromRole(ColorRole::Error);
+                    palette.normal.label = colorSpecFromRole(ColorRole::OnError);
+                    palette.normal.border = clearColorSpec();
+                    button.setCustomPalette(palette);
+                  },
           })
       );
     }
@@ -110,16 +112,17 @@ namespace settings {
       header->addChild(
           ui::button({
               .glyph = "close",
-              .onClick = [onCloseRequested = m_onCloseRequested, closeAction = m_closeAction] {
-                // Snapshot the callbacks so the deferred close never depends on
-                // the SettingsSheet still being alive.
-                DeferredCall::callLater([onCloseRequested, closeAction] {
-                  performCloseRequest(onCloseRequested, closeAction);
-                });
-              },
-              .configure = [scale = m_scale](Button& button) {
-                panel_button_style::configureHeaderIconButton(button, scale, 1.0F);
-              },
+              .onClick =
+                  [onCloseRequested = m_onCloseRequested, closeAction = m_closeAction] {
+                    // Snapshot the callbacks so the deferred close never depends on
+                    // the SettingsSheet still being alive.
+                    DeferredCall::callLater([onCloseRequested, closeAction] {
+                      performCloseRequest(onCloseRequested, closeAction);
+                    });
+                  },
+              .configure = [scale = m_scale](
+                               Button& button
+                           ) { panel_button_style::configureHeaderIconButton(button, scale, 1.0F); },
           })
       );
     }

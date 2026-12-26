@@ -1048,26 +1048,29 @@ void ScreenshotService::registerIpc(IpcService& ipc, const ConfigService& config
         }
       }
   );
-  ipc.bind(vespertine::cli::msg::screenshotRegion, [this, &ipc, &configService](const std::string& args) -> std::string {
-    auto request = parseScreenshotIpcRequest(
-        vespertine::cli::msg::screenshotRegion, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
-    );
-    if (!request) {
-      return request.error();
-    }
-    if (!available()) {
-      return "error: screen capture is not available on this compositor\n";
-    }
-    if (overlayBusy()) {
-      return "error: a screenshot overlay is already active\n";
-    }
-    auto* renderContext = PanelManager::instance().renderContext();
-    if (renderContext == nullptr) {
-      return "error: render context unavailable\n";
-    }
-    beginRegionCapture(*renderContext, request->options);
-    return "ok\n";
-  });
+  ipc.bind(
+      vespertine::cli::msg::screenshotRegion, [this, &ipc, &configService](const std::string& args) -> std::string {
+        auto request = parseScreenshotIpcRequest(
+            vespertine::cli::msg::screenshotRegion, args, outputOptionsFromConfig(configService.config()),
+            callerCwdOf(ipc)
+        );
+        if (!request) {
+          return request.error();
+        }
+        if (!available()) {
+          return "error: screen capture is not available on this compositor\n";
+        }
+        if (overlayBusy()) {
+          return "error: a screenshot overlay is already active\n";
+        }
+        auto* renderContext = PanelManager::instance().renderContext();
+        if (renderContext == nullptr) {
+          return "error: render context unavailable\n";
+        }
+        beginRegionCapture(*renderContext, request->options);
+        return "ok\n";
+      }
+  );
 
   ipc.bind(
       vespertine::cli::msg::screenshotFullscreen, [this, &ipc, &configService](const std::string& args) -> std::string {
@@ -1141,38 +1144,41 @@ void ScreenshotService::registerIpc(IpcService& ipc, const ConfigService& config
       }
   );
 
-  ipc.bind(vespertine::cli::msg::screenshotWindow, [this, &ipc, &configService](const std::string& args) -> std::string {
-    auto request = parseScreenshotIpcRequest(
-        vespertine::cli::msg::screenshotWindow, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
-    );
-    if (!request) {
-      return request.error();
-    }
-    if (!m_toplevelCapture.available() && !m_wayland.extension<UmbrielScreenshots>().enabled()) {
-      return "error: window capture is not available on this compositor\n";
-    }
-    if (overlayBusy()) {
-      return "error: a screenshot overlay is already active\n";
-    }
-    if (m_toplevelCapture.busy()) {
-      return "error: a window capture is already in progress\n";
-    }
-    const auto& options = request->options;
-    if (!options.annotate && !hasAnyOutput(options)) {
-      return "error: no screenshot output enabled\n";
-    }
-    if (requestNativeCapture(UmbrielScreenshots::Kind::Window, options)) {
-      rememberAnnotationCaptureTarget();
-      return "ok\n";
-    }
-    const auto target = resolveFocusedCaptureTarget();
-    if (!target.has_value()) {
-      return "error: " + target.error() + "\n";
-    }
-    rememberAnnotationCaptureTarget();
-    captureWindow(*target, options);
-    return "ok\n";
-  });
+  ipc.bind(
+      vespertine::cli::msg::screenshotWindow, [this, &ipc, &configService](const std::string& args) -> std::string {
+        auto request = parseScreenshotIpcRequest(
+            vespertine::cli::msg::screenshotWindow, args, outputOptionsFromConfig(configService.config()),
+            callerCwdOf(ipc)
+        );
+        if (!request) {
+          return request.error();
+        }
+        if (!m_toplevelCapture.available() && !m_wayland.extension<UmbrielScreenshots>().enabled()) {
+          return "error: window capture is not available on this compositor\n";
+        }
+        if (overlayBusy()) {
+          return "error: a screenshot overlay is already active\n";
+        }
+        if (m_toplevelCapture.busy()) {
+          return "error: a window capture is already in progress\n";
+        }
+        const auto& options = request->options;
+        if (!options.annotate && !hasAnyOutput(options)) {
+          return "error: no screenshot output enabled\n";
+        }
+        if (requestNativeCapture(UmbrielScreenshots::Kind::Window, options)) {
+          rememberAnnotationCaptureTarget();
+          return "ok\n";
+        }
+        const auto target = resolveFocusedCaptureTarget();
+        if (!target.has_value()) {
+          return "error: " + target.error() + "\n";
+        }
+        rememberAnnotationCaptureTarget();
+        captureWindow(*target, options);
+        return "ok\n";
+      }
+  );
 
   // The live annotator draws over running apps, so it opens without screencopy;
   // only its Freeze action needs capture support. With a path it edits that image instead.

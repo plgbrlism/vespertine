@@ -18,8 +18,8 @@ namespace settings {
     explicit TemplateStoreTile(float scale);
 
     void bind(
-        std::string_view name, std::string_view category, bool enabled, bool hasReadme,
-        std::string_view tooltip, std::function<void(bool enabled)> onToggle, std::function<void()> onReadme
+        std::string_view name, std::string_view category, bool enabled, bool hasReadme, std::string_view tooltip,
+        std::function<void(bool enabled)> onToggle, std::function<void()> onReadme
     );
 
   protected:

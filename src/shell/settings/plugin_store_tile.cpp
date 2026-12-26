@@ -254,8 +254,7 @@ namespace settings {
     m_addedGlyph->setVisible(onDisk);
     m_addedGlyph->setParticipatesInLayout(onDisk);
 
-    const ColorRole borderRole =
-        selected || hovered ? ColorRole::Primary : ColorRole::OutlineVariant;
+    const ColorRole borderRole = selected || hovered ? ColorRole::Primary : ColorRole::OutlineVariant;
     setBorder(colorSpecFromRole(borderRole), selected ? Style::borderWidth * 2.0F : Style::borderWidth);
   }
 

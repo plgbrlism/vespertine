@@ -957,7 +957,9 @@ std::unique_ptr<Flex> NotificationsTab::createHeaderActions() {
           .tooltip =
               i18n::tr(dndEnabled ? "control-center.notifications.dnd-off" : "control-center.notifications.dnd-on"),
           .onClick = [this] { toggleDoNotDisturb(); },
-          .configure = [this, scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
 }

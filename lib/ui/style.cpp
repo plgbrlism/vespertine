@@ -98,7 +98,6 @@ namespace Style {
     return signal;
   }
 
-
   bool inputBordersEnabled() noexcept { return g_inputBordersEnabled; }
 
   void setInputBordersEnabled(bool enabled) {
@@ -153,8 +152,8 @@ namespace Style {
 
   float scaledRadius(float radius, float localScale) noexcept {
     const float s = (g_cornerShape == CornerShapePreset::Sharp) ? 0.0F
-                  : (g_cornerShape == CornerShapePreset::Round) ? 2.0F
-                  : 1.0F;
+        : (g_cornerShape == CornerShapePreset::Round)           ? 2.0F
+                                                                : 1.0F;
     return radius * localScale * s;
   }
 

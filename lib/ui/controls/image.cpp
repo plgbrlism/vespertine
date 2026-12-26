@@ -244,7 +244,6 @@ int Image::textureTargetSize(
   return frameTextureSize;
 }
 
-
 void Image::setScrim(const ImageScrim& scrim) {
   if (m_image != nullptr) {
     m_image->setScrim(scrim);

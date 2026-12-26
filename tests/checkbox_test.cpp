@@ -8,10 +8,9 @@
 #include "ui/palette.h"
 #include "ui/style.h"
 
-#include <linux/input-event-codes.h>
-
 #include <cmath>
 #include <cstdlib>
+#include <linux/input-event-codes.h>
 #include <string_view>
 #include <vector>
 
@@ -19,9 +18,8 @@ namespace {
 
   class StubRenderer final : public Renderer {
   public:
-    TextMetrics measureText(
-        std::string_view, float, const TextFont&, float, int, TextAlign, TextEllipsize, bool
-    ) override {
+    TextMetrics
+    measureText(std::string_view, float, const TextFont&, float, int, TextAlign, TextEllipsize, bool) override {
       return TextMetrics{};
     }
 

@@ -32,9 +32,7 @@ namespace settings {
       return;
     }
     Button::ButtonPalette palette;
-    palette.normal = {
-        colorSpecFromRole(ColorRole::Primary), clearColorSpec(), colorSpecFromRole(ColorRole::OnPrimary)
-    };
+    palette.normal = {colorSpecFromRole(ColorRole::Primary), clearColorSpec(), colorSpecFromRole(ColorRole::OnPrimary)};
     palette.hover = {
         colorSpecFromRole(ColorRole::Tertiary), clearColorSpec(), colorSpecFromRole(ColorRole::OnTertiary)
     };

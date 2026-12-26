@@ -334,9 +334,7 @@ void Slider::setWheelAdjustEnabled(bool enabled) { m_wheelAdjustEnabled = enable
 
 void Slider::setOnValueChanged(std::function<void(double)> callback) { m_onValueChanged = std::move(callback); }
 
-void Slider::setOnRangeChanged(std::function<void(double, double)> callback) {
-  m_onRangeChanged = std::move(callback);
-}
+void Slider::setOnRangeChanged(std::function<void(double, double)> callback) { m_onRangeChanged = std::move(callback); }
 
 void Slider::setOnDragEnd(std::function<void()> callback) { m_onDragEnd = std::move(callback); }
 
@@ -377,10 +375,7 @@ void Slider::updateSquishState() {
         updateGeometry();
         markPaintDirty();
       },
-      [this] {
-        m_squishAnimId = 0;
-      },
-      this
+      [this] { m_squishAnimId = 0; }, this
   );
   markPaintDirty();
 }
@@ -426,18 +421,22 @@ void Slider::updateGeometry() {
     m_activeTrack->setVisible(activeWidth > 0.0F && m_enabled);
     m_activeTrack->setPosition(trackX, trackY);
     m_activeTrack->setFrameSize(activeWidth, m_trackHeight);
-    m_activeTrack->setRadii(Radii{
-        clampR(outerR, activeWidth), clampR(innerR, activeWidth), clampR(innerR, activeWidth),
-        clampR(outerR, activeWidth)
-    });
+    m_activeTrack->setRadii(
+        Radii{
+            clampR(outerR, activeWidth), clampR(innerR, activeWidth), clampR(innerR, activeWidth),
+            clampR(outerR, activeWidth)
+        }
+    );
 
     m_inactiveTrackRight->setVisible(inactiveWidth > 0.0F && m_enabled);
     m_inactiveTrackRight->setPosition(inactiveStart, trackY);
     m_inactiveTrackRight->setFrameSize(inactiveWidth, m_trackHeight);
-    m_inactiveTrackRight->setRadii(Radii{
-        clampR(innerR, inactiveWidth), clampR(outerR, inactiveWidth), clampR(outerR, inactiveWidth),
-        clampR(innerR, inactiveWidth)
-    });
+    m_inactiveTrackRight->setRadii(
+        Radii{
+            clampR(innerR, inactiveWidth), clampR(outerR, inactiveWidth), clampR(outerR, inactiveWidth),
+            clampR(innerR, inactiveWidth)
+        }
+    );
 
     m_handle->setVisible(m_enabled);
     m_handle->setPosition(thumbX1, thumbY);
@@ -484,23 +483,23 @@ void Slider::updateGeometry() {
     m_inactiveTrackLeft->setVisible(leftW > 0.0F && m_enabled);
     m_inactiveTrackLeft->setPosition(trackX, trackY);
     m_inactiveTrackLeft->setFrameSize(leftW, m_trackHeight);
-    m_inactiveTrackLeft->setRadii(Radii{
-        clampR(outerR, leftW), clampR(innerR, leftW), clampR(innerR, leftW), clampR(outerR, leftW)
-    });
+    m_inactiveTrackLeft->setRadii(
+        Radii{clampR(outerR, leftW), clampR(innerR, leftW), clampR(innerR, leftW), clampR(outerR, leftW)}
+    );
 
     m_activeTrack->setVisible(activeW > 0.0F && m_enabled);
     m_activeTrack->setPosition(activeStart, trackY);
     m_activeTrack->setFrameSize(activeW, m_trackHeight);
-    m_activeTrack->setRadii(Radii{
-        clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW)
-    });
+    m_activeTrack->setRadii(
+        Radii{clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW), clampR(innerR, activeW)}
+    );
 
     m_inactiveTrackRight->setVisible(rightW > 0.0F && m_enabled);
     m_inactiveTrackRight->setPosition(rightStart, trackY);
     m_inactiveTrackRight->setFrameSize(rightW, m_trackHeight);
-    m_inactiveTrackRight->setRadii(Radii{
-        clampR(innerR, rightW), clampR(outerR, rightW), clampR(outerR, rightW), clampR(innerR, rightW)
-    });
+    m_inactiveTrackRight->setRadii(
+        Radii{clampR(innerR, rightW), clampR(outerR, rightW), clampR(outerR, rightW), clampR(innerR, rightW)}
+    );
 
     m_handle->setVisible(m_enabled);
     m_handle->setPosition(adjCenter1 - thumbWidth * 0.5F, thumbY);

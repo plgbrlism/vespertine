@@ -243,9 +243,7 @@ namespace settings {
     }
 
     if (m_countLabel != nullptr) {
-      m_countLabel->setText(
-          i18n::tr("settings.templates.store.results-count", "count", std::to_string(visibleCount))
-      );
+      m_countLabel->setText(i18n::tr("settings.templates.store.results-count", "count", std::to_string(visibleCount)));
     }
 
     if (m_emptyLabel != nullptr) {
@@ -297,11 +295,10 @@ namespace settings {
             .controlHeight = Style::controlHeight * scale,
             .horizontalPadding = Style::spaceMd * scale,
             .clearButtonEnabled = true,
-            .onChange =
-                [this](const std::string& text) {
-                  m_searchQuery = text;
-                  applyFilter();
-                },
+            .onChange = [this](const std::string& text) {
+              m_searchQuery = text;
+              applyFilter();
+            },
         })
     );
 
@@ -350,15 +347,13 @@ namespace settings {
       categoryFilter->addOption(category);
     }
     categoryFilter->setSelectedIndex(selectedIndex);
-    categoryFilter->setOnChange(
-        [this, filterKeys = std::move(filterKeys)](std::size_t index) {
-          if (index >= filterKeys.size()) {
-            return;
-          }
-          m_selectedCategory = filterKeys[index];
-          applyFilter();
-        }
-    );
+    categoryFilter->setOnChange([this, filterKeys = std::move(filterKeys)](std::size_t index) {
+      if (index >= filterKeys.size()) {
+        return;
+      }
+      m_selectedCategory = filterKeys[index];
+      applyFilter();
+    });
     categoryScroll->content()->addChild(std::move(categoryFilter));
     body.addChild(std::move(categoryScroll));
 

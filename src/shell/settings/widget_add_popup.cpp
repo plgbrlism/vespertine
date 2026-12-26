@@ -392,18 +392,19 @@ namespace settings {
       header->addChild(
           ui::button({
               .glyph = "close",
-              .onClick = [this] {
-                const std::weak_ptr<void> aliveGuard = m_aliveGuard;
-                DeferredCall::callLater([this, aliveGuard] {
-                  if (aliveGuard.expired()) {
-                    return;
-                  }
-                  close();
-                });
-              },
-              .configure = [scale = m_scale](Button& button) {
-                panel_button_style::configureHeaderIconButton(button, scale, 1.0F);
-              },
+              .onClick =
+                  [this] {
+                    const std::weak_ptr<void> aliveGuard = m_aliveGuard;
+                    DeferredCall::callLater([this, aliveGuard] {
+                      if (aliveGuard.expired()) {
+                        return;
+                      }
+                      close();
+                    });
+                  },
+              .configure = [scale = m_scale](
+                               Button& button
+                           ) { panel_button_style::configureHeaderIconButton(button, scale, 1.0F); },
           })
       );
     }

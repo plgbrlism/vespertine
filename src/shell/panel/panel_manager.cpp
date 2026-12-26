@@ -2320,9 +2320,7 @@ void PanelManager::applyAttachedReveal(float progress) {
   const float h = m_sceneRoot->height();
   const float panelW = m_panelVisualWidth > 0 ? static_cast<float>(m_panelVisualWidth) : w;
   const float panelH = m_panelVisualHeight > 0 ? static_cast<float>(m_panelVisualHeight) : h;
-  const auto variant = m_config
-      ? m_config->config().motion.panel
-      : PanelMotion::Standard;
+  const auto variant = m_config ? m_config->config().motion.panel : PanelMotion::Standard;
   const float travelX = (m_attachedRevealDirection == AttachedRevealDirection::Left
                          || m_attachedRevealDirection == AttachedRevealDirection::Right)
       ? panelW * (1.0F - m_attachedRevealProgress)
@@ -2358,8 +2356,8 @@ void PanelManager::applyAttachedReveal(float progress) {
   const float originY = static_cast<float>(m_panelInsetY) + panelH / 2.0F;
   const reveal::RevealTransform motion{t.scaleX, t.scaleY, contentX + t.offsetX, contentY + t.offsetY};
   const auto visibleBody = reveal::transformBodyRect(
-      {static_cast<float>(m_panelInsetX), static_cast<float>(m_panelInsetY),
-       static_cast<float>(m_panelVisualWidth), static_cast<float>(m_panelVisualHeight)},
+      {static_cast<float>(m_panelInsetX), static_cast<float>(m_panelInsetY), static_cast<float>(m_panelVisualWidth),
+       static_cast<float>(m_panelVisualHeight)},
       originX, originY, motion
   );
 
@@ -2409,9 +2407,7 @@ void PanelManager::applyDetachedReveal(float progress) {
   float clipW = surfaceW;
   float clipH = spanH;
 
-  const auto variant = m_config
-      ? m_config->config().motion.panel
-      : PanelMotion::Standard;
+  const auto variant = m_config ? m_config->config().motion.panel : PanelMotion::Standard;
   const bool directional = reveal::isDirectional(variant);
   if (directional) {
     switch (m_detachedRevealDirection) {
@@ -2437,8 +2433,8 @@ void PanelManager::applyDetachedReveal(float progress) {
   const float originX = static_cast<float>(m_panelInsetX) + static_cast<float>(m_panelVisualWidth) / 2.0F;
   const float originY = static_cast<float>(m_panelInsetY) + static_cast<float>(m_panelVisualHeight) / 2.0F;
   const auto visibleBody = reveal::transformBodyRect(
-      {static_cast<float>(m_panelInsetX), static_cast<float>(m_panelInsetY),
-       static_cast<float>(m_panelVisualWidth), static_cast<float>(m_panelVisualHeight)},
+      {static_cast<float>(m_panelInsetX), static_cast<float>(m_panelInsetY), static_cast<float>(m_panelVisualWidth),
+       static_cast<float>(m_panelVisualHeight)},
       originX, originY, t
   );
 
@@ -2457,14 +2453,14 @@ void PanelManager::applyDetachedReveal(float progress) {
   if (directional) {
     applyPanelCompositorBlur(
         m_panelInsetX, m_panelInsetY, static_cast<int>(m_panelVisualWidth), static_cast<int>(m_panelVisualHeight),
-        static_cast<int>(std::lround(clipX)), static_cast<int>(std::lround(clipY)), static_cast<int>(std::lround(clipW)),
-        static_cast<int>(std::lround(clipH))
+        static_cast<int>(std::lround(clipX)), static_cast<int>(std::lround(clipY)),
+        static_cast<int>(std::lround(clipW)), static_cast<int>(std::lround(clipH))
     );
   } else {
     applyPanelCompositorBlur(
         static_cast<int>(std::lround(visibleBody.x)), static_cast<int>(std::lround(visibleBody.y)),
-        static_cast<int>(std::lround(visibleBody.width)), static_cast<int>(std::lround(visibleBody.height)),
-        0, 0, static_cast<int>(std::lround(surfaceW)), static_cast<int>(std::lround(surfaceH))
+        static_cast<int>(std::lround(visibleBody.width)), static_cast<int>(std::lround(visibleBody.height)), 0, 0,
+        static_cast<int>(std::lround(surfaceW)), static_cast<int>(std::lround(surfaceH))
     );
   }
 }
@@ -2582,8 +2578,7 @@ void PanelManager::applyPanelCompositorBlur(
     return;
   }
 
-  const float backgroundOpacity =
-      m_attachedToBar ? m_attachedBackgroundOpacity : activeDetachedBackgroundOpacity();
+  const float backgroundOpacity = m_attachedToBar ? m_attachedBackgroundOpacity : activeDetachedBackgroundOpacity();
   if (shell::panel_surface::cardOpacity(m_config, backgroundOpacity) >= 0.999F) {
     if (blurTraceEnabled()) {
       kLog.debug("blur-trace panel-blur-clear reason=opaque-card");
@@ -2921,8 +2916,8 @@ void PanelManager::buildScene(std::uint32_t width, std::uint32_t height) {
           box.setZIndex(5);
           box.setVisible(false);
           box.setParticipatesInLayout(false);
-          const float dimRadius = m_attachedToBar ? Style::scaledRadiusXl(m_activePanel->contentScale())
-                                                  : Style::scaledRadiusXl();
+          const float dimRadius =
+              m_attachedToBar ? Style::scaledRadiusXl(m_activePanel->contentScale()) : Style::scaledRadiusXl();
           box.setRadii(Radii{dimRadius, dimRadius, dimRadius, dimRadius});
           if (m_attachedToBar) {
             box.setCornerShapes(attached_panel::cornerShapes(m_attachedBarPosition));
@@ -2956,8 +2951,8 @@ void PanelManager::buildScene(std::uint32_t width, std::uint32_t height) {
       applyDetachedReveal(0.0F);
       if (shellAnimationsEnabled(m_config)) {
         m_animations.animateSpring(
-            0.0F, 1.0F, MotionService::instance().resolve(SpringToken::SpatialFast), [this](float v) { applyDetachedReveal(v); }, {},
-            m_sceneRoot.get()
+            0.0F, 1.0F, MotionService::instance().resolve(SpringToken::SpatialFast),
+            [this](float v) { applyDetachedReveal(v); }, {}, m_sceneRoot.get()
         );
       } else {
         applyDetachedReveal(1.0F);
@@ -3076,8 +3071,8 @@ void PanelManager::placePanelChrome() {
   if (m_popupDim != nullptr) {
     m_popupDim->setPosition(bgX, bgY);
     m_popupDim->setSize(bgW, bgH);
-    const float dimRadius = m_attachedToBar ? Style::scaledRadiusXl(m_activePanel->contentScale())
-                                            : Style::scaledRadiusXl();
+    const float dimRadius =
+        m_attachedToBar ? Style::scaledRadiusXl(m_activePanel->contentScale()) : Style::scaledRadiusXl();
     m_popupDim->setRadii(Radii{dimRadius, dimRadius, dimRadius, dimRadius});
     if (m_attachedToBar) {
       m_popupDim->setCornerShapes(attached_panel::cornerShapes(m_attachedBarPosition));
@@ -3156,7 +3151,8 @@ void PanelManager::layoutActivePanel(Renderer& renderer) {
       setCardHeight(target);
     } else {
       m_contentFit.animation = m_animations.animateSpring(
-          static_cast<float>(m_panelVisualHeight), static_cast<float>(target), MotionService::instance().resolve(SpringToken::SpatialFast),
+          static_cast<float>(m_panelVisualHeight), static_cast<float>(target),
+          MotionService::instance().resolve(SpringToken::SpatialFast),
           [this](float height) {
             if (setCardHeight(static_cast<std::uint32_t>(std::lround(height)))) {
               placePanelChrome();
@@ -3328,7 +3324,8 @@ void PanelManager::registerIpc(IpcService& ipc) {
   );
 
   ipc.bind(
-      vespertine::cli::msg::panelOpen, [this, parseOpenArgs, unknownPanelError](const std::string& args) -> std::string {
+      vespertine::cli::msg::panelOpen,
+      [this, parseOpenArgs, unknownPanelError](const std::string& args) -> std::string {
         std::string panelId;
         std::string context;
         if (auto error = parseOpenArgs(args, "panel-open", panelId, context)) {

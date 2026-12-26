@@ -1,5 +1,6 @@
 #pragma once
 #include "config/config_types.h"
+
 #include <algorithm>
 #include <cstdint>
 
@@ -22,9 +23,8 @@ namespace vespertine::shell::panel::reveal {
     float height = 0.0F;
   };
 
-  inline RevealRect transformBodyRect(
-      const RevealRect& body, float originX, float originY, const RevealTransform& transform
-  ) noexcept {
+  inline RevealRect
+  transformBodyRect(const RevealRect& body, float originX, float originY, const RevealTransform& transform) noexcept {
     return {
         originX + (body.x - originX) * transform.scaleX + transform.offsetX,
         originY + (body.y - originY) * transform.scaleY + transform.offsetY,
@@ -33,13 +33,13 @@ namespace vespertine::shell::panel::reveal {
     };
   }
 
-  inline constexpr float kFluidTravel = 24.0F;   // logical px
-  inline constexpr float kFluidSquash = 0.02F;   // perpendicular swell
+  inline constexpr float kFluidTravel = 24.0F; // logical px
+  inline constexpr float kFluidSquash = 0.02F; // perpendicular swell
 
   inline bool isDirectional(PanelMotion variant) noexcept { return variant == PanelMotion::Directional; }
 
-  inline RevealTransform chromeTransform(float progress, PanelMotion variant,
-                                          RevealDirection dir, bool attached) noexcept {
+  inline RevealTransform
+  chromeTransform(float progress, PanelMotion variant, RevealDirection dir, bool attached) noexcept {
     const float p = std::clamp(progress, 0.0F, 1.0F);
     switch (variant) {
     case PanelMotion::Standard:

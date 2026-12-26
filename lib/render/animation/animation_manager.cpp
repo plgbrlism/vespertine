@@ -108,7 +108,7 @@ void AnimationManager::reduceMotion() {
     anim.elapsedMs = 0.0F;
     anim.startedAt = now
         - std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-                                 std::chrono::duration<float, std::milli>(kReducedMotionDurationMs)
+                         std::chrono::duration<float, std::milli>(kReducedMotionDurationMs)
         );
   }
 
@@ -143,15 +143,12 @@ void AnimationManager::reduceMotion() {
   }
 }
 
-
 void AnimationManager::cancelForOwner(const void* owner) {
   if (owner == nullptr) {
     return;
   }
   std::erase_if(m_animations, [owner](const Entry& e) { return e.owner == owner; });
-  std::erase_if(m_springs, [owner](const auto& pair) {
-    return pair.second.owner == owner;
-  });
+  std::erase_if(m_springs, [owner](const auto& pair) { return pair.second.owner == owner; });
 }
 
 void AnimationManager::tick(float deltaMs) {
@@ -199,13 +196,11 @@ void AnimationManager::tick(float deltaMs) {
   tickSprings(deltaMs * 0.001F);
 }
 
-bool AnimationManager::hasActive() const {
-  return !m_animations.empty() || hasActiveSprings();
-}
+bool AnimationManager::hasActive() const { return !m_animations.empty() || hasActiveSprings(); }
 
 AnimationManager::Id AnimationManager::animateSpring(
-    float initial, float target, SpringSpec spec, std::function<void(float)> setter,
-    std::function<void()> onComplete, const void* owner, float eps_x, float eps_v
+    float initial, float target, SpringSpec spec, std::function<void(float)> setter, std::function<void()> onComplete,
+    const void* owner, float eps_x, float eps_v
 ) {
   if (!MotionService::instance().enabled()) {
     if (setter) {
@@ -219,10 +214,23 @@ AnimationManager::Id AnimationManager::animateSpring(
 
   const Id id = m_nextId++;
   m_springs.emplace(
-      id, SpringState{
-              initial, 0.0F, initial, 0.0F, target, spec.dampingRatio, spec.stiffness, 0.0F,
-              eps_x, eps_v, std::move(setter), std::move(onComplete), owner, false,
-          }
+      id,
+      SpringState{
+          initial,
+          0.0F,
+          initial,
+          0.0F,
+          target,
+          spec.dampingRatio,
+          spec.stiffness,
+          0.0F,
+          eps_x,
+          eps_v,
+          std::move(setter),
+          std::move(onComplete),
+          owner,
+          false,
+      }
   );
   requestFrame();
   return id;

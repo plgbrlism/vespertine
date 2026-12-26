@@ -548,7 +548,8 @@ namespace vespertine::cli {
       const Command& command = *state.command;
       const std::string path = pathArgs(state.path);
       const std::string exactCondition = path.empty() ? "__vespertine_exact_path" : "__vespertine_exact_path " + path;
-      const std::string prefixCondition = path.empty() ? "__vespertine_path_prefix" : "__vespertine_path_prefix " + path;
+      const std::string prefixCondition =
+          path.empty() ? "__vespertine_path_prefix" : "__vespertine_path_prefix " + path;
 
       for (const Command& child : command.subcommands) {
         if (child.hidden) {

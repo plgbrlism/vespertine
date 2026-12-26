@@ -12,9 +12,9 @@
 #include "scripting/plugin_catalog.h"
 #include "scripting/plugin_recommendations.h"
 #include "scripting/plugin_registry.h"
+#include "shell/controls/search_picker.h"
 #include "shell/dialog_popup_settings.h"
 #include "shell/dialogs/file_dialog.h"
-#include "shell/controls/search_picker.h"
 #include "shell/panel/panel_header_style.h"
 #include "shell/settings/bar_widget_editor.h"
 #include "shell/settings/color_spec_picker.h"
@@ -586,8 +586,7 @@ void SettingsWindow::openSearchPickerPopup(settings::SearchPickerOpenRequest req
                         .selectedValue = state->request.selectedValue,
                         .options = state->options,
                         .flexGrow = 1.0F,
-                        .onActivated =
-                            [commit](const SearchPickerOption& option) { commit(option.value); },
+                        .onActivated = [commit](const SearchPickerOption& option) { commit(option.value); },
                         .onCancel = closeModal,
                         .configure =
                             [](SearchPicker& picker) {
@@ -2667,8 +2666,6 @@ void SettingsWindow::openPluginStore() {
   }).detach();
 }
 
-
-
 void SettingsWindow::openCommunityTemplateStore() {
   if (m_config == nullptr
       || m_wayland == nullptr
@@ -2754,8 +2751,7 @@ void SettingsWindow::openBuiltinTemplateStore() {
   const float scale = contentScale();
   auto catalog = vespertine::theme::availableTemplates();
   auto selectedIds = std::make_shared<std::unordered_set<std::string>>(
-      m_config->config().theme.templates.builtinIds.begin(),
-      m_config->config().theme.templates.builtinIds.end()
+      m_config->config().theme.templates.builtinIds.begin(), m_config->config().theme.templates.builtinIds.end()
   );
 
   auto commitSelection = [this, selectedIds, catalog] {

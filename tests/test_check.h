@@ -65,6 +65,6 @@ namespace vespertine::test {
 #define TEST_CHECK(...) ::vespertine::test::check(static_cast<bool>(__VA_ARGS__), #__VA_ARGS__)
 
 #define TEST_NEAR(actual, expected, tolerance)                                                                         \
-  ::vespertine::test::checkNear(                                                                                         \
+  ::vespertine::test::checkNear(                                                                                       \
       (actual), (expected), (tolerance), "TEST_NEAR(" #actual ", " #expected ", " #tolerance ")"                       \
   )

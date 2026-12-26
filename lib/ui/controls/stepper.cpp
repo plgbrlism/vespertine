@@ -32,7 +32,6 @@ namespace {
 
   float valueInputHorizontalPadding(float scale) { return Style::spaceSm * scale; }
 
-
 } // namespace
 
 Stepper::Stepper() {

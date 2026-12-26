@@ -55,14 +55,18 @@ int main() {
   // Shaped like com.microsoft.VSCode / com.microsoft.VSCodeInsiders (issue #5250), with made-up names
   // because the scan always appends /usr/share and host entries or themed icons must not interfere.
   writeDesktopEntry(
-      applications, "org.example.VespertineSample", "Vespertine Sample", "vespertinesample", "org.example.VespertineSample"
+      applications, "org.example.VespertineSample", "Vespertine Sample", "vespertinesample",
+      "org.example.VespertineSample"
   );
   writeDesktopEntry(
       applications, "org.example.VespertineSampleInsiders", "Vespertine Sample - Insiders", "vespertinesample-insiders",
       "org.example.VespertineSampleInsiders"
   );
-  writeDesktopEntry(applications, "org.example.vespertinewrapped", "Wrapped Sample", "org.example.vespertinewrapped", "");
-  for (const char* icon : {"vespertinesample.png", "vespertinesample-insiders.png", "org.example.vespertinewrapped.png"}) {
+  writeDesktopEntry(
+      applications, "org.example.vespertinewrapped", "Wrapped Sample", "org.example.vespertinewrapped", ""
+  );
+  for (const char* icon :
+       {"vespertinesample.png", "vespertinesample-insiders.png", "org.example.vespertinewrapped.png"}) {
     std::ofstream(pixmaps / icon) << "png";
   }
 

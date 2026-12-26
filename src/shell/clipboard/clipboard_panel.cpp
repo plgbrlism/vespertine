@@ -200,16 +200,15 @@ namespace {
         .visible = visible,
         .participatesInLayout = participatesInLayout,
         .onClick = std::move(onClick),
-        .configure =
-            [scale, variant, headerStyle, surfaceOpacity](Button& button) {
-              if (!headerStyle) {
-                return;
-              }
-              panel_button_style::configureHeaderIconButton(button, scale, surfaceOpacity);
-              if (variant != ButtonVariant::Default) {
-                button.setVariant(variant);
-              }
-            },
+        .configure = [scale, variant, headerStyle, surfaceOpacity](Button& button) {
+          if (!headerStyle) {
+            return;
+          }
+          panel_button_style::configureHeaderIconButton(button, scale, surfaceOpacity);
+          if (variant != ButtonVariant::Default) {
+            button.setVariant(variant);
+          }
+        },
     });
   }
 
@@ -684,8 +683,7 @@ void ClipboardPanel::create() {
   const bool listItemBackground = m_config != nullptr && m_config->config().shell.panel.listItemBackground;
   m_listAdapter = std::make_unique<ClipboardListAdapter>(
       scale, m_clipboard, m_asyncTextures,
-      listItemBackground ? std::optional(surfaceFillColorSpec(ColorRole::SurfaceContainer))
-                         : std::nullopt
+      listItemBackground ? std::optional(surfaceFillColorSpec(ColorRole::SurfaceContainer)) : std::nullopt
   );
   m_listAdapter->setFilteredIndices(&m_filteredIndices);
   m_listAdapter->setOnActivate([this](std::size_t index) {
@@ -740,8 +738,8 @@ void ClipboardPanel::create() {
           panelCardOpacity()
       ),
       makeCompactIconButton(
-          &m_imageActionButton, "photo-edit", ButtonVariant::Default, scale, [this] { runImageAction(); }, false,
-          false, true, panelCardOpacity()
+          &m_imageActionButton, "photo-edit", ButtonVariant::Default, scale, [this] { runImageAction(); }, false, false,
+          true, panelCardOpacity()
       ),
       makeCompactIconButton(
           &m_pinButton, "pin", ButtonVariant::Default, scale, [this] { togglePinSelected(); }, true, true, true,

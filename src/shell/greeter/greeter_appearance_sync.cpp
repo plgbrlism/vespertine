@@ -443,8 +443,8 @@ namespace {
     appearance.insert_or_assign("scheme", "Synced");
     appearance.insert_or_assign("theme_mode", std::string(resolvedMode));
     const float greeterScale = (Style::cornerShape() == Style::CornerShapePreset::Sharp) ? 0.0F
-        : (Style::cornerShape() == Style::CornerShapePreset::Round) ? 2.0F
-        : 1.0F;
+        : (Style::cornerShape() == Style::CornerShapePreset::Round)                      ? 2.0F
+                                                                                         : 1.0F;
     appearance.insert_or_assign("corner_radius_scale", static_cast<double>(greeterScale));
     // The greeter runs as another user and cannot read this user's GTK font setting.
     appearance.insert_or_assign("font_family", text::resolveFontFamily(config.shell.fontFamily));

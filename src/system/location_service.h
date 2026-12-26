@@ -68,9 +68,7 @@ private:
   void requestRefresh();
   void startGeolocate();
   void startAddressGeocode();
-  void handleResponse(
-      const std::filesystem::path& path, bool autoLocated, bool success, std::uint64_t serial
-  );
+  void handleResponse(const std::filesystem::path& path, bool autoLocated, bool success, std::uint64_t serial);
   void clearResolved();
   void scheduleRetryAfterFailure();
   void loadCache();

@@ -818,14 +818,15 @@ ColorPickerSheet::ColorPickerSheet(float chromeScale) : m_chromeScale(std::max(0
     headerRow->addChild(
         ui::button({
             .glyph = "close",
-            .onClick = [this] {
-              if (m_onCancel) {
-                m_onCancel();
-              }
-            },
-            .configure = [scale = m_chromeScale](Button& button) {
-              panel_button_style::configureHeaderIconButton(button, scale, 1.0F);
-            },
+            .onClick =
+                [this] {
+                  if (m_onCancel) {
+                    m_onCancel();
+                  }
+                },
+            .configure = [scale = m_chromeScale](
+                             Button& button
+                         ) { panel_button_style::configureHeaderIconButton(button, scale, 1.0F); },
         })
     );
   }

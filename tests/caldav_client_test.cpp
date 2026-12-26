@@ -273,9 +273,24 @@ int main() {
         }
     );
 
-    ok = expect(drainUntil([&] { return mgCompleted; }), "upstream check") && ok;    ok = expect(mgOk, "upstream check") && ok;    ok = expect(mgOnMainThread, "upstream check") && ok;    ok = expect(sent.size() == 2, "upstream check") && ok;    ok = expect(sent[0].body.contains("calendar-query"), "upstream check") && ok;    ok = expect(sent[1].method == "REPORT", "upstream check") && ok;    ok = expect(sent[1].url == account.url, "upstream check") && ok;    ok = expect(sent[1].allowRedirectAuth, "upstream check") && ok;    ok = expect(sent[1].body.contains("calendar-multiget"), "upstream check") && ok;    ok = expect(sent[1].body.contains("<D:href>/calendar/ev1.ics</D:href>"), "upstream check") && ok;    ok = expect(sent[1].body.contains("<D:href>/calendar/a&amp;b.ics</D:href>"), "upstream check") && ok;    ok = expect(!sent[1].body.contains("<D:href>/calendar/</D:href>"), "upstream check") && ok;    ok = expect(!sent[1].body.contains("gone.ics"), "upstream check") && ok;    // Duplicate href must only be requested once.
+    ok = expect(drainUntil([&] { return mgCompleted; }), "upstream check") && ok;
+    ok = expect(mgOk, "upstream check") && ok;
+    ok = expect(mgOnMainThread, "upstream check") && ok;
+    ok = expect(sent.size() == 2, "upstream check") && ok;
+    ok = expect(sent[0].body.contains("calendar-query"), "upstream check") && ok;
+    ok = expect(sent[1].method == "REPORT", "upstream check") && ok;
+    ok = expect(sent[1].url == account.url, "upstream check") && ok;
+    ok = expect(sent[1].allowRedirectAuth, "upstream check") && ok;
+    ok = expect(sent[1].body.contains("calendar-multiget"), "upstream check") && ok;
+    ok = expect(sent[1].body.contains("<D:href>/calendar/ev1.ics</D:href>"), "upstream check") && ok;
+    ok = expect(sent[1].body.contains("<D:href>/calendar/a&amp;b.ics</D:href>"), "upstream check") && ok;
+    ok = expect(!sent[1].body.contains("<D:href>/calendar/</D:href>"), "upstream check") && ok;
+    ok = expect(!sent[1].body.contains("gone.ics"), "upstream check")
+        && ok; // Duplicate href must only be requested once.
     const std::size_t firstPos = sent[1].body.find("/calendar/ev1.ics");
-    ok = expect(sent[1].body.find("/calendar/ev1.ics", firstPos + 1) == std::string::npos, "upstream check") && ok;    ok = expect(mgEvents.size() == 2, "upstream check") && ok;  }
+    ok = expect(sent[1].body.find("/calendar/ev1.ics", firstPos + 1) == std::string::npos, "upstream check") && ok;
+    ok = expect(mgEvents.size() == 2, "upstream check") && ok;
+  }
 
   // Partial inline responses keep inline calendar-data and only multiget the omitted hrefs.
   {
@@ -312,11 +327,17 @@ int main() {
     }};
     partialClient.fetchEvents(
         account, utc(2024, 1, 1), utc(2024, 2, 1), false, [&](calendar::SyncFailure failure, const auto& events) {
-          ok = expect(failure == calendar::SyncFailure::None, "upstream check") && ok;          partialCount = events.size();
+          ok = expect(failure == calendar::SyncFailure::None, "upstream check") && ok;
+          partialCount = events.size();
           partialDone = true;
         }
     );
-    ok = expect(drainUntil([&] { return partialDone; }), "upstream check") && ok;    ok = expect(sent.size() == 2, "upstream check") && ok;    ok = expect(!sent[1].body.contains("inline.ics"), "upstream check") && ok;    ok = expect(sent[1].body.contains("deferred.ics"), "upstream check") && ok;    ok = expect(partialCount == 2, "upstream check") && ok;  }
+    ok = expect(drainUntil([&] { return partialDone; }), "upstream check") && ok;
+    ok = expect(sent.size() == 2, "upstream check") && ok;
+    ok = expect(!sent[1].body.contains("inline.ics"), "upstream check") && ok;
+    ok = expect(sent[1].body.contains("deferred.ics"), "upstream check") && ok;
+    ok = expect(partialCount == 2, "upstream check") && ok;
+  }
 
   // Large href lists are chunked across multiple calendar-multiget requests.
   {
@@ -396,7 +417,9 @@ int main() {
     mgFailClient.fetchEvents(
         account, utc(2024, 1, 1), utc(2024, 2, 1), false, [&](calendar::SyncFailure f, const auto&) { mgFailure = f; }
     );
-    ok = expect(drainUntil([&] { return mgFailure.has_value(); }), "upstream check") && ok;    ok = expect(failReqs == 2, "upstream check") && ok;    ok = expect(*mgFailure == calendar::SyncFailure::Server, "upstream check") && ok;
+    ok = expect(drainUntil([&] { return mgFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(failReqs == 2, "upstream check") && ok;
+    ok = expect(*mgFailure == calendar::SyncFailure::Server, "upstream check") && ok;
     std::size_t stillOmittedReqs = 0;
     std::optional<calendar::SyncFailure> stillOmittedFailure;
     std::size_t stillOmittedCount = 99;
@@ -411,7 +434,10 @@ int main() {
           stillOmittedCount = events.size();
         }
     );
-    ok = expect(drainUntil([&] { return stillOmittedFailure.has_value(); }), "upstream check") && ok;    ok = expect(stillOmittedReqs == 2, "upstream check") && ok;    ok = expect(*stillOmittedFailure == calendar::SyncFailure::InvalidResponse, "upstream check") && ok;    ok = expect(stillOmittedCount == 0, "upstream check") && ok;
+    ok = expect(drainUntil([&] { return stillOmittedFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(stillOmittedReqs == 2, "upstream check") && ok;
+    ok = expect(*stillOmittedFailure == calendar::SyncFailure::InvalidResponse, "upstream check") && ok;
+    ok = expect(stillOmittedCount == 0, "upstream check") && ok;
     std::size_t droppedReqs = 0;
     std::optional<calendar::SyncFailure> droppedFailure;
     calendar::CalDavClient mgDroppedClient{[&](const HttpRequest&,
@@ -425,7 +451,10 @@ int main() {
         account, utc(2024, 1, 1), utc(2024, 2, 1), false,
         [&](calendar::SyncFailure f, const auto&) { droppedFailure = f; }
     );
-    ok = expect(drainUntil([&] { return droppedFailure.has_value(); }), "upstream check") && ok;    ok = expect(droppedReqs == 2, "upstream check") && ok;    ok = expect(*droppedFailure == calendar::SyncFailure::InvalidResponse, "upstream check") && ok;  }
+    ok = expect(drainUntil([&] { return droppedFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(droppedReqs == 2, "upstream check") && ok;
+    ok = expect(*droppedFailure == calendar::SyncFailure::InvalidResponse, "upstream check") && ok;
+  }
 
   // Hrefs differing only in query or in non-unreserved escapes are distinct resources; a
   // collection-level 507 truncation notice does not fail the refresh.
@@ -464,7 +493,14 @@ int main() {
         account, utc(2024, 1, 1), utc(2024, 2, 1), false,
         [&](calendar::SyncFailure f, const auto&) { queryFailure = f; }
     );
-    ok = expect(drainUntil([&] { return queryFailure.has_value(); }), "upstream check") && ok;    ok = expect(sent.size() == 2, "upstream check") && ok;    ok = expect(sent[1].body.contains("<D:href>/calendar/event.ics?id=1</D:href>"), "upstream check") && ok;    ok = expect(sent[1].body.contains("<D:href>/calendar/event.ics?id=2</D:href>"), "upstream check") && ok;    ok = expect(sent[1].body.contains("<D:href>/calendar/a%2Fb.ics</D:href>"), "upstream check") && ok;    ok = expect(sent[1].body.contains("<D:href>/calendar/a%252Fb.ics</D:href>"), "upstream check") && ok;    ok = expect(*queryFailure == calendar::SyncFailure::InvalidResponse, "upstream check") && ok;  }
+    ok = expect(drainUntil([&] { return queryFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(sent.size() == 2, "upstream check") && ok;
+    ok = expect(sent[1].body.contains("<D:href>/calendar/event.ics?id=1</D:href>"), "upstream check") && ok;
+    ok = expect(sent[1].body.contains("<D:href>/calendar/event.ics?id=2</D:href>"), "upstream check") && ok;
+    ok = expect(sent[1].body.contains("<D:href>/calendar/a%2Fb.ics</D:href>"), "upstream check") && ok;
+    ok = expect(sent[1].body.contains("<D:href>/calendar/a%252Fb.ics</D:href>"), "upstream check") && ok;
+    ok = expect(*queryFailure == calendar::SyncFailure::InvalidResponse, "upstream check") && ok;
+  }
 
   // A query-addressed resource is not the collection even when their paths match.
   {
@@ -488,7 +524,11 @@ int main() {
         queryAccount, utc(2024, 1, 1), utc(2024, 2, 1), false,
         [&](calendar::SyncFailure f, const auto&) { selfFailure = f; }
     );
-    ok = expect(drainUntil([&] { return selfFailure.has_value(); }), "upstream check") && ok;    ok = expect(sent.size() == 2, "upstream check") && ok;    ok = expect(sent[1].body.contains("<D:href>/calendar?event=1</D:href>"), "upstream check") && ok;    ok = expect(!sent[1].body.contains("collection=x"), "upstream check") && ok;  }
+    ok = expect(drainUntil([&] { return selfFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(sent.size() == 2, "upstream check") && ok;
+    ok = expect(sent[1].body.contains("<D:href>/calendar?event=1</D:href>"), "upstream check") && ok;
+    ok = expect(!sent[1].body.contains("collection=x"), "upstream check") && ok;
+  }
 
   // Partial 207 failure: calendar-query returns one event inline and an href for a second,
   // then calendar-multiget returns 207 with a propstat 500 for that second event's calendar-data.
@@ -529,7 +569,11 @@ int main() {
           partialCount = events.size();
         }
     );
-    ok = expect(drainUntil([&] { return partialFailure.has_value(); }), "upstream check") && ok;    ok = expect(reqs == 2, "upstream check") && ok;    ok = expect(*partialFailure == calendar::SyncFailure::Server, "upstream check") && ok;    ok = expect(partialCount == 0, "upstream check") && ok;  }
+    ok = expect(drainUntil([&] { return partialFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(reqs == 2, "upstream check") && ok;
+    ok = expect(*partialFailure == calendar::SyncFailure::Server, "upstream check") && ok;
+    ok = expect(partialCount == 0, "upstream check") && ok;
+  }
 
   // Genuinely empty calendars and resources confirmed deleted during calendar-multiget
   // (response-level 404 or 410) must still sync normally.
@@ -554,7 +598,10 @@ int main() {
           emptyCalCount = events.size();
         }
     );
-    ok = expect(drainUntil([&] { return emptyCalFailure.has_value(); }), "upstream check") && ok;    ok = expect(emptyCalReqs == 1, "upstream check") && ok;    ok = expect(*emptyCalFailure == calendar::SyncFailure::None, "upstream check") && ok;    ok = expect(emptyCalCount == 0, "upstream check") && ok;
+    ok = expect(drainUntil([&] { return emptyCalFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(emptyCalReqs == 1, "upstream check") && ok;
+    ok = expect(*emptyCalFailure == calendar::SyncFailure::None, "upstream check") && ok;
+    ok = expect(emptyCalCount == 0, "upstream check") && ok;
     const std::string partialDeletedQueryBody =
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
         "<D:multistatus xmlns:D=\"DAV:\" xmlns:C=\"urn:ietf:params:xml:ns:caldav\">"
@@ -589,7 +636,10 @@ int main() {
           delCount = events.size();
         }
     );
-    ok = expect(drainUntil([&] { return delFailure.has_value(); }), "upstream check") && ok;    ok = expect(delReqs == 2, "upstream check") && ok;    ok = expect(*delFailure == calendar::SyncFailure::None, "upstream check") && ok;    ok = expect(delCount == 1, "upstream check") && ok;
+    ok = expect(drainUntil([&] { return delFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(delReqs == 2, "upstream check") && ok;
+    ok = expect(*delFailure == calendar::SyncFailure::None, "upstream check") && ok;
+    ok = expect(delCount == 1, "upstream check") && ok;
     const std::string onlyDeletedQueryBody =
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
         "<D:multistatus xmlns:D=\"DAV:\" xmlns:C=\"urn:ietf:params:xml:ns:caldav\">"
@@ -619,7 +669,11 @@ int main() {
           goneCount = events.size();
         }
     );
-    ok = expect(drainUntil([&] { return goneFailure.has_value(); }), "upstream check") && ok;    ok = expect(goneReqs == 2, "upstream check") && ok;    ok = expect(*goneFailure == calendar::SyncFailure::None, "upstream check") && ok;    ok = expect(goneCount == 0, "upstream check") && ok;  }
+    ok = expect(drainUntil([&] { return goneFailure.has_value(); }), "upstream check") && ok;
+    ok = expect(goneReqs == 2, "upstream check") && ok;
+    ok = expect(*goneFailure == calendar::SyncFailure::None, "upstream check") && ok;
+    ok = expect(goneCount == 0, "upstream check") && ok;
+  }
 
   return ok ? 0 : 1;
 }

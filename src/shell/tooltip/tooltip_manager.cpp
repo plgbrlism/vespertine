@@ -38,9 +38,7 @@ namespace {
   // (e.g. rising bitrate). Resolved via fontconfig — respects the user's `monospace` alias.
   constexpr std::string_view kValueFontFamily = "monospace";
 
-  std::unique_ptr<Label> makeTooltipTextLabel(
-      std::string_view text, float fontSize, float maxWidth, ColorSpec color
-  ) {
+  std::unique_ptr<Label> makeTooltipTextLabel(std::string_view text, float fontSize, float maxWidth, ColorSpec color) {
     return ui::label({
         .text = std::string(text),
         .fontSize = fontSize,

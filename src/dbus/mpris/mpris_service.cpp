@@ -2507,7 +2507,9 @@ void MprisService::dismissPlayer(const std::string& busName) {
 
 bool MprisService::onPlayPausePlayer(const std::string& busName) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!m_players.contains(busName)) {
@@ -2525,7 +2527,9 @@ bool MprisService::onPlayPausePlayer(const std::string& busName) {
 
 bool MprisService::onPlayPlayer(const std::string& busName) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
   if (!m_players.contains(busName)) {
     throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.NotFound"}, "player was not found");
@@ -2539,7 +2543,9 @@ bool MprisService::onPlayPlayer(const std::string& busName) {
 
 bool MprisService::onPausePlayer(const std::string& busName) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
   if (!m_players.contains(busName)) {
     throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.NotFound"}, "player was not found");
@@ -2553,7 +2559,9 @@ bool MprisService::onPausePlayer(const std::string& busName) {
 
 bool MprisService::onStopPlayer(const std::string& busName) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!m_players.contains(busName)) {
@@ -2569,7 +2577,9 @@ bool MprisService::onStopPlayer(const std::string& busName) {
 
 bool MprisService::onNextPlayer(const std::string& busName) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!m_players.contains(busName)) {
@@ -2585,7 +2595,9 @@ bool MprisService::onNextPlayer(const std::string& busName) {
 
 bool MprisService::onPreviousPlayer(const std::string& busName) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!m_players.contains(busName)) {
@@ -2594,7 +2606,9 @@ bool MprisService::onPreviousPlayer(const std::string& busName) {
 
   const bool ok = previous(busName);
   if (!ok) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.NotSupported"}, "player does not support Previous");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.NotSupported"}, "player does not support Previous"
+    );
   }
   return true;
 }
@@ -2649,7 +2663,9 @@ bool MprisService::onPreviousActive() {
 
 bool MprisService::onSeekPlayer(const std::string& busName, int64_t offsetUs) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!m_players.contains(busName)) {
@@ -2672,7 +2688,9 @@ bool MprisService::onSeekActive(int64_t offsetUs) {
 
 bool MprisService::onSetPositionPlayer(const std::string& busName, int64_t positionUs) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!m_players.contains(busName)) {
@@ -2697,7 +2715,9 @@ bool MprisService::onSetPositionActive(int64_t positionUs) {
 
 int64_t MprisService::onGetPositionPlayer(const std::string& busName) const {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   const auto pos = position(busName);
@@ -2717,7 +2737,9 @@ int64_t MprisService::onGetPositionActive() const {
 
 double MprisService::onGetVolumePlayer(const std::string& busName) const {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   const auto currentVolume = volume(busName);
@@ -2737,7 +2759,9 @@ double MprisService::onGetVolumeActive() const {
 
 bool MprisService::onSetVolumePlayer(const std::string& busName, double volume) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!std::isfinite(volume) || volume < 0.0) {
@@ -2768,7 +2792,9 @@ bool MprisService::onSetVolumeActive(double volume) {
 
 bool MprisService::onGetShufflePlayer(const std::string& busName) const {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   const auto currentShuffle = shuffle(busName);
@@ -2788,7 +2814,9 @@ bool MprisService::onGetShuffleActive() const {
 
 bool MprisService::onSetShufflePlayer(const std::string& busName, bool shuffle) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!m_players.contains(busName)) {
@@ -2813,7 +2841,9 @@ bool MprisService::onSetShuffleActive(bool shuffle) {
 
 std::string MprisService::onGetLoopStatusPlayer(const std::string& busName) const {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   const auto currentLoopStatus = loopStatus(busName);
@@ -2833,12 +2863,15 @@ std::string MprisService::onGetLoopStatusActive() const {
 
 bool MprisService::onSetLoopStatusPlayer(const std::string& busName, const std::string& loopStatus) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!is_valid_loop_status(loopStatus)) {
     throw sdbus::Error(
-        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "loop_status must be one of: None, Track, Playlist"
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"},
+        "loop_status must be one of: None, Track, Playlist"
     );
   }
 
@@ -2864,7 +2897,9 @@ bool MprisService::onSetLoopStatusActive(const std::string& loopStatus) {
 
 bool MprisService::onSetActivePlayerPreference(const std::string& busName) {
   if (busName.empty()) {
-    throw sdbus::Error(sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty");
+    throw sdbus::Error(
+        sdbus::Error::Name{"dev.vespertine.Mpris.Error.InvalidArgs"}, "player_bus_name must not be empty"
+    );
   }
 
   if (!setPinnedPlayerPreference(busName)) {

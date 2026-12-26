@@ -183,9 +183,7 @@ ColorSpec surfaceFillColorSpec(ColorRole role, float alpha) noexcept {
   return spec;
 }
 
-ColorSpec hoverFillColorSpec() noexcept {
-  return surfaceFillColorSpec(ColorRole::Hover);
-}
+ColorSpec hoverFillColorSpec() noexcept { return surfaceFillColorSpec(ColorRole::Hover); }
 
 ColorSpec fixedColorSpec(const Color& color) noexcept {
   return ColorSpec{.role = std::nullopt, .fixed = color, .alpha = 1.0F};

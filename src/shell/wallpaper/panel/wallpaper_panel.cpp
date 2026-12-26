@@ -13,8 +13,8 @@
 #include "shell/dialogs/color_picker_dialog.h"
 #include "shell/dialogs/search_picker_popup.h"
 #include "shell/palette_swatch_preview.h"
-#include "shell/panel/panel_header_style.h"
 #include "shell/panel/panel_button_style.h"
+#include "shell/panel/panel_header_style.h"
 #include "shell/panel/panel_manager.h"
 #include "shell/tooltip/tooltip_manager.h"
 #include "shell/wallpaper/panel/wallpaper_tile.h"
@@ -498,9 +498,9 @@ void WallpaperPanel::create() {
           .glyph = "arrow-big-up",
           .tooltip = i18n::tr("wallpaper.panel.navigate-up"),
           .onClick = [this] { navigateUp(); },
-          .configure = [this, scale](Button& button) {
-            panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity());
-          },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
 
@@ -562,9 +562,9 @@ void WallpaperPanel::create() {
           .glyph = "color-picker",
           .tooltip = i18n::tr("wallpaper.panel.choose-color"),
           .onClick = [this] { applyColorWallpaper(); },
-          .configure = [this, scale](Button& button) {
-            panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity());
-          },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
 
@@ -574,9 +574,9 @@ void WallpaperPanel::create() {
           .glyph = std::string(sortModeGlyph(m_sortMode)),
           .tooltip = i18n::tr(sortModeTooltipKey(m_sortMode)),
           .onClick = [this] { cycleSortMode(); },
-          .configure = [this, scale](Button& button) {
-            panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity());
-          },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
 
@@ -585,20 +585,21 @@ void WallpaperPanel::create() {
           .out = &m_refreshButton,
           .glyph = "refresh",
           .tooltip = i18n::tr("wallpaper.panel.refresh"),
-          .onClick = [this] {
-            if (m_scanner != nullptr) {
-              m_scanner->invalidate();
-            }
-            refreshVisibleEntries();
-            resetSelection();
-            rebindGrid();
-            syncBrowseChrome();
-            m_dirty = true;
-            PanelManager::instance().refresh();
-          },
-          .configure = [this, scale](Button& button) {
-            panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity());
-          },
+          .onClick =
+              [this] {
+                if (m_scanner != nullptr) {
+                  m_scanner->invalidate();
+                }
+                refreshVisibleEntries();
+                resetSelection();
+                rebindGrid();
+                syncBrowseChrome();
+                m_dirty = true;
+                PanelManager::instance().refresh();
+              },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
 
@@ -609,9 +610,9 @@ void WallpaperPanel::create() {
             .glyph = "close",
             .tooltip = i18n::tr("wallpaper.panel.close"),
             .onClick = [] { PanelManager::instance().close(); },
-            .configure = [this, scale](Button& button) {
-              panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity());
-            },
+            .configure = [this, scale](
+                             Button& button
+                         ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
         })
     );
   }

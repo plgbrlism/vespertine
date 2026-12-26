@@ -116,8 +116,8 @@ namespace settings {
   }
 
   void TemplateStoreTile::bind(
-      std::string_view name, std::string_view category, bool enabled, bool hasReadme,
-      std::string_view tooltip, std::function<void(bool enabled)> onToggle, std::function<void()> onReadme
+      std::string_view name, std::string_view category, bool enabled, bool hasReadme, std::string_view tooltip,
+      std::function<void(bool enabled)> onToggle, std::function<void()> onReadme
   ) {
     m_nameLabel->setText(name);
     m_categoryLabel->setText(category);

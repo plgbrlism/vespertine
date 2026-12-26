@@ -103,8 +103,7 @@ namespace {
         std::println(stderr, "cairo_text_renderer_test: FAIL: middle ellipsis spacing at scale {}", scale);
         return 1;
       }
-      const auto again =
-          renderer.measure(scale, text, 14.0F, font, budget, 1, TextAlign::Start, TextEllipsize::Middle);
+      const auto again = renderer.measure(scale, text, 14.0F, font, budget, 1, TextAlign::Start, TextEllipsize::Middle);
       if (!sameMetrics(compact, again)) {
         std::println(stderr, "cairo_text_renderer_test: FAIL: middle ellipsis measurement not repeatable");
         return 1;
@@ -170,7 +169,6 @@ namespace {
       }
     }
   }
-
 
 } // namespace
 

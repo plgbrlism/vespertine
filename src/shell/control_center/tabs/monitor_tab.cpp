@@ -119,7 +119,9 @@ std::unique_ptr<Flex> MonitorTab::createHeaderActions() {
                   m_brightness->requestDdcRescan();
                 }
               },
-          .configure = [this, scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
   syncHeaderActions();

@@ -159,18 +159,18 @@ void FileDialogView::create() {
     headerRow->addChild(
         ui::button({
             .glyph = "close",
-            .onClick = [this] {
-              const std::weak_ptr<void> aliveGuard = m_aliveGuard;
-              DeferredCall::callLater([this, aliveGuard] {
-                if (aliveGuard.expired()) {
-                  return;
-                }
-                cancelDialog();
-              });
-            },
-            .configure = [scale](Button& button) {
-              panel_button_style::configureHeaderIconButton(button, scale, 1.0F);
-            },
+            .onClick =
+                [this] {
+                  const std::weak_ptr<void> aliveGuard = m_aliveGuard;
+                  DeferredCall::callLater([this, aliveGuard] {
+                    if (aliveGuard.expired()) {
+                      return;
+                    }
+                    cancelDialog();
+                  });
+                },
+            .configure =
+                [scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale, 1.0F); },
         })
     );
   }
@@ -272,69 +272,69 @@ void FileDialogView::create() {
   });
 
   auto sortRow = ui::row(
-          {
-              .align = FlexAlign::Center,
-              .gap = Style::spaceSm * scale,
-          },
-          ui::button({
-              .out = &m_nameSortButton,
-              .text = i18n::tr("ui.dialogs.file.sort.name"),
-              .contentAlign = ButtonContentAlign::Start,
-              .variant = ButtonVariant::Ghost,
-              .minHeight = Style::controlHeightSm * scale,
-              .paddingV = Style::spaceXs * scale,
-              .paddingH = Style::spaceSm * scale,
-              .flexGrow = 1.0F,
-              .onClick =
-                  [this] {
-                    const std::weak_ptr<void> aliveGuard = m_aliveGuard;
-                    DeferredCall::callLater([this, aliveGuard] {
-                      if (aliveGuard.expired()) {
-                        return;
-                      }
-                      setSort(FileDialogSortField::Name);
-                    });
-                  },
-          }),
-          ui::button({
-              .out = &m_sizeSortButton,
-              .text = i18n::tr("ui.dialogs.file.sort.size"),
-              .contentAlign = ButtonContentAlign::End,
-              .variant = ButtonVariant::Ghost,
-              .minWidth = 96.0F * scale,
-              .minHeight = Style::controlHeightSm * scale,
-              .paddingV = Style::spaceXs * scale,
-              .paddingH = Style::spaceSm * scale,
-              .onClick =
-                  [this] {
-                    const std::weak_ptr<void> aliveGuard = m_aliveGuard;
-                    DeferredCall::callLater([this, aliveGuard] {
-                      if (aliveGuard.expired()) {
-                        return;
-                      }
-                      setSort(FileDialogSortField::Size);
-                    });
-                  },
-          }),
-          ui::button({
-              .out = &m_dateSortButton,
-              .text = i18n::tr("ui.dialogs.file.sort.date"),
-              .contentAlign = ButtonContentAlign::End,
-              .variant = ButtonVariant::Ghost,
-              .minWidth = 152.0F * scale,
-              .minHeight = Style::controlHeightSm * scale,
-              .paddingV = Style::spaceXs * scale,
-              .paddingH = Style::spaceSm * scale,
-              .onClick = [this] {
+      {
+          .align = FlexAlign::Center,
+          .gap = Style::spaceSm * scale,
+      },
+      ui::button({
+          .out = &m_nameSortButton,
+          .text = i18n::tr("ui.dialogs.file.sort.name"),
+          .contentAlign = ButtonContentAlign::Start,
+          .variant = ButtonVariant::Ghost,
+          .minHeight = Style::controlHeightSm * scale,
+          .paddingV = Style::spaceXs * scale,
+          .paddingH = Style::spaceSm * scale,
+          .flexGrow = 1.0F,
+          .onClick =
+              [this] {
                 const std::weak_ptr<void> aliveGuard = m_aliveGuard;
                 DeferredCall::callLater([this, aliveGuard] {
                   if (aliveGuard.expired()) {
                     return;
                   }
-                  setSort(FileDialogSortField::Modified);
+                  setSort(FileDialogSortField::Name);
                 });
               },
-          })
+      }),
+      ui::button({
+          .out = &m_sizeSortButton,
+          .text = i18n::tr("ui.dialogs.file.sort.size"),
+          .contentAlign = ButtonContentAlign::End,
+          .variant = ButtonVariant::Ghost,
+          .minWidth = 96.0F * scale,
+          .minHeight = Style::controlHeightSm * scale,
+          .paddingV = Style::spaceXs * scale,
+          .paddingH = Style::spaceSm * scale,
+          .onClick =
+              [this] {
+                const std::weak_ptr<void> aliveGuard = m_aliveGuard;
+                DeferredCall::callLater([this, aliveGuard] {
+                  if (aliveGuard.expired()) {
+                    return;
+                  }
+                  setSort(FileDialogSortField::Size);
+                });
+              },
+      }),
+      ui::button({
+          .out = &m_dateSortButton,
+          .text = i18n::tr("ui.dialogs.file.sort.date"),
+          .contentAlign = ButtonContentAlign::End,
+          .variant = ButtonVariant::Ghost,
+          .minWidth = 152.0F * scale,
+          .minHeight = Style::controlHeightSm * scale,
+          .paddingV = Style::spaceXs * scale,
+          .paddingH = Style::spaceSm * scale,
+          .onClick = [this] {
+            const std::weak_ptr<void> aliveGuard = m_aliveGuard;
+            DeferredCall::callLater([this, aliveGuard] {
+              if (aliveGuard.expired()) {
+                return;
+              }
+              setSort(FileDialogSortField::Modified);
+            });
+          },
+      })
   );
   sortRow->setRowGrouping(true);
   listCard->addChild(std::move(sortRow));

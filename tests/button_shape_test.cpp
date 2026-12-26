@@ -10,9 +10,8 @@
 namespace {
   class StubRenderer final : public Renderer {
   public:
-    TextMetrics measureText(
-        std::string_view, float, const TextFont&, float, int, TextAlign, TextEllipsize, bool
-    ) override {
+    TextMetrics
+    measureText(std::string_view, float, const TextFont&, float, int, TextAlign, TextEllipsize, bool) override {
       return TextMetrics{};
     }
 

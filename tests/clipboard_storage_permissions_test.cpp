@@ -343,7 +343,8 @@ namespace {
         && ok;
     ok = expect(!fs::exists(manifest), "retry left the legacy manifest behind") && ok;
     ok = expect(!fs::exists(payload), "retry left the legacy payload behind") && ok;
-    ok = expect(fs::exists(stateHome / "vespertine/clipboard/index.enc"), "retry did not create encrypted history") && ok;
+    ok = expect(fs::exists(stateHome / "vespertine/clipboard/index.enc"), "retry did not create encrypted history")
+        && ok;
     return ok;
   }
 
@@ -580,7 +581,8 @@ int main() {
   ok = migrationAndEncryptedReload(migrationHome) && ok;
 
   const fs::path unavailableHome = root / "unavailable";
-  ok = expect(::setenv("VESPERTINE_STATE_HOME", unavailableHome.c_str(), 1) == 0, "failed to set unavailable state home")
+  ok =
+      expect(::setenv("VESPERTINE_STATE_HOME", unavailableHome.c_str(), 1) == 0, "failed to set unavailable state home")
       && ok;
   ok = unavailableProviderPreservesPlaintext(unavailableHome) && ok;
 
@@ -590,11 +592,13 @@ int main() {
   ok = missingKeyPreservesEncryptedFiles(missingKeyHome) && ok;
 
   const fs::path recoveryHome = root / "recovery";
-  ok = expect(::setenv("VESPERTINE_STATE_HOME", recoveryHome.c_str(), 1) == 0, "failed to set recovery state home") && ok;
+  ok = expect(::setenv("VESPERTINE_STATE_HOME", recoveryHome.c_str(), 1) == 0, "failed to set recovery state home")
+      && ok;
   ok = secretServiceRecoveryReset(recoveryHome) && ok;
 
   const fs::path fileKeyHome = root / "file-key";
-  ok = expect(::setenv("VESPERTINE_STATE_HOME", fileKeyHome.c_str(), 1) == 0, "failed to set file-key state home") && ok;
+  ok =
+      expect(::setenv("VESPERTINE_STATE_HOME", fileKeyHome.c_str(), 1) == 0, "failed to set file-key state home") && ok;
   ok = fileKeySource(fileKeyHome) && ok;
 
   ::unsetenv("VESPERTINE_STATE_HOME");

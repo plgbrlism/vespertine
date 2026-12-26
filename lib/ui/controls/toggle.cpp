@@ -38,15 +38,9 @@ Toggle::Toggle() {
   m_checkGlyph = static_cast<Glyph*>(m_thumb->addChild(std::move(checkGlyph)));
 
   auto area = std::make_unique<InputArea>();
-  area->setOnEnter([this](const InputArea::PointerData& /*data*/) {
-    updateHaloState();
-  });
-  area->setOnLeave([this] {
-    updateHaloState();
-  });
-  area->setOnPress([this](const InputArea::PointerData& /*data*/) {
-    updateHaloState();
-  });
+  area->setOnEnter([this](const InputArea::PointerData& /*data*/) { updateHaloState(); });
+  area->setOnLeave([this] { updateHaloState(); });
+  area->setOnPress([this](const InputArea::PointerData& /*data*/) { updateHaloState(); });
   area->setOnClick([this](const InputArea::PointerData& /*data*/) {
     if (!m_enabled) {
       return;
@@ -210,8 +204,7 @@ void Toggle::updateHaloState() {
         m_haloProgress = s;
         applyAnimatedState(m_animationProgress);
       },
-      [this] { m_haloAnimId = 0; },
-      this
+      [this] { m_haloAnimId = 0; }, this
   );
   applyAnimatedState(m_animationProgress);
 }
@@ -231,8 +224,7 @@ void Toggle::applyAnimatedState(float t) {
   }
 
   const Color trackColor = lerpColor(colorForRole(ColorRole::OutlineVariant), colorForRole(ColorRole::Primary), t);
-  const Color thumbColor =
-      lerpColor(colorForRole(ColorRole::OnSurfaceVariant), colorForRole(ColorRole::OnPrimary), t);
+  const Color thumbColor = lerpColor(colorForRole(ColorRole::OnSurfaceVariant), colorForRole(ColorRole::OnPrimary), t);
 
   const float off = Style::toggleThumbOff * m_scale;
   const float on = Style::toggleThumbSize * m_scale;
@@ -244,7 +236,10 @@ void Toggle::applyAnimatedState(float t) {
   const float thumbY = (Style::toggleTrackHeight * m_scale - d) * 0.5F;
 
   setFill(trackColor);
-  setBorder(fixedColorSpec(lerpColor(colorForRole(ColorRole::OutlineVariant), colorForRole(ColorRole::Primary), t)), Style::borderWidth);
+  setBorder(
+      fixedColorSpec(lerpColor(colorForRole(ColorRole::OutlineVariant), colorForRole(ColorRole::Primary), t)),
+      Style::borderWidth
+  );
 
   m_thumb->setPosition(thumbX, thumbY);
   auto thumbStyle = m_thumb->style();
@@ -274,8 +269,7 @@ void Toggle::applyAnimatedState(float t) {
   if (m_checkGlyph != nullptr) {
     if (m_checkGlyph->width() > 0.0F && m_checkGlyph->height() > 0.0F) {
       m_checkGlyph->setPosition(
-          std::round((d - m_checkGlyph->width()) * 0.5F),
-          std::round((d - m_checkGlyph->height()) * 0.5F)
+          std::round((d - m_checkGlyph->width()) * 0.5F), std::round((d - m_checkGlyph->height()) * 0.5F)
       );
     }
     m_checkGlyph->setColor(colorSpecFromRole(ColorRole::OnPrimaryContainer));

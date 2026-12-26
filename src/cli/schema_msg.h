@@ -9,7 +9,8 @@
 namespace vespertine::cli {
 
   inline constexpr std::array<std::string_view, 10> kBuiltinPaletteNames{
-      "Ayu", "Catppuccin", "Dracula", "Eldritch", "Gruvbox", "Kanagawa", "Vespertine", "Nord", "Rosé Pine", "Tokyo-Night",
+      "Ayu",      "Catppuccin", "Dracula", "Eldritch",  "Gruvbox",
+      "Kanagawa", "Vespertine", "Nord",    "Rosé Pine", "Tokyo-Night",
   };
 
   inline constexpr std::array kMsgColorSchemeSetBuiltinPositionals{
@@ -648,14 +649,16 @@ namespace vespertine::cli {
         {},
         false
     };
-    inline constexpr Command notificationShow{"notification-show",
-                                              "Show an internal Vespertine notification",
-                                              {},
-                                              {},
-                                              {},
-                                              kMsgNotificationShowPositionals,
-                                              {},
-                                              false};
+    inline constexpr Command notificationShow{
+        "notification-show",
+        "Show an internal Vespertine notification",
+        {},
+        {},
+        {},
+        kMsgNotificationShowPositionals,
+        {},
+        false
+    };
     inline constexpr Command osdDisable{"osd-disable", "Disable OSD popups", {}, {}, {}, {}, {}, false};
     inline constexpr Command osdEnable{"osd-enable", "Enable OSD popups", {}, {}, {}, {}, {}, false};
     inline constexpr Command osdShow{"osd-show", "Show a custom OSD popup", {}, {},

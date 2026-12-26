@@ -8,9 +8,9 @@
 #include "core/ui_phase.h"
 #include "ipc/ipc_arg_parse.h"
 #include "ipc/ipc_service.h"
+#include "render/animation/motion_service.h"
 #include "render/core/render_math.h"
 #include "render/core/renderer.h"
-#include "render/animation/motion_service.h"
 #include "render/render_context.h"
 #include "render/scene/node.h"
 #include "shell/surface/edge_inset.h"
@@ -999,7 +999,8 @@ void OsdOverlay::animateInstance(Instance& inst) {
       inst.sceneRoot->setOpacity(1.0F);
       applyReveal(inst, 0.0F);
       inst.showAnimId = inst.animations.animateSpring(
-          0.0F, 1.0F, MotionService::instance().resolve(SpringToken::EffectsFast), [this, &inst](float v) { applyReveal(inst, v); },
+          0.0F, 1.0F, MotionService::instance().resolve(SpringToken::EffectsFast),
+          [this, &inst](float v) { applyReveal(inst, v); },
           [&inst] {
             inst.showAnimId = 0;
             inst.visible = true;
@@ -1016,7 +1017,8 @@ void OsdOverlay::animateInstance(Instance& inst) {
       1.0F, 0.0F, hideDelayMs, Easing::Linear, [](float /*v*/) {},
       [this, &inst] {
         inst.hideAnimId = inst.animations.animateSpring(
-            1.0F, 0.0F, MotionService::instance().resolve(SpringToken::EffectsFast), [this, &inst](float v) { applyReveal(inst, v); },
+            1.0F, 0.0F, MotionService::instance().resolve(SpringToken::EffectsFast),
+            [this, &inst](float v) { applyReveal(inst, v); },
             [this, &inst] {
               inst.hideAnimId = 0;
               inst.visible = false;

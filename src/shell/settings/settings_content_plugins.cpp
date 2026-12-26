@@ -202,17 +202,15 @@ namespace settings {
       return row;
     }
 
-    std::unique_ptr<Flex> makeRoleBadge(
-        std::string_view label, ColorRole role, float scale, float fillAlpha, ColorRole textRole
-    );
+    std::unique_ptr<Flex>
+    makeRoleBadge(std::string_view label, ColorRole role, float scale, float fillAlpha, ColorRole textRole);
 
     std::unique_ptr<Flex> makeRoleBadge(std::string_view label, ColorRole role, float scale, float fillAlpha = 0.15F) {
       return makeRoleBadge(label, role, scale, fillAlpha, role);
     }
 
-    std::unique_ptr<Flex> makeRoleBadge(
-        std::string_view label, ColorRole role, float scale, float fillAlpha, ColorRole textRole
-    ) {
+    std::unique_ptr<Flex>
+    makeRoleBadge(std::string_view label, ColorRole role, float scale, float fillAlpha, ColorRole textRole) {
       return ui::row(
           {.align = FlexAlign::Center,
            .paddingH = Style::spaceXs * scale,

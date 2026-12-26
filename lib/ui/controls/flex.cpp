@@ -369,18 +369,21 @@ void Flex::setRowGrouping(bool enabled) noexcept {
 bool Flex::rowGrouping() const noexcept { return m_rowGrouping; }
 
 void Flex::applyRowGroupingRow(std::size_t begin, std::size_t end, bool mirrored) {
-  if (!m_rowGrouping) return;
+  if (!m_rowGrouping) {
+    return;
+  }
 
   std::vector<Node*> nodes;
   nodes.reserve(children().size());
   for (const auto& child : children()) {
-    if (!child->visible() || !child->participatesInLayout()
-        || child.get() == m_background) {
+    if (!child->visible() || !child->participatesInLayout() || child.get() == m_background) {
       continue;
     }
     nodes.push_back(child.get());
   }
-  if (begin >= nodes.size()) return;
+  if (begin >= nodes.size()) {
+    return;
+  }
   end = std::min(end, nodes.size());
 
   std::vector<std::size_t> groupable;
@@ -394,13 +397,22 @@ void Flex::applyRowGroupingRow(std::size_t begin, std::size_t end, bool mirrored
   const std::size_t len = groupable.size();
   for (std::size_t k = 0; k < len; ++k) {
     auto* flexChild = dynamic_cast<Flex*>(nodes[groupable[k]]);
-    if (flexChild == nullptr) continue;
+    if (flexChild == nullptr) {
+      continue;
+    }
     FlexRowPosition pos;
-    if (len == 1) pos = FlexRowPosition::Alone;
-    else if (k == 0) pos = mirrored ? FlexRowPosition::Last : FlexRowPosition::First;
-    else if (k == len - 1) pos = mirrored ? FlexRowPosition::First : FlexRowPosition::Last;
-    else pos = FlexRowPosition::Middle;
-    if (flexChild->rowPosition() != pos) flexChild->setRowPosition(pos);
+    if (len == 1) {
+      pos = FlexRowPosition::Alone;
+    } else if (k == 0) {
+      pos = mirrored ? FlexRowPosition::Last : FlexRowPosition::First;
+    } else if (k == len - 1) {
+      pos = mirrored ? FlexRowPosition::First : FlexRowPosition::Last;
+    } else {
+      pos = FlexRowPosition::Middle;
+    }
+    if (flexChild->rowPosition() != pos) {
+      flexChild->setRowPosition(pos);
+    }
   }
 }
 

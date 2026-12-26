@@ -29,7 +29,7 @@ namespace vespertine::config::schema {
     Field<Struct> optionalFloatField(
         std::optional<float> Struct::* member, std::string_view key, std::optional<Range<float>> range = std::nullopt
     );
-  }
+  } // namespace
 
   const Schema<AudioConfig>& audioSchema() {
     static const Schema<AudioConfig> s = {
@@ -2355,9 +2355,8 @@ namespace vespertine::config::schema {
     }
 
     template <typename Struct>
-    Field<Struct> optionalFloatField(
-        std::optional<float> Struct::* member, std::string_view key, std::optional<Range<float>> range
-    ) {
+    Field<Struct>
+    optionalFloatField(std::optional<float> Struct::* member, std::string_view key, std::optional<Range<float>> range) {
       return custom<Struct>(
           key,
           [member, key, range](const toml::table& tbl, Struct& out, std::string_view parentPath, Diagnostics& diag) {

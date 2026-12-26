@@ -51,9 +51,9 @@ namespace {
   bool hasShortcut(const ContextMenuControlEntry& entry) { return entry.shortcut && !entry.shortcut->empty(); }
 
   ColorSpec shortcutColor(bool enabled, bool highlighted, bool destructive, bool highlightedTertiary = false) {
-    const ColorRole role = destructive    ? ColorRole::Error
-        : highlightedTertiary            ? ColorRole::OnTertiary
-                                         : ColorRole::OnSurface;
+    const ColorRole role = destructive ? ColorRole::Error
+        : highlightedTertiary          ? ColorRole::OnTertiary
+                                       : ColorRole::OnSurface;
     return colorSpecFromRole(role, highlighted ? 0.65F : (enabled ? 0.5F : 0.3F));
   }
 

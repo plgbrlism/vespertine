@@ -295,7 +295,8 @@ namespace {
       return false;
     }
 
-    if (action->kind == vespertine::bar::WidgetAction::Kind::Ipc && vespertine::bar::isAnchoredPanelVerb(action->verb)) {
+    if (action->kind == vespertine::bar::WidgetAction::Kind::Ipc
+        && vespertine::bar::isAnchoredPanelVerb(action->verb)) {
       const auto args = vespertine::bar::parsePanelVerbArgs(action->args);
       if (args.panelId.empty()) {
         kLog.error(

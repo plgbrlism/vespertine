@@ -225,9 +225,7 @@ std::uint32_t PluginLayer::requestedExtent(std::uint32_t configured, bool stretc
   return static_cast<std::uint32_t>(std::max(1.0F, std::ceil(content)));
 }
 
-float PluginLayer::contentScale() const {
-  return std::max(0.01F, Style::densityScale());
-}
+float PluginLayer::contentScale() const { return std::max(0.01F, Style::densityScale()); }
 
 void PluginLayer::buildScene() {
   uiAssertNotRendering("PluginLayer::buildScene");

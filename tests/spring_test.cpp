@@ -13,8 +13,7 @@ namespace {
 int main() {
   {
     AnimationManager manager;
-    const auto id =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     float previous = 0.0F;
     for (float t = 0.0F; t < 5.0F && manager.hasActiveSprings(); t += kDt) {
@@ -31,8 +30,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     float maxX = -1.0F;
     int frames = 0;
@@ -54,8 +52,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{1.5F, 1000.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{1.5F, 1000.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     float previous = 0.0F;
     for (float t = 0.0F; t < 5.0F && manager.hasActiveSprings(); t += kDt) {
@@ -93,10 +90,8 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto a =
-        manager.animateSpring(0.0F, 0.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol);
-    const auto b =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto a = manager.animateSpring(0.0F, 0.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto b = manager.animateSpring(0.0F, 1.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     manager.tickSprings(kDt);
     TEST_CHECK(manager.hasActiveSprings());
@@ -115,8 +110,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     for (int i = 0; i < 5; ++i) {
       manager.tickSprings(kDt);
@@ -146,9 +140,7 @@ int main() {
         [&](float) {
           if (!created) {
             created = true;
-            bId = manager.animateSpring(
-                0.0F, 1.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol
-            );
+            bId = manager.animateSpring(0.0F, 1.0F, SpringSpec{1.0F, 1600.0F}, [](float) {}, {}, nullptr, kTol, kTol);
           }
         },
         {}, nullptr, kTol, kTol
@@ -167,8 +159,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     for (int i = 0; i < 5; ++i) {
       manager.tickSprings(kDt);
@@ -195,8 +186,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     for (float t = 0.0F; t < 5.0F && manager.hasActiveSprings(); t += kDt) {
       manager.tickSprings(kDt);
@@ -252,8 +242,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id =
-        manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
 
     for (float t = 0.0F; t < 5.0F && manager.hasActiveSprings(); t += kDt) {
       manager.tickSprings(kDt);
@@ -341,15 +330,11 @@ int main() {
   {
     AnimationManager manager;
     int someOwner = 0;
-    const auto a = manager.animateSpring(
-        0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, &someOwner, kTol, kTol
-    );
-    const auto b = manager.animateSpring(
-        0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, &someOwner, kTol, kTol
-    );
-    manager.animateSpring(
-        0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol
-    );
+    const auto a =
+        manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, &someOwner, kTol, kTol);
+    const auto b =
+        manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, &someOwner, kTol, kTol);
+    manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
     TEST_CHECK(manager.hasActiveSprings());
     manager.cancelForOwner(&someOwner);
     TEST_CHECK(manager.hasActiveSprings());
@@ -359,9 +344,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id = manager.animateSpring(
-        0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol
-    );
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
     manager.cancelForOwner(nullptr);
     TEST_CHECK(manager.hasActiveSprings());
     TEST_CHECK(manager.springValue(id).has_value());
@@ -369,9 +352,7 @@ int main() {
 
   {
     AnimationManager manager;
-    const auto id = manager.animateSpring(
-        0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol
-    );
+    const auto id = manager.animateSpring(0.0F, 1.0F, SpringSpec{0.8F, 380.0F}, [](float) {}, {}, nullptr, kTol, kTol);
     TEST_CHECK(manager.springValue(id).has_value());
     manager.cancel(id);
     TEST_CHECK(!manager.springValue(id).has_value());

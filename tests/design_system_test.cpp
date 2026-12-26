@@ -21,12 +21,12 @@ int main() {
 
     Style::setCornerShape(Style::CornerShapePreset::Round);
     const float mdExpressive = Style::scaledRadiusMd(1.0F);
-    TEST_NEAR(mdExpressive, baseMd * 2.0F, 1e-4F);  // round doubles in Expressive
+    TEST_NEAR(mdExpressive, baseMd * 2.0F, 1e-4F); // round doubles in Expressive
 
     Style::setDesignSystem(Style::DesignSystem::Custom);
     Style::setCornerShape(Style::CornerShapePreset::Round);
     const float mdCustom2 = Style::scaledRadiusMd(1.0F);
-    TEST_NEAR(mdCustom2, baseMd * 2.0F, 1e-4F);   // round doubles in Custom too
+    TEST_NEAR(mdCustom2, baseMd * 2.0F, 1e-4F); // round doubles in Custom too
   }
 
   Style::setDesignSystem(originalDs);

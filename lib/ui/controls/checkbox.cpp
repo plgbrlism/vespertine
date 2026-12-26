@@ -208,8 +208,8 @@ void Checkbox::applyState() {
   float borderWidth = Style::checkboxOutlineWidth * m_scale;
 
   if (active) {
-    fill = m_error ? colorSpecFromRole(ColorRole::Error)
-                   : m_checkedFill.value_or(colorSpecFromRole(ColorRole::Primary));
+    fill =
+        m_error ? colorSpecFromRole(ColorRole::Error) : m_checkedFill.value_or(colorSpecFromRole(ColorRole::Primary));
     glyph = m_error ? colorSpecFromRole(ColorRole::OnError)
                     : m_checkedGlyph.value_or(colorSpecFromRole(ColorRole::OnPrimary));
     border = m_checkedBorder.value_or(clearColorSpec());

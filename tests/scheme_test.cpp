@@ -200,7 +200,9 @@ namespace {
     bool ok = true;
     for (const Scheme scheme : schemes) {
       const auto generated = vespertine::theme::generate(rgb, scheme);
-      if (!expect(generated.has_value(), std::string(vespertine::theme::schemeToString(scheme)) + " palette generated")) {
+      if (!expect(
+              generated.has_value(), std::string(vespertine::theme::schemeToString(scheme)) + " palette generated"
+          )) {
         ok = false;
         continue;
       }

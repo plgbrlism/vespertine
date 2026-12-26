@@ -2,7 +2,8 @@
 
 #include "shell/bar/glyph_value_definition.h"
 
-const vespertine::bar::WidgetDefinition<SysmonWidget::Options, SysmonWidgetDefinitionContext>& sysmonWidgetDefinition() {
+const vespertine::bar::WidgetDefinition<SysmonWidget::Options, SysmonWidgetDefinitionContext>&
+sysmonWidgetDefinition() {
   using vespertine::bar::field;
   using Options = SysmonWidget::Options;
 

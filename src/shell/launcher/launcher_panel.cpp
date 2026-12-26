@@ -2770,9 +2770,8 @@ void LauncherPanel::onInputChanged(const std::string& text) {
     }
   }
 
-  const int iconTargetSize = static_cast<int>(
-      std::round(launcherIconSize(launcherListStyleFrom(m_config, contentScale())))
-  );
+  const int iconTargetSize =
+      static_cast<int>(std::round(launcherIconSize(launcherListStyleFrom(m_config, contentScale()))));
   for (auto& result : m_allResults) {
     if (result.iconPath.empty() && !result.iconName.empty()) {
       const std::string& resolved = m_iconResolver.resolve(result.iconName, iconTargetSize);

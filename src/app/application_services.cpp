@@ -77,13 +77,13 @@
 #include "shell/wayland/output_management_globals.h"
 #include "shell/wayland/shell_globals.h"
 #include "system/brightness_service.h"
-#include "ui/palette.h"
 #include "system/distro_info.h"
 #include "system/easyeffects_service.h"
 #include "system/keyboard_backlight_service.h"
 #include "system/process.h"
 #include "system/system_monitor_service.h"
 #include "ui/controls/input.h"
+#include "ui/palette.h"
 #include "ui/style.h"
 
 #include <algorithm>
@@ -581,18 +581,18 @@ void Application::initStyleThemeAndWayland() {
     auto& motion = MotionService::instance();
     auto& cfg = m_configService.config();
     motion.setSpeed(cfg.shell.animation.speed);
-    motion.setPressMorphSpeed(cfg.motion.morphSpeed == MorphSpeed::Slow
-        ? 0.7F
-        : cfg.motion.morphSpeed == MorphSpeed::Fast ? 1.4F : 1.0F);
+    motion.setPressMorphSpeed(
+        cfg.motion.morphSpeed == MorphSpeed::Slow       ? 0.7F
+            : cfg.motion.morphSpeed == MorphSpeed::Fast ? 1.4F
+                                                        : 1.0F
+    );
     motion.setEnabled(cfg.shell.animation.enabled);
   };
   auto applyStyleConfig = [this, lastCornerShape = std::optional<Style::CornerShapePreset>{},
                            lastDensity = std::optional<Style::Density>{},
                            lastSurfaceOpacities = std::optional<Style::SurfaceOpacities>{}] mutable {
     auto& cfg = m_configService.config();
-    Style::setDesignSystem(cfg.motion.expressive
-        ? Style::DesignSystem::Expressive
-        : Style::DesignSystem::Custom);
+    Style::setDesignSystem(cfg.motion.expressive ? Style::DesignSystem::Expressive : Style::DesignSystem::Custom);
     Style::setCornerStyle(cfg.shell.cornerStyle);
     const Style::CornerShapePreset cornerShape = cfg.shell.cornerShape;
     const bool cornerChanged = lastCornerShape.has_value() && *lastCornerShape != cornerShape;
@@ -600,13 +600,12 @@ void Application::initStyleThemeAndWayland() {
     const Style::Density density = cfg.accessibility.density;
     const bool densityChanged = lastDensity.has_value() && *lastDensity != density;
     const float densityScale = density == Style::Density::Standard ? 0.85F
-        : density == Style::Density::Compact                        ? 0.75F
-                                                                    : 1.0F;
+        : density == Style::Density::Compact                       ? 0.75F
+                                                                   : 1.0F;
     Style::setDensityScale(densityScale);
     const Style::SurfaceOpacities surfaceOpacities =
         panelSurfaceOpacitiesForTransparencyMode(cfg.shell.panel.transparencyMode);
-    const bool surfaceOpacitiesChanged =
-        lastSurfaceOpacities.has_value() && *lastSurfaceOpacities != surfaceOpacities;
+    const bool surfaceOpacitiesChanged = lastSurfaceOpacities.has_value() && *lastSurfaceOpacities != surfaceOpacities;
     Style::setSurfaceOpacities(surfaceOpacities);
     Style::setButtonBordersEnabled(m_configService.config().shell.buttonBorders);
     Style::setInputBordersEnabled(m_configService.config().shell.inputBorders);
@@ -1150,7 +1149,8 @@ void Application::initAuxServicesAndHooks() {
     scheduleGreeterAutoSync();
     const auto fireWallpaperChangedHook = [this](const std::string& path, const std::string& connector) {
       m_hookManager.fire(
-          HookKind::WallpaperChanged, {{"VESPERTINE_WALLPAPER_PATH", path}, {"VESPERTINE_WALLPAPER_CONNECTOR", connector}}
+          HookKind::WallpaperChanged,
+          {{"VESPERTINE_WALLPAPER_PATH", path}, {"VESPERTINE_WALLPAPER_CONNECTOR", connector}}
       );
     };
     if (wallpaperChanges.empty()) {

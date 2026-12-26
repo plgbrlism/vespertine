@@ -777,7 +777,9 @@ PipeWireService::PipeWireService() {
 
   m_context = pw_context_new(
       m_loop,
-      pw_properties_new(vespertine::pipewire::kContextRtModuleKey, vespertine::pipewire::kContextRtModuleDisabled, nullptr),
+      pw_properties_new(
+          vespertine::pipewire::kContextRtModuleKey, vespertine::pipewire::kContextRtModuleDisabled, nullptr
+      ),
       0
   );
   if (m_context == nullptr) {
@@ -2608,7 +2610,8 @@ void PipeWireService::registerIpc(IpcService& ipc, const ConfigService& config) 
   const auto* parseVolumeStepError = "error: invalid volume step (use percent like 5 or 5%, or normalized like 0.05)\n";
 
   ipc.bind(
-      vespertine::cli::msg::volumeSet, [this, maxVolume, parseVolumeValueError](const std::string& args) -> std::string {
+      vespertine::cli::msg::volumeSet,
+      [this, maxVolume, parseVolumeValueError](const std::string& args) -> std::string {
         const auto parts = vespertine::ipc::splitWords(args);
         if (parts.size() != 1) {
           return "error: volume-set requires <value>\n";
@@ -2651,7 +2654,8 @@ void PipeWireService::registerIpc(IpcService& ipc, const ConfigService& config) 
   );
 
   ipc.bind(
-      vespertine::cli::msg::volumeDown, [this, maxVolume, parseVolumeStepError](const std::string& args) -> std::string {
+      vespertine::cli::msg::volumeDown,
+      [this, maxVolume, parseVolumeStepError](const std::string& args) -> std::string {
         const auto parts = vespertine::ipc::splitWords(args);
         if (parts.size() > 1) {
           return "error: volume-down accepts at most one optional [step]\n";
@@ -2704,7 +2708,8 @@ void PipeWireService::registerIpc(IpcService& ipc, const ConfigService& config) 
   );
 
   ipc.bind(
-      vespertine::cli::msg::micVolumeUp, [this, maxVolume, parseVolumeStepError](const std::string& args) -> std::string {
+      vespertine::cli::msg::micVolumeUp,
+      [this, maxVolume, parseVolumeStepError](const std::string& args) -> std::string {
         const auto parts = vespertine::ipc::splitWords(args);
         if (parts.size() > 1) {
           return "error: mic-volume-up accepts at most one optional [step]\n";

@@ -3252,7 +3252,7 @@ namespace settings {
             groupBorder = group->fill; // full opacity
           } else {
             groupFillTint = surfaceFillColorSpec(ColorRole::SurfaceContainer); // slight neutral lift
-            groupBorder = colorSpecFromRole(ColorRole::OutlineVariant);     // full opacity
+            groupBorder = colorSpecFromRole(ColorRole::OutlineVariant);        // full opacity
           }
           auto container = ui::column({
               .align = FlexAlign::Stretch,

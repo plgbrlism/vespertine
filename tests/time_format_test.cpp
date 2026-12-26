@@ -91,7 +91,7 @@ int main() {
            formatLocalUnixTime(kFixedStamp, "%Y-%m-%d %H:%M:%S"), "2023-11-14 22:13:20",
            "strftime path uses UTC before timezone change"
        )
-       && ok;
+      && ok;
 
   // A timezone change must reach an already-running process without requiring its caller to tzset.
   ::setenv("TZ", "Asia/Kathmandu", 1);
@@ -99,11 +99,11 @@ int main() {
            formatLocalUnixTime(kFixedStamp, "%Y-%m-%d %H:%M:%S"), "2023-11-15 03:58:20",
            "strftime path honors the configured timezone"
        )
-       && ok;
+      && ok;
   ok = expectEqual(
            formatLocalUnixTime(kFixedStamp, "{}"), "2023-11-15 03:58:20", "chrono path honors the configured timezone"
        )
-       && ok;
+      && ok;
   ::setenv("TZ", "UTC", 1);
   ok = expectEqual(formatLocalTime("%z"), "+0000", "timezone reload reaches an already-running process") && ok;
 

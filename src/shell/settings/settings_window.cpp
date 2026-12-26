@@ -235,7 +235,8 @@ void SettingsWindow::initializeDialogPresenter(
   m_dialogPresenter = std::make_unique<settings::SettingsDialogPresenter>();
   m_dialogPresenter->initialize(
       m_modalHost, m_animations, thumbnails, colorFallback, glyphFallback, fileFallback,
-      [this] { return shouldUseModalDialogs(); }, [this] { return contentScale(); }, [this] { dismissOpenSelectDropdown(); }
+      [this] { return shouldUseModalDialogs(); }, [this] { return contentScale(); },
+      [this] { dismissOpenSelectDropdown(); }
   );
 }
 
@@ -261,13 +262,9 @@ bool SettingsWindow::shouldUseModalDialogs() const noexcept {
   return source != nullptr && ownsKeyboardSurface(source);
 }
 
-float SettingsWindow::contentScale() const {
-  return Style::densityScale();
-}
+float SettingsWindow::contentScale() const { return Style::densityScale(); }
 
-float SettingsWindow::windowScale() const {
-  return 1.0F;
-}
+float SettingsWindow::windowScale() const { return 1.0F; }
 
 bool SettingsWindow::headerDragRegionContains(float sceneX, float sceneY) const {
   if (m_sceneRoot == nullptr || m_headerRow == nullptr) {

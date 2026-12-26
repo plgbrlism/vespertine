@@ -1,6 +1,5 @@
 #include "cursor-shape-v1-client-protocol.h"
 #include "render/backend/render_backend.h"
-#include "tests/test_check.h"
 #include "render/core/renderer.h"
 #include "render/core/texture_manager.h"
 #include "render/scene/glyph_node.h"
@@ -11,6 +10,7 @@
 #include "scripting/ui/ui_tree_reconciler.h"
 #include "shell/render/graph_node.h"
 #include "shell/visuals/graph.h"
+#include "tests/test_check.h"
 #include "ui/controls/box.h"
 #include "ui/controls/button.h"
 #include "ui/controls/drag_source.h"
@@ -3157,25 +3157,25 @@ int main() {
                source->dragging() && source->inputArea()->cursorShape() == WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_GRABBING,
                "dragging shows the grabbing hand even without the grab hover cursor"
            )
-           && ok;
+          && ok;
       ok = expect(
                zone->minWidth() == sourceWidth && zone->maxWidth() == sourceWidth && zone->minHeight() == 22.0F,
                "expandOnDrag inside a row opens a gap of the dragged width, not height"
            )
-           && ok;
+          && ok;
       reconciler.reconcile(host, tree, renderer);
       ok = expect(
                zone->minWidth() == sourceWidth && zone->maxWidth() == sourceWidth,
                "a mid-drag re-render keeps the open gap"
            )
-           && ok;
+          && ok;
       source->inputArea()->dispatchPress(localX, localY, BTN_LEFT, false);
       ok = expect(zone->minWidth() == 4.0F && zone->maxWidth() == 4.0F, "the gap collapses again after the drop") && ok;
       ok = expect(
                fired.size() == 1 && fired.front() == "onPillDropped",
                "a completed drag fires onDrop, never the source's onClick"
            )
-           && ok;
+          && ok;
       fired.clear();
 
       // A host that discards its tree mid-drag (script reload) cancels the
@@ -3241,8 +3241,7 @@ int main() {
     ok = expect(ringNode->style().progress == 1.0F, "ring progress preserved") && ok;
     ok = expect(ringNode->style().fill == resolveColorSpec(Ring::kDefaultFill), "ring fill reset to default") && ok;
     ok = expect(ringNode->style().track == resolveColorSpec(Ring::kDefaultTrack), "ring track reset to default") && ok;
-    ok = expect(ringNode->style().thickness == Ring::kDefaultThickness * 1.5F, "ring thickness reset to default")
-        && ok;
+    ok = expect(ringNode->style().thickness == Ring::kDefaultThickness * 1.5F, "ring thickness reset to default") && ok;
 
     tree.props.erase("progress");
     reconciler.reconcile(host, tree, renderer);

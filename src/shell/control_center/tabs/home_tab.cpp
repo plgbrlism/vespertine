@@ -683,13 +683,17 @@ std::unique_ptr<Flex> HomeTab::createHeaderActions() {
           .out = &m_settingsButton,
           .glyph = "settings",
           .onClick = [] { PanelManager::instance().openSettingsWindow(); },
-          .configure = [this, scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       }),
       ui::button({
           .out = &m_sessionButton,
           .glyph = "shutdown",
           .onClick = [] { PanelManager::instance().togglePanel("session"); },
-          .configure = [this, scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
   syncHeaderActions();

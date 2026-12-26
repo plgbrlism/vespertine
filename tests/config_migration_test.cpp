@@ -861,7 +861,9 @@ German = "Clock"
     toml::table sidecar = toml::parse("config_version = 12\n[plugins]\nauto_update = false");
     vespertine::config::schema::Diagnostics diagnostics;
     const int applied = vespertine::config::applyPendingConfigMigrations(sidecar, {}, 12, diagnostics);
-    expect(applied == vespertine::config::currentConfigVersion(), "plugin auto-update sidecar migration was not applied");
+    expect(
+        applied == vespertine::config::currentConfigVersion(), "plugin auto-update sidecar migration was not applied"
+    );
     expect(
         sidecar["plugins"]["auto_update"].value<std::string_view>() == std::optional<std::string_view>{"none"},
         "plugin auto-update sidecar migration did not preserve false as none"
@@ -1211,7 +1213,8 @@ circular_avatar = true
     const toml::table canonicalBase = toml::parse("[shell]\ncircular_avatar = true\n");
     toml::table sidecar = toml::parse("config_version = 19\n[control_center]\ncircular_avatar = false\n");
     vespertine::config::schema::Diagnostics sidecarDiagnostics;
-    const int version = vespertine::config::applyPendingConfigMigrations(sidecar, canonicalBase, 19, sidecarDiagnostics);
+    const int version =
+        vespertine::config::applyPendingConfigMigrations(sidecar, canonicalBase, 19, sidecarDiagnostics);
     expect(
         version == vespertine::config::currentConfigVersion(), "avatar sidecar migration did not reach current version"
     );
@@ -1285,22 +1288,18 @@ panel = "fluid"
     vespertine::config::normalizeLegacyConfig(legacy, issues);
 
     expect(legacy["motion"]["expressive"].value<bool>() == false, "v24 did not move theme.expressive");
-    expect(
-        legacy["motion"]["panel"].value<std::string>() == "fluid", "v24 did not move motion_preset.panel"
-    );
+    expect(legacy["motion"]["panel"].value<std::string>() == "fluid", "v24 did not move motion_preset.panel");
     expect(legacy["shell"]["corner_style"].value<std::string>() == "fixed", "v24 did not move theme.corner_style");
     expect(legacy["shell"]["corner_shape"].value<std::string>() == "round", "v24 did not move theme.corner_shape");
-    expect(
-        legacy["accessibility"]["density"].value<std::string>() == "compact", "v24 did not move theme.density"
-    );
+    expect(legacy["accessibility"]["density"].value<std::string>() == "compact", "v24 did not move theme.density");
     expect(!legacy["motion_preset"], "v24 retained the motion_preset section");
     expect(!legacy["motion"]["scheme"], "v24 retained motion.scheme");
     expect(!legacy["motion"]["reduce"], "v24 retained motion.reduce");
     expect(!legacy["motion"]["spatial"], "v24 retained motion.spatial");
     expect(
-        std::ranges::any_of(issues, [](const auto& issue) {
-          return issue.migrationVersion == 24 && issue.path == "theme.expressive";
-        }),
+        std::ranges::any_of(
+            issues, [](const auto& issue) { return issue.migrationVersion == 24 && issue.path == "theme.expressive"; }
+        ),
         "v24 did not report the moved expressive key"
     );
 
@@ -1314,12 +1313,12 @@ panel = "fluid"
 )");
     vespertine::config::schema::Diagnostics diag;
     const int version = vespertine::config::applyPendingConfigMigrations(sidecar, {}, 23, diag);
-    expect(version == vespertine::config::currentConfigVersion(), "v24 sidecar migration did not reach current version");
+    expect(
+        version == vespertine::config::currentConfigVersion(), "v24 sidecar migration did not reach current version"
+    );
     expect(sidecar["motion"]["expressive"].value<bool>() == false, "v24 sidecar did not move expressive");
     expect(sidecar["motion"]["panel"].value<std::string>() == "fluid", "v24 sidecar did not move panel");
-    expect(
-        sidecar["accessibility"]["density"].value<std::string>() == "compact", "v24 sidecar did not move density"
-    );
+    expect(sidecar["accessibility"]["density"].value<std::string>() == "compact", "v24 sidecar did not move density");
   }
 
   void checkVersionGating() {
@@ -1350,7 +1349,8 @@ radius = -10
     toml::table invalid = toml::parse("config_version = \"one\"");
     vespertine::config::schema::Diagnostics invalidDiag;
     expect(
-        !vespertine::config::storedConfigVersion(invalid, invalidDiag).has_value(), "invalid config_version was accepted"
+        !vespertine::config::storedConfigVersion(invalid, invalidDiag).has_value(),
+        "invalid config_version was accepted"
     );
     expect(invalidDiag.hasErrors(), "invalid config_version did not produce an error");
     expect(invalidDiag.hasFatalErrors(), "invalid config_version was not document-fatal");

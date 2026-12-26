@@ -13,39 +13,35 @@ namespace {
   };
 
   constexpr std::array<SpringToken, 6> kTokens = {
-    SpringToken::SpatialFast,
-    SpringToken::SpatialDefault,
-    SpringToken::SpatialSlow,
-    SpringToken::EffectsFast,
-    SpringToken::EffectsDefault,
-    SpringToken::EffectsSlow,
+      SpringToken::SpatialFast, SpringToken::SpatialDefault, SpringToken::SpatialSlow,
+      SpringToken::EffectsFast, SpringToken::EffectsDefault, SpringToken::EffectsSlow,
   };
 
   constexpr std::array<SpringToken, 3> kSpatialTokens = {
-    SpringToken::SpatialFast,
-    SpringToken::SpatialDefault,
-    SpringToken::SpatialSlow,
+      SpringToken::SpatialFast,
+      SpringToken::SpatialDefault,
+      SpringToken::SpatialSlow,
   };
 
   constexpr std::array<SpringToken, 3> kEffectsTokens = {
-    SpringToken::EffectsFast,
-    SpringToken::EffectsDefault,
-    SpringToken::EffectsSlow,
+      SpringToken::EffectsFast,
+      SpringToken::EffectsDefault,
+      SpringToken::EffectsSlow,
   };
 
   constexpr std::array<ExpectedSpring, 12> kExpectedSprings = {{
-    {MotionScheme::Standard, SpringToken::SpatialFast, 0.9F, 1400.0F},
-    {MotionScheme::Standard, SpringToken::SpatialDefault, 0.9F, 700.0F},
-    {MotionScheme::Standard, SpringToken::SpatialSlow, 0.9F, 300.0F},
-    {MotionScheme::Standard, SpringToken::EffectsFast, 1.0F, 3800.0F},
-    {MotionScheme::Standard, SpringToken::EffectsDefault, 1.0F, 1600.0F},
-    {MotionScheme::Standard, SpringToken::EffectsSlow, 1.0F, 800.0F},
-    {MotionScheme::Expressive, SpringToken::SpatialFast, 0.6F, 800.0F},
-    {MotionScheme::Expressive, SpringToken::SpatialDefault, 0.8F, 380.0F},
-    {MotionScheme::Expressive, SpringToken::SpatialSlow, 0.8F, 200.0F},
-    {MotionScheme::Expressive, SpringToken::EffectsFast, 1.0F, 3800.0F},
-    {MotionScheme::Expressive, SpringToken::EffectsDefault, 1.0F, 1600.0F},
-    {MotionScheme::Expressive, SpringToken::EffectsSlow, 1.0F, 800.0F},
+      {MotionScheme::Standard, SpringToken::SpatialFast, 0.9F, 1400.0F},
+      {MotionScheme::Standard, SpringToken::SpatialDefault, 0.9F, 700.0F},
+      {MotionScheme::Standard, SpringToken::SpatialSlow, 0.9F, 300.0F},
+      {MotionScheme::Standard, SpringToken::EffectsFast, 1.0F, 3800.0F},
+      {MotionScheme::Standard, SpringToken::EffectsDefault, 1.0F, 1600.0F},
+      {MotionScheme::Standard, SpringToken::EffectsSlow, 1.0F, 800.0F},
+      {MotionScheme::Expressive, SpringToken::SpatialFast, 0.6F, 800.0F},
+      {MotionScheme::Expressive, SpringToken::SpatialDefault, 0.8F, 380.0F},
+      {MotionScheme::Expressive, SpringToken::SpatialSlow, 0.8F, 200.0F},
+      {MotionScheme::Expressive, SpringToken::EffectsFast, 1.0F, 3800.0F},
+      {MotionScheme::Expressive, SpringToken::EffectsDefault, 1.0F, 1600.0F},
+      {MotionScheme::Expressive, SpringToken::EffectsSlow, 1.0F, 800.0F},
   }};
 
 } // namespace
@@ -123,8 +119,7 @@ int main() {
       const auto standardSpec = standard.resolve(token);
       const auto expressiveSpec = expressive.resolve(token);
       TEST_CHECK(
-          standardSpec.dampingRatio != expressiveSpec.dampingRatio
-          || standardSpec.stiffness != expressiveSpec.stiffness
+          standardSpec.dampingRatio != expressiveSpec.dampingRatio || standardSpec.stiffness != expressiveSpec.stiffness
       );
     }
 

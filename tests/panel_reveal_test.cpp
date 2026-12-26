@@ -65,8 +65,8 @@ int main() {
   {
     auto low = chromeTransform(-0.5F, PanelMotion::Fluid, RevealDirection::Down, false);
     auto high = chromeTransform(1.5F, PanelMotion::Fluid, RevealDirection::Down, false);
-    TEST_NEAR(low.offsetY, -kFluidTravel, 1e-4F);   // clamped to p=0
-    TEST_NEAR(high.offsetY, 0.0F, 1e-4F);           // clamped to p=1
+    TEST_NEAR(low.offsetY, -kFluidTravel, 1e-4F); // clamped to p=0
+    TEST_NEAR(high.offsetY, 0.0F, 1e-4F);         // clamped to p=1
   }
 
   // Blur region follows the same transform as the panel chrome.

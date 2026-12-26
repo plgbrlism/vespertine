@@ -27,7 +27,8 @@ namespace {
     return true;
   }
 
-  bool expectTemp(const vespertine::system::cpu_temp::ProbeResult& result, double expected, const std::string& message) {
+  bool
+  expectTemp(const vespertine::system::cpu_temp::ProbeResult& result, double expected, const std::string& message) {
     if (!result.reading.has_value()) {
       fail(message + ": no reading; error=" + result.error);
       return false;

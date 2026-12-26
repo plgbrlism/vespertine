@@ -44,7 +44,8 @@ int main() {
 
   const std::filesystem::path emptyRoot = root / "empty";
   std::filesystem::create_directory(emptyRoot);
-  ok = expect(!vespertine::system::cpu_freq::readFreqs(emptyRoot).curMhz.has_value(), "empty root yields nullopt") && ok;
+  ok =
+      expect(!vespertine::system::cpu_freq::readFreqs(emptyRoot).curMhz.has_value(), "empty root yields nullopt") && ok;
 
   writeStat(root / "cpufreq/", ""); // stray non-cpuN dir at root must be ignored
   std::filesystem::create_directory(root / "offline");
@@ -53,7 +54,8 @@ int main() {
   writeStat(root / "cpu0/cpufreq/scaling_max_freq", "4800000");
   TEST_NEAR(vespertine::system::cpu_freq::readFreqs(root).maxMhz, 4800.0, 0.5);
 
-  ok = expect(!vespertine::system::cpu_freq::readFreqs(emptyRoot).maxMhz.has_value(), "no max freq yields nullopt") && ok;
+  ok = expect(!vespertine::system::cpu_freq::readFreqs(emptyRoot).maxMhz.has_value(), "no max freq yields nullopt")
+      && ok;
 
   std::filesystem::remove_all(root / "cpu0/cpufreq");
   std::filesystem::remove_all(root / "cpu1/cpufreq");

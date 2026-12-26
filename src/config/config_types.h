@@ -1153,7 +1153,7 @@ struct ShellConfig {
 
   struct PanelConfig {
     PanelTransparencyMode transparencyMode = PanelTransparencyMode::Solid;
-    bool blur = true; // request compositor backdrop blur behind translucent panels
+    bool blur = true;    // request compositor backdrop blur behind translucent panels
     bool borders = true; // outline on floating panel surfaces
     ColorSpec borderColor = colorSpecFromRole(ColorRole::OutlineVariant);
     float borderWidth = Style::borderWidth;
@@ -1536,8 +1536,10 @@ struct SystemConfig {
         vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::GpuVram).activityDefault;
     double gpuVramCriticalThreshold =
         vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::GpuVram).criticalDefault;
-    double ramPctActivityThreshold = vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::RamPct).activityDefault;
-    double ramPctCriticalThreshold = vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::RamPct).criticalDefault;
+    double ramPctActivityThreshold =
+        vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::RamPct).activityDefault;
+    double ramPctCriticalThreshold =
+        vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::RamPct).criticalDefault;
     double swapPctActivityThreshold =
         vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::SwapPct).activityDefault;
     double swapPctCriticalThreshold =
@@ -1558,10 +1560,14 @@ struct SystemConfig {
         vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::DiskFree).activityDefault;
     double diskFreeCriticalThreshold =
         vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::DiskFree).criticalDefault;
-    double netRxActivityThreshold = vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetRx).activityDefault;
-    double netRxCriticalThreshold = vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetRx).criticalDefault;
-    double netTxActivityThreshold = vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetTx).activityDefault;
-    double netTxCriticalThreshold = vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetTx).criticalDefault;
+    double netRxActivityThreshold =
+        vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetRx).activityDefault;
+    double netRxCriticalThreshold =
+        vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetRx).criticalDefault;
+    double netTxActivityThreshold =
+        vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetTx).activityDefault;
+    double netTxCriticalThreshold =
+        vespertine::sysmon::thresholdProfile(vespertine::sysmon::Stat::NetTx).criticalDefault;
 
     bool operator==(const MonitorConfig&) const = default;
   };
@@ -1837,61 +1843,57 @@ constexpr EnumOption<ControlCenterSidebarMode> kControlCenterSidebarModes[] = {
     {ControlCenterSidebarMode::None, "none", "settings.options.control-center.sidebar.none"},
 };
 
+enum class PanelMotion : std::uint8_t {
+  Standard = 0,
+  Directional = 1,
+  Depth = 2,
+  Fluid = 3,
+};
 
+constexpr EnumOption<PanelMotion> kPanelMotions[] = {
+    {PanelMotion::Standard, "standard", "motion.panel.standard"},
+    {PanelMotion::Directional, "directional", "motion.panel.directional"},
+    {PanelMotion::Depth, "depth", "motion.panel.depth"},
+    {PanelMotion::Fluid, "fluid", "motion.panel.fluid"},
+};
 
+enum class MorphSpeed : std::uint8_t {
+  Slow = 0,
+  Normal = 1,
+  Fast = 2,
+};
 
+constexpr EnumOption<MorphSpeed> kMorphSpeeds[] = {
+    {MorphSpeed::Slow, "slow", "motion.morph-speed.slow"},
+    {MorphSpeed::Normal, "normal", "motion.morph-speed.normal"},
+    {MorphSpeed::Fast, "fast", "motion.morph-speed.fast"},
+};
 
-  enum class PanelMotion : std::uint8_t {
-    Standard = 0,
-    Directional = 1,
-    Depth = 2,
-    Fluid = 3,
-  };
+struct MotionUiConfig {
+  bool expressive = true;
+  PanelMotion panel = PanelMotion::Directional;
+  MorphSpeed morphSpeed = MorphSpeed::Normal;
+  bool operator==(const MotionUiConfig&) const = default;
+};
 
-  constexpr EnumOption<PanelMotion> kPanelMotions[] = {
-      {PanelMotion::Standard, "standard", "motion.panel.standard"},
-      {PanelMotion::Directional, "directional", "motion.panel.directional"},
-      {PanelMotion::Depth, "depth", "motion.panel.depth"},
-      {PanelMotion::Fluid, "fluid", "motion.panel.fluid"},
-  };
+constexpr EnumOption<Style::CornerStyle> kCornerStyles[] = {
+    {Style::CornerStyle::Grouped, "grouped", "theme.corner-style.grouped"},
+    {Style::CornerStyle::Fixed, "fixed", "theme.corner-style.fixed"},
+};
 
-  enum class MorphSpeed : std::uint8_t {
-    Slow = 0,
-    Normal = 1,
-    Fast = 2,
-  };
+constexpr EnumOption<Style::CornerShapePreset> kCornerShapePresets[] = {
+    {Style::CornerShapePreset::Sharp, "sharp", "theme.corner-shape.sharp"},
+    {Style::CornerShapePreset::Standard, "standard", "theme.corner-shape.standard"},
+    {Style::CornerShapePreset::Round, "round", "theme.corner-shape.round"},
+};
 
-  constexpr EnumOption<MorphSpeed> kMorphSpeeds[] = {
-      {MorphSpeed::Slow, "slow", "motion.morph-speed.slow"},
-      {MorphSpeed::Normal, "normal", "motion.morph-speed.normal"},
-      {MorphSpeed::Fast, "fast", "motion.morph-speed.fast"},
-  };
+constexpr EnumOption<Style::Density> kDensities[] = {
+    {Style::Density::Comfortable, "comfortable", "theme.density.comfortable"},
+    {Style::Density::Standard, "standard", "theme.density.standard"},
+    {Style::Density::Compact, "compact", "theme.density.compact"},
+};
 
-  struct MotionUiConfig {
-    bool expressive = true;
-    PanelMotion panel = PanelMotion::Directional;
-    MorphSpeed morphSpeed = MorphSpeed::Normal;
-    bool operator==(const MotionUiConfig&) const = default;
-  };
-
-  constexpr EnumOption<Style::CornerStyle> kCornerStyles[] = {
-      {Style::CornerStyle::Grouped, "grouped", "theme.corner-style.grouped"},
-      {Style::CornerStyle::Fixed, "fixed", "theme.corner-style.fixed"},
-  };
-
-  constexpr EnumOption<Style::CornerShapePreset> kCornerShapePresets[] = {
-      {Style::CornerShapePreset::Sharp, "sharp", "theme.corner-shape.sharp"},
-      {Style::CornerShapePreset::Standard, "standard", "theme.corner-shape.standard"},
-      {Style::CornerShapePreset::Round, "round", "theme.corner-shape.round"},
-  };
-
-  constexpr EnumOption<Style::Density> kDensities[] = {
-      {Style::Density::Comfortable, "comfortable", "theme.density.comfortable"},
-      {Style::Density::Standard, "standard", "theme.density.standard"},
-      {Style::Density::Compact, "compact", "theme.density.compact"},
-  };
-
-  struct ThemeConfig {
+struct ThemeConfig {
   struct TemplateColorConfig {
     std::string name;
     std::string color;

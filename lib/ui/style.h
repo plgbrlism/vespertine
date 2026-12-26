@@ -1,7 +1,8 @@
 #pragma once
 
-#include <cstdint>
 #include "ui/signal.h"
+
+#include <cstdint>
 
 namespace Style {
 
@@ -143,9 +144,9 @@ namespace Style {
 
   inline constexpr float toggleTrackWidth = 52.0F;
   inline constexpr float toggleTrackHeight = 32.0F;
-  inline constexpr float toggleThumbSize = 24.0F;     // on state diameter
-  inline constexpr float toggleThumbOff = 16.0F;      // off state diameter
-  inline constexpr float togglePadding = 4.0F;        // space between thumb and track
+  inline constexpr float toggleThumbSize = 24.0F; // on state diameter
+  inline constexpr float toggleThumbOff = 16.0F;  // off state diameter
+  inline constexpr float togglePadding = 4.0F;    // space between thumb and track
   inline constexpr float toggleIconSize = 16.0F;
   inline constexpr float toggleHaloSize = 40.0F;
 
@@ -175,7 +176,6 @@ namespace Style {
   bool buttonBordersEnabled() noexcept;
   void setButtonBordersEnabled(bool enabled);
   Signal<>& buttonBordersChanged();
-
 
   bool inputBordersEnabled() noexcept;
   void setInputBordersEnabled(bool enabled);
@@ -213,6 +213,5 @@ namespace Style {
   CornerStyle cornerStyle() noexcept;
   void setCornerStyle(CornerStyle cs) noexcept;
   Signal<>& cornerStyleChanged();
-
 
 } // namespace Style

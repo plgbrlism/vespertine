@@ -124,8 +124,7 @@ void ControlCenterPanel::create() {
     // Reserve the scrollbar lane outside the icon column so compact buttons stay square.
     const float scrollbarLane = (Style::scrollbarWidth + Style::scrollbarGap) * scale;
     const std::optional<float> sidebarScrollWidth =
-        m_compact ? std::optional<float>{panel_button_style::kIconButtonSize * scale + scrollbarLane}
-                  : std::nullopt;
+        m_compact ? std::optional<float>{panel_button_style::kIconButtonSize * scale + scrollbarLane} : std::nullopt;
 
     auto sidebar = ui::column({
         .out = &m_sidebar,
@@ -173,14 +172,15 @@ void ControlCenterPanel::create() {
         .keepItemsInTabOrder = false,
         .wrap = true,
         .scrollIntoView = [this](const Node* node) { scrollSidebarNodeIntoView(node); },
-        .syncIndexFromSelection = [this] {
-          for (std::size_t i = 0; i < kTabCount; ++i) {
-            if (kTabs[i].id == m_activeTab) {
-              return i;
-            }
-          }
-          return std::size_t{0};
-        },
+        .syncIndexFromSelection =
+            [this] {
+              for (std::size_t i = 0; i < kTabCount; ++i) {
+                if (kTabs[i].id == m_activeTab) {
+                  return i;
+                }
+              }
+              return std::size_t{0};
+            },
     });
     sidebarNav->setTabFocusKey("control-center.sidebar");
     sidebarNav->setFillWidth(true);
@@ -226,10 +226,12 @@ void ControlCenterPanel::create() {
     if (sidebarScroll->content() != nullptr) {
       sidebarScroll->content()->setAlign(FlexAlign::Stretch);
       sidebarScroll->content()->addChild(std::move(sidebarNav));
-      sidebarScroll->content()->addChild(ui::box({
-          .fill = clearColorSpec(),
-          .height = Style::spaceLg * scale,
-      }));
+      sidebarScroll->content()->addChild(
+          ui::box({
+              .fill = clearColorSpec(),
+              .height = Style::spaceLg * scale,
+          })
+      );
     }
     sidebar->addChild(std::move(sidebarScroll));
     rootLayout->addChild(std::move(sidebar));
@@ -297,7 +299,9 @@ void ControlCenterPanel::create() {
             .out = &m_closeButton,
             .glyph = "close",
             .onClick = [] { PanelManager::instance().close(); },
-            .configure = [this, scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
+            .configure = [this, scale](
+                             Button& button
+                         ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
         })
     );
   }

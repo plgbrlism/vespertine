@@ -18,8 +18,8 @@
 #include "shell/bar/widget_action.h"
 #include "shell/greeter/greeter_appearance_sync.h"
 #include "shell/palette_swatch_preview.h"
-#include "shell/panel/panel_header_style.h"
 #include "shell/panel/panel_button_style.h"
+#include "shell/panel/panel_header_style.h"
 #include "shell/profile/avatar_path.h"
 #include "shell/settings/font_family_catalog.h"
 #include "shell/settings/settings_bar_management.h"
@@ -1179,7 +1179,7 @@ void SettingsWindow::rebuildSettingsContent() {
                   markPluginListDirty();
                   requestSceneRebuild();
                 },
-      .openBrowserUrl = [this](const std::string& url) { openBrowserUrl(url); },
+            .openBrowserUrl = [this](const std::string& url) { openBrowserUrl(url); },
             .openBuiltinTemplateStore = [this] { openBuiltinTemplateStore(); },
             .autoUpdateMode = cfg.plugins.autoUpdate,
             .setAutoUpdate =
@@ -1238,8 +1238,7 @@ void SettingsWindow::rebuildSettingsContent() {
 }
 
 std::unique_ptr<Flex> SettingsWindow::buildHeaderRow(float scale) {
-  const float headerOpacity =
-      m_config != nullptr && m_config->config().shell.settingsWindowTranslucent ? 0.8F : 1.0F;
+  const float headerOpacity = m_config != nullptr && m_config->config().shell.settingsWindowTranslucent ? 0.8F : 1.0F;
   auto row = ui::row(
       {
           .align = FlexAlign::Center,
@@ -1592,7 +1591,6 @@ void SettingsWindow::refreshSettingsRegistry(const Config& cfg) {
     if (auto* button = std::get_if<settings::ButtonSetting>(&entry.control)) {
       button->action = [this] { openCommunityTemplateStore(); };
     }
-
   }
 
   if (m_calendarService != nullptr

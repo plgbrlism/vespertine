@@ -332,7 +332,6 @@ public:
       ));
       setBody(std::move(body));
     }
-
   }
 
   const std::string& ssid() const noexcept { return m_ap.ssid; }
@@ -353,7 +352,6 @@ public:
   }
 
 private:
-
   AccessPointInfo m_ap;
   std::function<void(const AccessPointInfo&)> m_onActivate;
   std::function<void()> m_onDisconnect;

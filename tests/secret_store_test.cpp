@@ -268,9 +268,10 @@ namespace {
     ok = expect(status == SecretStoreStatus::Success, "binary store failed") && ok;
 
     status.reset();
-    store.store(id, security::SecureBuffer(replacement), "Vespertine clipboard key", [&status](SecretStoreStatus value) {
-      status = value;
-    });
+    store.store(
+        id, security::SecureBuffer(replacement), "Vespertine clipboard key",
+        [&status](SecretStoreStatus value) { status = value; }
+    );
     ok = dispatchCompletion(store) && ok;
     ok = expect(status == SecretStoreStatus::Success, "replacement store failed") && ok;
 

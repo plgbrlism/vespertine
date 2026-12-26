@@ -3,8 +3,8 @@
 #include "core/input/keybind_matcher.h"
 #include "render/animation/animation_manager.h"
 #include "render/animation/motion_service.h"
-#include "render/core/renderer.h"
 #include "render/core/render_styles.h"
+#include "render/core/renderer.h"
 #include "render/scene/input_area.h"
 #include "ui/controls/glyph.h"
 #include "ui/controls/image.h"
@@ -42,11 +42,9 @@ namespace {
               surfaceFillColorSpec(ColorRole::SurfaceContainer), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
-          .hover =
-              makeState(
-                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
-                  colorSpecFromRole(ColorRole::OnHover)
-              ),
+          .hover = makeState(
+              hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::OnHover)
+          ),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
               colorSpecFromRole(ColorRole::OnPrimary)
@@ -84,11 +82,9 @@ namespace {
               colorSpecFromRole(ColorRole::Secondary), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnSecondary)
           ),
-          .hover =
-              makeState(
-                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
-                  colorSpecFromRole(ColorRole::OnHover)
-              ),
+          .hover = makeState(
+              hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::OnHover)
+          ),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
               colorSpecFromRole(ColorRole::OnPrimary)
@@ -107,11 +103,9 @@ namespace {
               colorSpecFromRole(ColorRole::Error), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnError)
           ),
-          .hover =
-              makeState(
-                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
-                  colorSpecFromRole(ColorRole::OnHover)
-              ),
+          .hover = makeState(
+              hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::OnHover)
+          ),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::Error), colorSpecFromRole(ColorRole::Error),
               colorSpecFromRole(ColorRole::OnError)
@@ -130,11 +124,9 @@ namespace {
               surfaceFillColorSpec(ColorRole::Surface), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
-          .hover =
-              makeState(
-                  hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary),
-                  colorSpecFromRole(ColorRole::OnHover)
-              ),
+          .hover = makeState(
+              hoverFillColorSpec(), colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::OnHover)
+          ),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
               colorSpecFromRole(ColorRole::OnPrimary)
@@ -155,7 +147,8 @@ namespace {
               colorSpecFromRole(ColorRole::OnSurface)
           ),
           .pressed = makeState(
-              surfaceFillColorSpec(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
+              surfaceFillColorSpec(ColorRole::SurfaceContainer), clearColorSpec(),
+              colorSpecFromRole(ColorRole::OnSurface)
           ),
           .disabled = makeState(
               clearColorSpec(), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface, Style::disabledAlpha)
@@ -174,7 +167,8 @@ namespace {
               colorSpecFromRole(ColorRole::OnSurface)
           ),
           .pressed = makeState(
-              surfaceFillColorSpec(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
+              surfaceFillColorSpec(ColorRole::SurfaceContainer), clearColorSpec(),
+              colorSpecFromRole(ColorRole::OnSurface)
           ),
           .disabled = makeState(
               surfaceFillColorSpec(ColorRole::SurfaceContainerLow), clearColorSpec(),
@@ -444,9 +438,7 @@ void Button::setPressedVisual(bool pressed) {
   applyVisualState();
 }
 
-Radii Button::currentRadiiForTest() const {
-  return m_lastPhysicalRadii;
-}
+Radii Button::currentRadiiForTest() const { return m_lastPhysicalRadii; }
 
 void Button::setContentScaleForTest(float scale) {
   m_cachedContentScale = scale;
@@ -502,8 +494,7 @@ void Button::updateButtonRadii() {
 
   float tl, tr, br, bl;
   const bool groupedPill =
-      Style::cornerStyle() == Style::CornerStyle::Grouped
-      && m_rowPosition != FlexRowPosition::Alone;
+      Style::cornerStyle() == Style::CornerStyle::Grouped && m_rowPosition != FlexRowPosition::Alone;
 
   if (groupedPill) {
     // Decide direction once from max rest corner. If all corners are
@@ -523,9 +514,7 @@ void Button::updateButtonRadii() {
     auto morphCorner = [&](float rest) {
       const float growRoom = maxRadius - rest;
       const float shrinkRoom = rest;
-      const float target = (growRoom >= shrinkRoom)
-          ? std::min(rest + delta, maxRadius)
-          : std::max(rest - delta, 0.0F);
+      const float target = (growRoom >= shrinkRoom) ? std::min(rest + delta, maxRadius) : std::max(rest - delta, 0.0F);
       return std::clamp(rest + (target - rest) * p, 0.0F, maxRadius);
     };
     tl = morphCorner(restTl);
@@ -551,8 +540,7 @@ void Button::syncPressMorph(bool isPressed) {
     return;
   }
   const float targetProgress = isPressed ? 1.0F : 0.0F;
-  if (m_shapeState.animId == 0
-      && std::abs(m_shapeState.progress - targetProgress) < 0.001F) {
+  if (m_shapeState.animId == 0 && std::abs(m_shapeState.progress - targetProgress) < 0.001F) {
     return;
   }
   if (animationManager() == nullptr) {
@@ -565,15 +553,13 @@ void Button::syncPressMorph(bool isPressed) {
     animationManager()->cancel(m_shapeState.animId);
   }
   m_shapeState.animId = animationManager()->animateSpring(
-      m_shapeState.progress, targetProgress,
-      MotionService::instance().resolvePressMorph(),
+      m_shapeState.progress, targetProgress, MotionService::instance().resolvePressMorph(),
       [this](float progress) {
         m_shapeState.progress = MotionService::instance().enabled() ? progress : 0.0F;
         updateButtonRadii();
         markPaintDirty();
       },
-      [this] { m_shapeState.animId = 0; },
-      this
+      [this] { m_shapeState.animId = 0; }, this
   );
 }
 void Button::setCursorShape(std::uint32_t shape) {

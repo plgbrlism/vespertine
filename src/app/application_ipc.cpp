@@ -354,7 +354,7 @@ void Application::initIpc() {
 
   m_ipcService.bind(
       vespertine::cli::msg::clipboardText, // The response is the clipboard payload itself, so it carries no trailing
-                                         // newline.
+                                           // newline.
       [this](const std::string&) -> std::string { return m_clipboardService.clipboardText().value_or(""); },
       IpcService::HandlerOptions{.actionEditorVisibility = IpcService::ActionEditorVisibility::Hidden}
   );

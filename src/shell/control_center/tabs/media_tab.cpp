@@ -522,7 +522,9 @@ std::unique_ptr<Flex> MediaTab::createHeaderActions() {
           .selected = m_showVisualizer,
           .tooltip = i18n::tr("control-center.media.toggle-visualizer"),
           .onClick = [this] { toggleVisualizer(); },
-          .configure = [this, scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
+          .configure = [this, scale](
+                           Button& button
+                       ) { panel_button_style::configureHeaderIconButton(button, scale, panelCardOpacity()); },
       })
   );
 }
